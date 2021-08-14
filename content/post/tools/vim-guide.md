@@ -7,7 +7,7 @@ description:
 draft: true
 ---
 
-vim使用指南、相关配置以及插件管理vim-plug、NERDTree以及配色方案solarized和molokai
+vim使用指南、相关配置以及插件管理vim-plug、Vundle、NERDTree、NERD Commenter、YouCompleteMe以及配色方案solarized和molokai等
 <!--more-->
 
 ## vim使用说明
@@ -41,6 +41,19 @@ vim使用指南、相关配置以及插件管理vim-plug、NERDTree以及配色�
     "设置缩进宽度
     set shiftwidth=4
 
+    "状态栏
+    set laststatus=2
+    "t：文件名；y：文件内容类型；\&ff：文件类型unix/mac/dos；l：行号；c：列号
+    set statusline=%t\ %y\ format:\ %{&ff};\ [%l,%c]
+
+    "查找结果高亮
+    set hlsearch
+    "增量查找
+    set incsearch
+
+    "大小写敏感
+    set noignorecase
+
     "设置不兼容vi
     set nocompatible
 
@@ -63,6 +76,7 @@ vim使用指南、相关配置以及插件管理vim-plug、NERDTree以及配色�
     Plugin 'Xuyuanp/nerdtree-git-plugin'
     Plugin 'ycm-core/YouCompleteMe'
     Plugin 'octol/vim-cpp-enhanced-highlight'
+    Plugin 'preservim/nerdcommenter'
     call vundle#end()
     filetype plugin indent on
 
@@ -106,9 +120,72 @@ vim使用指南、相关配置以及插件管理vim-plug、NERDTree以及配色�
                 \ 'Unknown'   :'?',
                 \ }
     "配置nerdtree-git-plugin
+    "配置YouCompleteMe
+    set completeopt=menu
+    "配置YouCompleteMe
+    "配置NERDComment
+    " Add spaces after comment delimiters by default
+    let g:NERDSpaceDelims = 1
+    "配置NERDComment
+
+    "新建文件插入文件头注释
+    autocmd BufNewFile *.cpp,*.hpp,*.[ch] exec ":call AddHeadCommentC()" 
+    func AddHeadCommentC()
+        call setline(1, "/*************************************************************************")
+        call append(line("."), " > File Name: ".expand("%"))
+        call append(line(".")+1, " > Author: blduan")
+        call append(line(".")+2, " > Mail: 1578770584@qq.com")
+        call append(line(".")+3, " > Created Time: ".strftime("%c"))
+        call append(line(".")+4, " ************************************************************************/")
+        call append(line(".")+5, "")
+        "新建文件后，自动定位到文件末尾
+        autocmd BufNewFile * normal G
+    endfunc
+    autocmd BufNewFile *.sh exec ":call AddHeadCommentSH()" 
+    func AddHeadCommentSH()
+        call setline(1, "##########################################################################")
+        call append(line("."), "# File Name: ".expand("%"))
+        call append(line(".")+1, "# Author: blduan")
+        call append(line(".")+2, "# Mail: 1578770584@qq.com")
+        call append(line(".")+3, "# Created Time: ".strftime("%c"))
+        call append(line(".")+4, "##########################################################################")
+        call append(line(".")+5, "#!/bin/bash")
+        "新建文件后，自动定位到文件末尾
+        autocmd BufNewFile * normal G
+    endfunc
     ~~~
 
 ## vim命令
+
+### 自定义命令-添加文件头说明
+
+~~~vim
+"新建文件插入文件头注释
+autocmd BufNewFile *.cpp,*.hpp,*.[ch] exec ":call AddHeadCommentC()" 
+func AddHeadCommentC()
+    call setline(1, "/*************************************************************************")
+    call append(line("."), " > File Name: ".expand("%"))
+    call append(line(".")+1, " > Author: blduan")
+    call append(line(".")+2, " > Mail: 1578770584@qq.com")
+    call append(line(".")+3, " > Created Time: ".strftime("%c"))
+    call append(line(".")+4, " ************************************************************************/")
+    call append(line(".")+5, "")
+    "新建文件后，自动定位到文件末尾
+    autocmd BufNewFile * normal G
+endfunc
+autocmd BufNewFile *.sh exec ":call AddHeadCommentSH()" 
+func AddHeadCommentSH()
+    call setline(1, "##########################################################################")
+    call append(line("."), "# File Name: ".expand("%"))
+    call append(line(".")+1, "# Author: blduan")
+    call append(line(".")+2, "# Mail: 1578770584@qq.com")
+    call append(line(".")+3, "# Created Time: ".strftime("%c"))
+    call append(line(".")+4, "##########################################################################")
+    call append(line(".")+5, "#!/bin/bash")
+    "新建文件后，自动定位到文件末尾
+    autocmd BufNewFile * normal G
+endfunc
+~~~
 
 ## 常用插件
 
@@ -263,3 +340,25 @@ vim使用指南、相关配置以及插件管理vim-plug、NERDTree以及配色�
     ~~~vim
     Plugin 'octol/vim-cpp-enhanced-highlight'
     ~~~
+
+### 代码注释插件NERD Commenter
+
+* **安装方式**
+
+    ~~~vim
+    call vundle#begin()
+    Plugin 'preservim/nerdcommenter'
+    call vundle#end()
+    ~~~
+
+* 重新打开vim，执行`:PluginInstall`
+* **相关配置**
+
+    ~~~vim
+    " Add spaces after comment delimiters by default
+    let g:NERDSpaceDelims = 1
+    ~~~
+
+* **使用方式**
+* 大写V进入Visual模式，选择多行，在执行\cc即可注释多行。
+* \ca可以切换注释方式，是`//`或者`/**/`
