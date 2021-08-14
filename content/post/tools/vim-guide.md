@@ -62,6 +62,7 @@ vim使用指南、相关配置以及插件管理vim-plug、NERDTree以及配色�
     Plugin 'preservim/nerdtree'
     Plugin 'Xuyuanp/nerdtree-git-plugin'
     Plugin 'ycm-core/YouCompleteMe'
+    Plugin 'octol/vim-cpp-enhanced-highlight'
     call vundle#end()
     filetype plugin indent on
 
@@ -252,3 +253,13 @@ vim使用指南、相关配置以及插件管理vim-plug、NERDTree以及配色�
 * 执行`:PluginInstall`
 * 预安装：`apt install build-essential cmake vim-nox python3-dev`
 * 编译执行：`cd ~/.vim/bundle/YouCompleteMe && python3 install.py --clangd-completer`
+
+### 代码高亮插件vim-cpp-enhanced-highlight
+
+* [插件地址](https://github.com/joker1007/vim-markdown-quote-syntax.git)
+
+* **配置方式**
+
+    ~~~vim
+    Plugin 'octol/vim-cpp-enhanced-highlight'
+    ~~~
