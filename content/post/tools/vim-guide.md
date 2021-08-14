@@ -1,0 +1,254 @@
+---
+title: "vim 使用指南"
+date: 2021-08-06T11:57:50+08:00
+categories: [Tool]
+tags: [Tool, vim, 编辑器]
+description: 
+draft: true
+---
+
+vim使用指南、相关配置以及插件管理vim-plug、NERDTree以及配色方案solarized和molokai
+<!--more-->
+
+## vim使用说明
+
+## 配置文档
+
+* Linux下vim的配置在用户目录下，配置文档为`.vimrc`。
+
+    ~~~vim
+    "行号
+    set number
+
+    "设置编码
+    set encoding=utf-8
+    "设置终端编码
+    set termencoding=utf-8
+
+    "tab键用空格表示
+    set expandtab
+    "设置tab所占字符的大小
+    set tabstop=4
+    "设置tab键按下之后的行为，插入的是空格和tab制表符的混合。
+    "如果tabstop==softtabstop，则插入一个tab制表符；
+    "如果tabstop>softtabstop，则插入整数个tab制表符和余数个空格。
+    "如果设置了expandtab，则全部插入空格。
+    set softtabstop=4
+
+    "缩进
+    "启动自动缩进
+    set autoindent
+    "设置缩进宽度
+    set shiftwidth=4
+
+    "设置不兼容vi
+    set nocompatible
+
+    "代码
+    "语法高亮
+    syntax enable
+    "允许用指定语法高亮配色方案替换默认方案
+    syntax on
+    "高亮当前行
+    set cursorline
+
+    "插件安装配置
+    "不兼容vi
+    set nocompatible
+    filetype off
+    set rtp+=~/.vim/bundle/Vundle.vim
+    call vundle#begin()
+    Plugin 'VundleVim/Vundle.vim'
+    Plugin 'preservim/nerdtree'
+    Plugin 'Xuyuanp/nerdtree-git-plugin'
+    Plugin 'ycm-core/YouCompleteMe'
+    call vundle#end()
+    filetype plugin indent on
+
+    "NERDTree配置
+    "Start NERDTree and put the cursor back in the other window.
+    autocmd VimEnter * NERDTree | wincmd p
+    " Exit Vim if NERDTree is the only window remaining in the only tab.
+    autocmd BufEnter * if tabpagenr('$') == 1 && winnr('$') == 1 && exists('b:NERDTree') && b:NERDTree.isTabTree() | quit | endif
+    "设置快捷键
+    nnoremap <leader>n :NERDTreeFocus<CR>
+    nnoremap <C-n> :NERDTree<CR>
+    nnoremap <C-t> :NERDTreeToggle<CR>
+    nnoremap <C-f> :NERDTreeFind<CR>
+    "设置显示方式
+    let g:NERDTreeDirArrowExpandable = '▸'
+    let g:NERDTreeDirArrowCollapsible = '▾'
+    "显示行号
+    let g:NERDTreeShowLineNumbers=1
+    "窗口大小
+    let g:NERDTreeWinSize=40
+    " 窗口位置
+    let g:NERDTreeWinPos = 'left'
+    " 高亮当前行
+    let g:NERDTreeHighlightCursorline = 1
+    " 色彩显示
+    let g:NERDChristmasTree = 1
+    "显示隐藏文件
+    let g:NERDTreeShowHidden=1
+    "配置NERDTree结束
+    "配置nerdtree-git-plugin
+    let g:NERDTreeGitStatusIndicatorMapCustom = {
+                \ 'Modified'  :'✹',
+                \ 'Staged'    :'✚',
+                \ 'Untracked' :'✭',
+                \ 'Renamed'   :'➜',
+                \ 'Unmerged'  :'═',
+                \ 'Deleted'   :'✖',
+                \ 'Dirty'     :'✗',
+                \ 'Ignored'   :'☒',
+                \ 'Clean'     :'✔︎',
+                \ 'Unknown'   :'?',
+                \ }
+    "配置nerdtree-git-plugin
+    ~~~
+
+## vim命令
+
+## 常用插件
+
+### 插件管理器Vundle
+
+* Vundle是一个Vim插件管理器。支持Install、Update、Search以及Clean插件。
+* **安装方式**：`git clone https://github.com/VundleVim/Vundle.vim.git ~/.vim/bundle/Vundle.vim`
+* 插件配置如下：
+
+    ~~~vim
+    set nocompatible              " be iMproved, required
+    filetype off                  " required
+
+    " set the runtime path to include Vundle and initialize
+    set rtp+=~/.vim/bundle/Vundle.vim
+    call vundle#begin()
+    " alternatively, pass a path where Vundle should install plugins
+    "call vundle#begin('~/some/path/here')
+
+    " let Vundle manage Vundle, required
+    Plugin 'VundleVim/Vundle.vim'
+    call vundle#end()            " required
+    filetype plugin indent on    " required
+    " To ignore plugin indent changes, instead use:
+    "filetype plugin on
+    "
+    " Brief help
+    " :PluginList       - lists configured plugins
+    " :PluginInstall    - installs plugins; append `!` to update or just :PluginUpdate
+    " :PluginSearch foo - searches for foo; append `!` to refresh local cache
+    " :PluginClean      - confirms removal of unused plugins; append `!` to auto-approve removal
+    "
+    ~~~
+
+### 插件管理器vim-plug
+
+* vim-plug是一个开源、极简、易用、并行安装或更新插件的插件管理器
+* **安装方式**
+* 自动安装：`curl -fLo ~/.vim/autoload/plug.vim --create-dirs \
+    https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim`
+* 手动安装：[下载plug.vim](https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim)并放置在`/home/[用户]/.vim/autoupload/`目录中。
+
+* **插件安装**
+
+* 在`.vimrc`配置文件中添加下面几行：
+
+    ~~~vim
+    call plug#begin('~/.vim/plugged')
+    // 中间是要安装的插件
+    call plug#end()
+    ~~~
+
+* 重新打开vim，执行命令`:PlugInstall`，会自动安装上面列出的所有插件。
+
+* **插件卸载**
+* 在`.vimrc`配置文件中删除或注释待卸载插件的配置项，重新打开vim，然后执行命令`:PlugClean`，会自动卸载相关插件。
+* **插件更新**
+* 打开vim然后执行`:PlugUpdate`
+* **Hooks**
+* 有些插件在安装或更新之后需要执行一些动作，此时需要用`do`选项描述要执行的任务。
+
+    ~~~vim
+    function! BuildYCM(info)
+    " info is a dictionary with 3 fields
+    " - name:   name of the plugin
+    " - status: 'installed', 'updated', or 'unchanged'
+    " - force:  set on PlugInstall! or PlugUpdate!
+    if a:info.status == 'installed' || a:info.force
+        !./install.py
+    endif
+    endfunction
+
+    Plug 'ycm-core/YouCompleteMe', { 'do': function('BuildYCM') }
+    ~~~
+
+### 文件系统浏览器NERDTree
+
+* NERDTree是vim的文件浏览器，使用该插件可以浏览复杂的文件结构，以及快速的打开文件。
+* **安装方式**
+
+    ~~~vim
+    call plug#begin()
+        Plug 'preservim/nerdtree'
+    call plug#end()
+    ~~~
+
+* 重启vim，执行命令`:PlugInstall`
+
+* **相关配置**
+* 快捷键映射： `nnoremap <F2> :NERDTree<CR>`---打开或关闭NERDTree
+* 当NERDTree是最后一个窗口时自动关闭vim
+
+    ~~~vim
+    " Exit Vim if NERDTree is the only window remaining in the only tab.
+    autocmd BufEnter * if tabpagenr('$') == 1 && winnr('$') == 1 && exists('b:NERDTree') && b:NERDTree.isTabTree() | quit | endif
+    ~~~
+
+* NERDTree的一些全局属性配置：
+
+    ~~~vim
+    " 目录扩展符号
+    let g:NERDTreeDirArrowExpandable = '▸'
+    let g:NERDTreeDirArrowCollapsible = '▾'
+    " 显示隐藏文件
+    let g:NERDTreeShowHidden = 1
+    " NERDTree目录窗口
+    let g:NERDTreeWinSize = 40
+    " 窗口位置
+    let g:NERDTreeWinPos = 'left'
+    " 高亮当前行
+    let g:NERDTreeHighlightCursorline = 0
+    " 色彩显示
+    let g:NERDChristmasTree = 1
+    ~~~
+
+### 配色方案
+
+* 常用的两种主题：`solarized`和`molokai`。
+* **安装方式**
+* `solarized`主题的使用有个前提条件就是gnome terminal的配色方案也要使用`solarized`，如果gnome terminal使用`solarized`配色方案，那么vim的`solarized`配色即开箱即用，不用再额外安装。
+* `molokai`配色安装，首先[下载`molokai`](https://codeload.github.com/tomasr/molokai/zip/refs/heads/master)，其次将colors文件夹下的`molokai.vim`复制到`/home/[用户]/.vim/colors/`中（没有该目录则创建）。
+* 在`.vimrc`中增加配置如下：
+
+    ~~~vim
+    syntax enable
+    syntax on
+    set background = dark
+    colorscheme molokai
+    ~~~
+
+### 自动补全插件YouCompleteMe
+
+* YouCompleteMe是vim的自动提示补全插件，支持C、C++、Python、Java、JavaScript等语言。
+* **安装方式** 针对C语言
+
+    ~~~vim
+    call vundle#begin()
+    Plugin 'ycm-core/YouCompleteMe'
+    call vundle#end()
+    ~~~
+
+* 执行`:PluginInstall`
+* 预安装：`apt install build-essential cmake vim-nox python3-dev`
+* 编译执行：`cd ~/.vim/bundle/YouCompleteMe && python3 install.py --clangd-completer`
