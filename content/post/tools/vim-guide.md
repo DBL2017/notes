@@ -12,6 +12,17 @@ vim使用指南、相关配置以及插件管理vim-plug、Vundle、NERDTree、N
 
 ## vim使用说明
 
+### 快捷键
+
+* **跳转**
+* 跳转到行首--`Home`
+* 跳转到行尾--`A`
+* 跳转到文件头--`gg`
+* 跳转到文件尾--`G`
+* 跳转到指定行--`xxgg`，23gg等
+* **粘贴复制**
+* 从文件内容复制到:命令行：`v`进入到Visual模式，选中字符串`y`复制字符串，`:`或"/"进入到命令行模式，`Ctrl+r"`快捷键将复制的内容粘贴到命令行
+
 ## 配置文档
 
 * Linux下vim的配置在用户目录下，配置文档为`.vimrc`。
@@ -185,6 +196,16 @@ func AddHeadCommentSH()
     "新建文件后，自动定位到文件末尾
     autocmd BufNewFile * normal G
 endfunc
+~~~
+
+### 重新打开文件--跳转到上次位置
+
+~~~vim
+" Return to last edit position when opening files (You want this!)
+autocmd BufReadPost *
+     \ if line("'\"") > 0 && line("'\"") <= line("$") |
+     \   exe "normal! g`\"" |
+     \ endif
 ~~~
 
 ## 常用插件
