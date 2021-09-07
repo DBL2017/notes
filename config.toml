@@ -77,7 +77,7 @@ disqusShortname = "yourdiscussshortname"  ## 是否开启disqus评论，不要�
     linenos = true # 是否显示行号
     lineNumbersInTable = true # 指定行号是否以表格的形式显示在左侧
     noClasses = true # 指定是否使用style，只有为true时下面的style才生效
-    style = 'solarized-dark'
+    style = 'solarized-light'
     tabWidth = 4
 
 ## 配置网站菜单
