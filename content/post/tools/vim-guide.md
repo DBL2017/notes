@@ -4,13 +4,34 @@ date: 2021-08-06T11:57:50+08:00
 categories: [Tool]
 tags: [Tool, vim, 编辑器]
 description: 
-draft: true
+draft: false
 ---
 
 vim使用指南、相关配置以及插件管理vim-plug、Vundle、NERDTree、NERD Commenter、YouCompleteMe以及配色方案solarized和molokai等
 <!--more-->
 
 ## vim使用说明
+
+### 快捷键
+
+* **跳转**
+* 跳转到行首--`Home`
+* 跳转到行尾--`A`
+* 跳转到文件头--`gg`
+* 跳转到文件尾--`G`
+* 跳转到指定行--`xxgg`，23gg等
+* **粘贴复制**
+* 从文件内容复制到:命令行：`v`进入到Visual模式，选中字符串`y`复制字符串，`:`或"/"进入到命令行模式，`Ctrl+r"`快捷键将复制的内容粘贴到命令行
+* **撤销和反撤销**
+* 命令模式下`u`表示撤销
+* 命令模式下`Ctrl+r`表示反撤销
+* **搜索和查找**
+* `:vimgrep /{pattern}/[g][j] {file}...`
+* `:copen`打开查找结果
+* `:cclose`关闭查找结果
+* `:cc`转到当前查找位置
+* `:cn`转到下一个位置
+* `:cp`转到前一个位置
 
 ## 配置文档
 
@@ -44,8 +65,8 @@ vim使用指南、相关配置以及插件管理vim-plug、Vundle、NERDTree、N
     "状态栏
     set laststatus=2
     "t：文件名；y：文件内容类型；\&ff：文件类型unix/mac/dos；l：行号；c：列号
-    set statusline=%t\ %y\ format:\ %{&ff};\ [%l,%c]
-
+    "set statusline=%t\ %y\ format:\ %{&ff};\ [%l,%c]
+    set statusline=%F%m%r%h%w%=\ [ft=%Y]\ %{\"[fenc=\".(&fenc==\"\"?&enc:&fenc).((exists(\"+bomb\")\ &&\ &bomb)?\"+\":\"\").\"]\"}\ [ff=%{&ff}]\ [asc=%03.3b]\ [hex=%02.2B]\ [pos=%04l,%04v][%p%%]\ [len=%L]
     "查找结果高亮
     set hlsearch
     "增量查找
@@ -105,6 +126,8 @@ vim使用指南、相关配置以及插件管理vim-plug、Vundle、NERDTree、N
     let g:NERDChristmasTree = 1
     "显示隐藏文件
     let g:NERDTreeShowHidden=1
+    "在新标签页中打开文件
+    let g:NERDTreeCustomOpenArgs={'file':{'where': 't'}}
     "配置NERDTree结束
     "配置nerdtree-git-plugin
     let g:NERDTreeGitStatusIndicatorMapCustom = {
@@ -153,6 +176,11 @@ vim使用指南、相关配置以及插件管理vim-plug、Vundle、NERDTree、N
         "新建文件后，自动定位到文件末尾
         autocmd BufNewFile * normal G
     endfunc
+    "返回文件上次编辑位置
+    autocmd BufReadPost *
+        \ if line("'\"") > 0 && line("'\"") <= line("$") |
+        \   exe "normal! g`\"" |
+        \ endif
     ~~~
 
 ## vim命令
@@ -185,6 +213,16 @@ func AddHeadCommentSH()
     "新建文件后，自动定位到文件末尾
     autocmd BufNewFile * normal G
 endfunc
+~~~
+
+### 重新打开文件--跳转到上次位置
+
+~~~vim
+" Return to last edit position when opening files (You want this!)
+autocmd BufReadPost *
+     \ if line("'\"") > 0 && line("'\"") <= line("$") |
+     \   exe "normal! g`\"" |
+     \ endif
 ~~~
 
 ## 常用插件
