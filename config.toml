@@ -1,6 +1,6 @@
-baseURL = "http://example.org/"
+baseURL = "http://binlin2019.gitee.io/notes/"
 languageCode = "zh-CN"
-title = "兵临城下的博客"
+title = "生如夏花的博客"
 theme = ["maupassant"]
 
 googleAnalytics = ""  # UA-XXXXXXXX-X
@@ -12,15 +12,15 @@ disablePathToLower = true
 
 # 禁止自动生成摘要，需要在文章中手动添加摘要
 # hasCJKLanguage = true
-# summaryLength = 140
+# summaryLength = 80
 
 disqusShortname = "yourdiscussshortname"  ## 是否开启disqus评论，不要和utteranc同时开启
 
 [author]
-  name = "兵临城下"
+  name = "生如夏花"
 
 [params]
-  author = "兵临城下"
+  author = "生如夏花"
   subtitle = "专注于物联网行业，工业控制软件Linux系统，5G智慧网关，项目管理，软件架构"
   keywords = "C语言,Linux系统开发,物联网,博客,项目管理,软件架构"
   description = "专注于物联网行业，包括但不限于5G网关、Linux系统、项目管理以及软件架构"
@@ -42,8 +42,8 @@ disqusShortname = "yourdiscussshortname"  ## 是否开启disqus评论，不要�
 
 ## 友情链接，可以多个
 [[params.links]]
-  title = "兵临城下的博客"
-  name = "兵临城下的博客"
+  title = "生如夏花的博客"
+  name = "生如夏花的博客"
   url = "http://localhost:1313/"
 
 ## 侧边栏广告位
