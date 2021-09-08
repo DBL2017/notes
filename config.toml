@@ -1,4 +1,4 @@
-baseURL = "http://binlin2019.gitee.io/notes/"
+baseURL = "https://binlin2021.top"
 languageCode = "zh-CN"
 title = "生如夏花的博客"
 theme = ["maupassant"]
@@ -44,7 +44,7 @@ disqusShortname = "yourdiscussshortname"  ## 是否开启disqus评论，不要�
 [[params.links]]
   title = "生如夏花的博客"
   name = "生如夏花的博客"
-  url = "http://localhost:1313/"
+  url = "https://binlin2021.top/notes"
 
 ## 侧边栏广告位
 # [[params.ads]]
