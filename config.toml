@@ -44,7 +44,7 @@ disqusShortname = "yourdiscussshortname"  ## 是否开启disqus评论，不要�
 [[params.links]]
   title = "生如夏花的博客"
   name = "生如夏花的博客"
-  url = "https://binlin2021.top/notes"
+  url = "https://binlin2021.top"
 
 ## 侧边栏广告位
 # [[params.ads]]
