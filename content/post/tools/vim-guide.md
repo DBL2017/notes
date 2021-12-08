@@ -40,11 +40,20 @@ vim使用指南、相关配置以及插件管理vim-plug、Vundle、NERDTree、N
     ~~~vim
     "行号
     set number
-
     "设置编码
     set encoding=utf-8
     "设置终端编码
     set termencoding=utf-8
+    "设置文件编码
+    set fileencoding=utf-8
+    "显示输入的命令
+    set showcmd
+    "设置颜色级别
+    set t_Co=256
+    "文件自动更新载入
+    set autoread
+    "显示匹配的括号
+    set showmatch
 
     "tab键用空格表示
     set expandtab
@@ -61,22 +70,32 @@ vim使用指南、相关配置以及插件管理vim-plug、Vundle、NERDTree、N
     set autoindent
     "设置缩进宽度
     set shiftwidth=4
+    "折叠
+    set foldmethod=indent
+    "总是显示标签栏
+    set showtabline=2
+    "缓冲区更新事件
+    set updatetime=100
 
     "状态栏
-    set laststatus=2
+    "set laststatus=2
     "t：文件名；y：文件内容类型；\&ff：文件类型unix/mac/dos；l：行号；c：列号
     "set statusline=%t\ %y\ format:\ %{&ff};\ [%l,%c]
-    set statusline=%F%m%r%h%w%=\ [ft=%Y]\ %{\"[fenc=\".(&fenc==\"\"?&enc:&fenc).((exists(\"+bomb\")\ &&\ &bomb)?\"+\":\"\").\"]\"}\ [ff=%{&ff}]\ [asc=%03.3b]\ [hex=%02.2B]\ [pos=%04l,%04v][%p%%]\ [len=%L]
+    "set statusline=%F%m%r%h%w%=\ [ft=%Y]\ %{\"[fenc=\".(&fenc==\"\"?&enc:&fenc).((exists(\"+bomb\")\ &&\ &bomb)?\"+\":\"\").\"]\"}\ [ff=%{&ff}]\ [asc=%03.3b]\ [hex=%02.2B]\ [pos=%04l,%04v][%p%%]\ [len=%L]
+
     "查找结果高亮
     set hlsearch
     "增量查找
     set incsearch
-
     "大小写敏感
     set noignorecase
-
     "设置不兼容vi
     set nocompatible
+    "返回上次编辑位置
+    autocmd BufReadPost *
+        \ if line("'\"") > 0 && line("'\"") <= line("$") |
+        \   exe "normal! g`\"" |
+        \ endif
 
     "代码
     "语法高亮
@@ -86,31 +105,34 @@ vim使用指南、相关配置以及插件管理vim-plug、Vundle、NERDTree、N
     "高亮当前行
     set cursorline
 
-    "插件安装配置
-    "不兼容vi
-    set nocompatible
+    ""插件安装配置
     filetype off
     set rtp+=~/.vim/bundle/Vundle.vim
     call vundle#begin()
     Plugin 'VundleVim/Vundle.vim'
     Plugin 'preservim/nerdtree'
     Plugin 'Xuyuanp/nerdtree-git-plugin'
+    Plugin 'rhysd/vim-clang-format'
     Plugin 'ycm-core/YouCompleteMe'
+    Plugin 'vim-airline/vim-airline'
+    Plugin 'vim-airline/vim-airline-themes'
+    Plugin 'tpope/vim-fugitive'
+    Plugin 'airblade/vim-gitgutter'
     Plugin 'octol/vim-cpp-enhanced-highlight'
     Plugin 'preservim/nerdcommenter'
+    Plugin 'dense-analysis/ale'
     call vundle#end()
     filetype plugin indent on
 
     "NERDTree配置
-    "Start NERDTree and put the cursor back in the other window.
-    autocmd VimEnter * NERDTree | wincmd p
-    " Exit Vim if NERDTree is the only window remaining in the only tab.
-    autocmd BufEnter * if tabpagenr('$') == 1 && winnr('$') == 1 && exists('b:NERDTree') && b:NERDTree.isTabTree() | quit | endif
     "设置快捷键
     nnoremap <leader>n :NERDTreeFocus<CR>
-    nnoremap <C-n> :NERDTree<CR>
     nnoremap <C-t> :NERDTreeToggle<CR>
     nnoremap <C-f> :NERDTreeFind<CR>
+    "打开vim时打开NERDTree
+    autocmd VimEnter * NERDTree | wincmd p
+    "退出最后一个tab时同时退出NERDTree.
+    autocmd BufEnter * if tabpagenr('$') == 1 && winnr('$') == 1 && exists('b:NERDTree') && b:NERDTree.isTabTree() | quit | endif
     "设置显示方式
     let g:NERDTreeDirArrowExpandable = '▸'
     let g:NERDTreeDirArrowCollapsible = '▾'
@@ -118,17 +140,18 @@ vim使用指南、相关配置以及插件管理vim-plug、Vundle、NERDTree、N
     let g:NERDTreeShowLineNumbers=1
     "窗口大小
     let g:NERDTreeWinSize=40
-    " 窗口位置
+    "窗口位置
     let g:NERDTreeWinPos = 'left'
-    " 高亮当前行
+    "高亮当前行
     let g:NERDTreeHighlightCursorline = 1
-    " 色彩显示
+    "色彩显示
     let g:NERDChristmasTree = 1
     "显示隐藏文件
     let g:NERDTreeShowHidden=1
-    "在新标签页中打开文件
+    "在tab中打开文件
     let g:NERDTreeCustomOpenArgs={'file':{'where': 't'}}
     "配置NERDTree结束
+
     "配置nerdtree-git-plugin
     let g:NERDTreeGitStatusIndicatorMapCustom = {
                 \ 'Modified'  :'✹',
@@ -143,44 +166,88 @@ vim使用指南、相关配置以及插件管理vim-plug、Vundle、NERDTree、N
                 \ 'Unknown'   :'?',
                 \ }
     "配置nerdtree-git-plugin
-    "配置YouCompleteMe
-    set completeopt=menu
-    "配置YouCompleteMe
-    "配置NERDComment
-    " Add spaces after comment delimiters by default
-    let g:NERDSpaceDelims = 1
-    "配置NERDComment
 
-    "新建文件插入文件头注释
-    autocmd BufNewFile *.cpp,*.hpp,*.[ch] exec ":call AddHeadCommentC()" 
-    func AddHeadCommentC()
-        call setline(1, "/*************************************************************************")
-        call append(line("."), " > File Name: ".expand("%"))
-        call append(line(".")+1, " > Author: blduan")
-        call append(line(".")+2, " > Mail: 1578770584@qq.com")
-        call append(line(".")+3, " > Created Time: ".strftime("%c"))
-        call append(line(".")+4, " ************************************************************************/")
-        call append(line(".")+5, "")
-        "新建文件后，自动定位到文件末尾
-        autocmd BufNewFile * normal G
-    endfunc
-    autocmd BufNewFile *.sh exec ":call AddHeadCommentSH()" 
-    func AddHeadCommentSH()
-        call setline(1, "##########################################################################")
-        call append(line("."), "# File Name: ".expand("%"))
-        call append(line(".")+1, "# Author: blduan")
-        call append(line(".")+2, "# Mail: 1578770584@qq.com")
-        call append(line(".")+3, "# Created Time: ".strftime("%c"))
-        call append(line(".")+4, "##########################################################################")
-        call append(line(".")+5, "#!/bin/bash")
-        "新建文件后，自动定位到文件末尾
-        autocmd BufNewFile * normal G
-    endfunc
-    "返回文件上次编辑位置
-    autocmd BufReadPost *
-        \ if line("'\"") > 0 && line("'\"") <= line("$") |
-        \   exe "normal! g`\"" |
-        \ endif
+    "配置vim-clang-format
+    "格式化快捷键
+    "normal模式
+    autocmd FileType c,cpp,objc nnoremap <buffer><Leader>cf :<C-u>ClangFormat<CR>
+    "view模式
+    autocmd FileType c,cpp,objc vnoremap <buffer><Leader>cf :ClangFormat<CR>
+    "启动自动格式化，启动之后在保存文件时会自动格式化
+    nnoremap <leader>C :ClangFormatAutoToggle<CR>
+    "插入的行在离开插入模式时格式化
+    let g:clang_format#auto_formatexpr=1
+    "自动检测.clang-format文件
+    let g:clang_format#detect_style_file=1
+    "配置vim-clang-format
+
+    "配置tab快捷键
+    nnoremap <S-Right> :tabn<CR>
+    nnoremap <S-Left> :tabp<CR>
+    nnoremap <C-c-o> :copen<CR>
+    nnoremap <C-c-c> :cclose<CR>
+    "配置tab快捷键
+    "配置快捷键拷贝系统粘贴版
+    vnoremap <Leader>y "+y
+
+    "配置vim airline
+    let g:airline#extensions#tabline#enabled=1
+    let g:airline#extensions#tabline#left_sep = ''
+    let g:airline#extensions#tabline#left_alt_sep = '|'
+    let g:airline#extensions#tabline#formatter = 'unique_tail_improved'
+    let g:airline#extensions#ale#enabled = 1
+    "配置vim airline
+
+    "配置vim- nerdcommenter注释插件
+    "Create default mappings
+    let g:NERDCreateDefaultMappings = 1
+    "Add spaces after comment delimiters by default
+    let g:NERDSpaceDelims = 1
+    "Use compact syntax for prettified multi-line comments
+    let g:NERDCompactSexyComs = 1
+    "Align line-wise comment delimiters flush left instead of following code indentation
+    let g:NERDDefaultAlign = 'left'
+    "Set a language to use its alternate delimiters by default
+    let g:NERDAltDelims_java = 1
+    "Add your own custom formats or override the defaults
+    let g:NERDCustomDelimiters = { 'c': { 'left': '//','right': '' } }
+    "Allow commenting and inverting empty lines (useful when commenting a region)
+    let g:NERDCommentEmptyLines = 1
+    "Enable trimming of trailing whitespace when uncommenting
+    let g:NERDTrimTrailingWhitespace = 1
+    "Enable NERDCommenterToggle to check all selected lines is commented or not 
+    let g:NERDToggleCheckAllLines = 1
+    "配置vim- nerdcommenter注释插件
+
+    "YouCompleteMe
+    "启用加载.ycm_extra_conf.py提示
+    let g:ycm_confirm_extra_conf=1
+    "在注释输入中也能补全
+    let g:ycm_complete_in_comments = 1
+    "在字符串输入中也能补全
+    let g:ycm_complete_in_strings = 1
+    "开启 YCM 基于标签引擎
+    let g:ycm_collect_identifiers_from_tags_files=1
+    "注释和字符串中的文字也会被收入补全
+    let g:ycm_collect_identifiers_from_comments_and_strings = 1
+    let g:ycm_seed_identifiers_with_syntax=1
+    "语言关键字补全, 不过python关键字都很短，所以，需要的自己打开
+    let g:ycm_collect_identifiers_from_tags_files = 1
+    " 从第2个键入字符就开始罗列匹配项
+    let g:ycm_min_num_of_chars_for_completion=2
+    "配置文件
+    let g:ycm_global_ycm_extra_conf='~/.vim/bundle/YouCompleteMe/third_party/ycmd'
+    "YouCompleteMe
+
+    "配置ale
+    "使用clang对c和c++进行语法检查，对python使用pylint进行语法检查
+    let g:ale_linters = {
+        \   'c++': ['clang'],
+        \   'c': ['clang'],
+        \   'python': ['pylint'],
+        \}
+
+
     ~~~
 
 ## vim命令
