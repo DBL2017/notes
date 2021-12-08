@@ -105,6 +105,10 @@ vim使用指南、相关配置以及插件管理vim-plug、Vundle、NERDTree、N
     "高亮当前行
     set cursorline
 
+    "快捷键
+    nnoremap <Leader>q :q!<CR>
+    nnoremap <Leader>w :w<CR>
+
     ""插件安装配置
     filetype off
     set rtp+=~/.vim/bundle/Vundle.vim
@@ -236,17 +240,32 @@ vim使用指南、相关配置以及插件管理vim-plug、Vundle、NERDTree、N
     " 从第2个键入字符就开始罗列匹配项
     let g:ycm_min_num_of_chars_for_completion=2
     "配置文件
-    let g:ycm_global_ycm_extra_conf='~/.vim/bundle/YouCompleteMe/third_party/ycmd'
+    let g:ycm_global_ycm_extra_conf='~/.vim/bundle/YouCompleteMe/third_party/ycmd/.ycm_extra_conf.py'
     "YouCompleteMe
 
     "配置ale
+    "标志列始终打开
+    let g:ale_sign_column_always = 1
+    "自定义图标
+    let g:ale_sign_error = '✗'
+    let g:ale_sign_warning = '⚡'
+    "显示Linter名称,出错或警告等相关信息
+    let g:ale_echo_msg_error_str = 'E'
+    let g:ale_echo_msg_warning_str = 'W'
+    let g:ale_echo_msg_format = '[%linter%] %s [%severity%]'
+    "<Leader>s触发/关闭语法检查
+    nmap <Leader>s :ALEToggle<CR>
+    "<Leader>d查看错误或警告的详细信息
+    nmap <Leader>d :ALEDetail<CR>
+    "普通模式下，sp前往上一个错误或警告，sn前往下一个错误或警告
+    nmap sp <Plug>(ale_previous_wrap)
+    nmap sn <Plug>(ale_next_wrap)
     "使用clang对c和c++进行语法检查，对python使用pylint进行语法检查
     let g:ale_linters = {
-        \   'c++': ['clang'],
-        \   'c': ['clang'],
+        \   'c++': ['gcc'],
+        \   'c': ['gcc'],
         \   'python': ['pylint'],
         \}
-
 
     ~~~
 
