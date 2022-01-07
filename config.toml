@@ -21,7 +21,7 @@ disqusShortname = "yourdiscussshortname"  ## 是否开启disqus评论，不要�
 
 [params]
   author = "生如夏花"
-  subtitle = "专注于物联网行业，工业控制软件Linux系统，5G智慧网关，项目管理，软件架构"
+  subtitle = "专注于物联网行业数据采集，嵌入式Linux系统裁剪，5G智慧网关软件开发等"
   keywords = "C语言,Linux系统开发,物联网,博客,项目管理,软件架构"
   description = "专注于物联网行业，包括但不限于5G网关、Linux系统、项目管理以及软件架构"
   busuanzi = true #启用不算子网页统计
