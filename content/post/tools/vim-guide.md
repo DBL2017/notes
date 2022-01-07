@@ -1,7 +1,7 @@
 ---
 title: "vim 使用指南"
 date: 2021-08-06T11:57:50+08:00
-categories: [Tool]
+categories: [Tools]
 tags: [Tool, vim, 编辑器]
 description: 
 draft: false
