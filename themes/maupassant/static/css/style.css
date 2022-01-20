@@ -67,7 +67,7 @@
     content: "\e60d";
 }
 body {
-    background-color:#FFF;
+    background-color:#F0EFE4;
     color:#444;
     font-size: 15px;
     /**
@@ -280,11 +280,18 @@ textarea {
     padding-top:40px;
 }
 #main {
+    margin-top: 20px;
+    margin-bottom: 20px;
+    padding-left: 20px;
+    padding-right: 20px;
     padding-top:20px;
+    background-color: #FFF;
     float:left;
+    border-radius: 5px;
 }
 .post {
-    padding:25px 0 15px;
+    padding:25px 15px;
+    border-bottom: dashed 1px #CCC;  
 }
 .post-title {
     margin:0;
@@ -412,7 +419,7 @@ textarea {
     text-indent: .5em;
 }
 .archive-title {
-    padding-top:20px;
+    /* padding-top:20px; */
     color:#999;
     font-size:1em;
 }
@@ -426,7 +433,7 @@ textarea {
     width:50%;
 }
 .page-navigator {
-    border-top:1px solid #ddd;
+    /* border-top:1px solid #ddd; */
     list-style:none;
     padding:25px 0 0;
     font-size:16px;
@@ -441,8 +448,9 @@ textarea {
     padding:0 10px;
     height:25px;
     line-height:25px;
-    padding:5px 9px;
+    padding:5px 15px;
     border:1px solid #DDD;
+    border-radius: 3px;
 }
 .page-navigator a:hover {
     background:#F8F8F8;
@@ -629,7 +637,7 @@ textarea.textarea {
     padding:10px 40px 10px 0;
 }
 .post-content h2, .comment-content h2 {
-    font-size:1.28571em;
+    font-size:1.6em;
 }
 .post-content img, .comment-content img {
     max-width:100%;
