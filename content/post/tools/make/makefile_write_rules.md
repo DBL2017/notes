@@ -1,7 +1,7 @@
 ---
-title: "编写规则（四）"
-date: 2022-01-27T23:07:25+08:00
-categories: []
+title: "Makefile（四）|编写规则"
+date: 2022-01-27T23:10:05+08:00
+categories: [Makefile]
 tags: [Makefile, makefile, make]
 description: 编写规则
 draft: false
@@ -9,11 +9,11 @@ toc: false
 ---
 
 `Makefile`中的规则是为了说明何时以及如何生成`target`，规则列出了`target`的`prerequisites`和`recipe`。
+<!--more-->
 
 除了第一条规则作为默认规则，其他规则的顺序并不重要。如果第一条规则有多个`target`，那仅有第一个`target`作为默认`target`。以“.”开头的`target`一定不会是默认`target`。
 
 因此当`Makefile`编译多个程序时，会使第一条规则的默认`target`为`all`，`prerequsities`为依赖的多个程序。
-<!--more-->
 
 ## 规则示例
 

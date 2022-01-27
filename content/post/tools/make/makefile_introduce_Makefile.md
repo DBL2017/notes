@@ -1,7 +1,7 @@
 ---
-title: "Makefile简介（二）"
-date: 2022-01-27T23:09:37+08:00
-categories: []
+title: "Makefile（二）|Makefile简介"
+date: 2022-01-27T23:08:58+08:00
+categories: [Makefile]
 tags: [Makefile, makefile, make]
 description: Makefile简介
 draft: false
@@ -9,13 +9,13 @@ toc: false
 ---
 
 `makefile`文件告诉`make`如何编译和链接一个程序。
+<!--more-->
 
 `make`编译3条规则：
 
 * 如果源文件发生改变，那么该源文件必须重新编译。
 * 如果头文件发生改变，那么包含该头文件的源文件必须重新编译。每次编译都会产生一个源文件对应的目标文件。
 * 如果源文件重新编译，那么所有目标文件，无论是之前编译保留的还是新编译的，都必须重新链接生成新的可执行文件。
-<!--more-->
 
 ## 规则介绍
 

@@ -1,14 +1,16 @@
 ---
-title: "编写Makefile（三）"
-date: 2022-01-27T23:08:58+08:00
-categories: []
+title: "Makefile（三）|编写Makefile"
+date: 2022-01-27T23:09:37+08:00
+categories: [Makefile]
 tags: [Makefile, makefile, make]
 description: 编写Makefile
 draft: false
 toc: false
 ---
 
+`Makefiles`中包含5种内容，分别是显式规则、隐含规则、变量定义、指令以及注释。
 <!--more-->
+
 ## Makefiles中包含什么
 
 `Makefiles`中包含5种内容，分别是显式规则、隐含规则、变量定义、指令以及注释。

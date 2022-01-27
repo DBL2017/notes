@@ -1,7 +1,7 @@
 ---
 title: "Makefile学习笔记"
 date: 2022-01-16T19:28:29+08:00
-categories: [Tools]
+categories: [Makefile]
 tags: [Makefile, makefile, make]
 description: Makefile学习笔记
 draft: true
