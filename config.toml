@@ -43,9 +43,13 @@ disqusShortname = "yourdiscussshortname"  ## 是否开启disqus评论，不要�
 
 ## 友情链接，可以多个
 [[params.links]]
-  title = "生如夏花的博客"
-  name = "生如夏花的博客"
-  url = "https://binlin2021.top"
+  title = "Git命令参考手册"
+  name = "Git命令参考手册"
+  url = "https://git-scm.com/docs"
+[[params.links]]
+  title = "GNU make官方文档"
+  name = "GNU make官方文档"
+  url = "https://www.gnu.org/software/make/manual/make.html"
 
 ## 侧边栏广告位
 # [[params.ads]]
