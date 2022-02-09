@@ -4,7 +4,7 @@ date: 2022-01-16T19:28:29+08:00
 categories: [Makefile]
 tags: [Makefile, makefile, make]
 description: Makefile学习笔记
-draft: true
+draft: false
 toc: false
 ---
 
