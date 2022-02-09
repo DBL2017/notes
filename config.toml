@@ -21,12 +21,13 @@ disqusShortname = "yourdiscussshortname"  ## 是否开启disqus评论，不要�
 
 [params]
   author = "生如夏花"
-  subtitle = "专注于物联网行业，工业控制软件Linux系统，5G智慧网关，项目管理，软件架构"
+  subtitle = "专注于物联网行业数据采集，嵌入式Linux系统裁剪，5G智慧网关软件开发等"
   keywords = "C语言,Linux系统开发,物联网,博客,项目管理,软件架构"
   description = "专注于物联网行业，包括但不限于5G网关、Linux系统、项目管理以及软件架构"
   busuanzi = true #启用不算子网页统计
   googleAd = ""  #ca-pub-xxxxxxxxxxxxxx
   localSearch = true # 启用本地搜索
+  fancybox = true #图片点击放大
 
   # 这里我存放在了主题的static文件夹里，根目录的似乎也可以
   # customCSS = ['douban.css', 'other.css']
@@ -42,15 +43,19 @@ disqusShortname = "yourdiscussshortname"  ## 是否开启disqus评论，不要�
 
 ## 友情链接，可以多个
 [[params.links]]
-  title = "生如夏花的博客"
-  name = "生如夏花的博客"
-  url = "https://binlin2021.top"
+  title = "Git命令参考手册"
+  name = "Git命令参考手册"
+  url = "https://git-scm.com/docs"
+[[params.links]]
+  title = "GNU make官方文档"
+  name = "GNU make官方文档"
+  url = "https://www.gnu.org/software/make/manual/make.html"
 
 ## 侧边栏广告位
-[[params.ads]]
-  title = "助力产业智慧升级，云服务器首年88元起，更有千元代金券礼包免费领！"
-  url = "https://cloud.tencent.com/act/cps/redirect?redirect=1048&cps_key=14ff722692ac784fa8c3301c8c28d924&from=console"
-  img = "https://upload-dianshi-1255598498.file.myqcloud.com/345-7c71532bd4935fbdd9a67c1a71e577b1767b805c.200%E7%89%88%E6%9C%ACB.jpg"
+# [[params.ads]]
+#   title = "助力产业智慧升级，云服务器首年88元起，更有千元代金券礼包免费领！"
+#   url = "https://cloud.tencent.com/act/cps/redirect?redirect=1048&cps_key=14ff722692ac784fa8c3301c8c28d924&from=console"
+#   img = "https://upload-dianshi-1255598498.file.myqcloud.com/345-7c71532bd4935fbdd9a67c1a71e577b1767b805c.200%E7%89%88%E6%9C%ACB.jpg"
 
 ## 配置 utteranc评论,教程参考 https://utteranc.es/
 [params.utteranc]
