@@ -1,7 +1,7 @@
 ---
 title: "文件和目录"
 date: 2021-08-18T22:55:48+08:00
-categories: [读书笔记,Unix环境编程]
+categories: [读书笔记]
 tags: [文件和目录, Unix]
 description:
 draft: false

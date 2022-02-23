@@ -1,7 +1,7 @@
 ---
 title: "变量作用域、存储类型以及extern关键字"
 date: 2021-08-17T22:22:18+08:00
-categories: [C]
+categories: [Language-C]
 tags: [C语言,作用域,extern]
 description:
 draft: false
