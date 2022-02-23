@@ -34,13 +34,12 @@ graph TD
 {{</mermaid>}}
 
 ~~~txt
-graph TD
-    A(面试)-->B(笔试)
-    A-->C(面试)
-    C-->C1(数据结构与算法*)
-    C-->C2(计算机网络)
-    C-->C3(操作系统Linux)
-    B-->B1(数据结构与算法*)
+graph LR
+    A(Christmas) -->|Get money| B(Go shopping)
+    B --> C{Let me think}
+    C -->|One| D[Laptop]
+    C -->|Two| E[iPhone]
+    C -->|Three| F[fa:fa-car Car]
 ~~~
 
 {{<mermaid>}}
