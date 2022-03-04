@@ -13,7 +13,7 @@ toc: false
 
 下面是相关页面导航：
 
-* [（一）make简介](../../tools/make/makefile_introduce_make/)
-* [（二）Makefile简介](../../tools/make/makefile_introduce_Makefile/)
-* [（三）编写Makefile](../../tools/make/makefile_write_Makefile/)
-* [（四）编写规则](../../tools/make/makefile_write_rules/)
+* [（一）make简介](../make/makefile_introduce_make/)
+* [（二）Makefile简介](../make/makefile_introduce_Makefile/)
+* [（三）编写Makefile](../make/makefile_write_Makefile/)
+* [（四）编写规则](../make/makefile_write_rules/)
