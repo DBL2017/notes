@@ -78,8 +78,8 @@ body {
     -moz-osx-font-smoothing: grayscale;
 }
 img{
-    width: 30%;
-    height: 30%;
+    width: auto;
+    height: auto;
     max-width: 100%;
     max-height: 100%;	
 }
@@ -100,7 +100,7 @@ mark {
 }
 pre, code {
     font-family:Menlo, Monaco, Consolas, "Lucida Console", "Courier New", monospace;
-    font-size:.92857em;
+    font-size:1.0em;
 }
 pre {
     overflow:auto;
