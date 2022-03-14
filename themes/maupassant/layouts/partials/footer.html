@@ -123,7 +123,7 @@
         }
     };
 </script>
-<script src='https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-MML-AM_CHTML' async></script>
+<script src="https://cdn.bootcdn.net/ajax/libs/mathjax/3.2.0/es5/tex-mml-chtml.min.js"></script>
 
 {{- if .Site.Params.fancybox -}}
 <script type="text/javascript" src='{{ "js/jquery.fancybox.min.js" | relURL }}' async=""></script>
@@ -143,4 +143,4 @@
 <script src='{{ "/js/" | relURL }}{{ . }}'></script>
 {{ end }}
 
-<script src="https://cdn.bootcss.com/mermaid/8.4.8/mermaid.min.js"></script>
+<script type="text/javascript" src='{{ "js/mermaid.min.js" | relURL }}' async=""></script>
