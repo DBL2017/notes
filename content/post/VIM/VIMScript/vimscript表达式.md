@@ -315,6 +315,25 @@ script executed 2 times now
 | 变量名 | 变量说明 | 变量值类型 | 示例 |
 |:------|:--------|:-----------:|:---|
 | `v:arg` | Vim启动时携带的命令行参数 | list of strings | ['vim', 'predefined_var.vim'] |
+| `v:exception` | 最近捕获的异常值 | string | "caught oops" |
+| `v:throwpoint` | 最近捕获异常的位置 | string | "Exceptiohn from test.vim, line 2" |
+
+### 内部函数
+
+查看按函数用途分组的内部函数列表。
+
+#### string函数
+
+| 函数名 | 函数说明 |
+|------:|:-----|
+| `nr2char({expr} [, {utf8}])` | 根据参数值获取对应的ASCII字符 |
+| `list2str({list} [, {utf8}])` | 根据number列表获取对应ASCII字符串 |
+| `char2nr({string} [, {utf8}])` | 返回字符串第一个字符对应的ASCII码 |
+| `str2list({string} [, {utf8}])` | 返回字符串每个字符对应的ASCII码（一个整数list） |
+| `str2nr({string} [, {base} [, {quoted}]])` | 将string转换为为number，可以指定基数（2、8、10、16），会忽略对应基数的前缀， 数字之后的文本会被忽略 |
+| `str2float({string} [, {quoted}])` | 将符合float格式的字符串转为float数值 |
+| `printf({fmt}, {expr1} ...)` | 返回一个字符串 |
+| `escape({string}, {chars})` | 用‘\’转义`string`中出现包含`chars`中的字符 |
 
 ## 函数定义
 
