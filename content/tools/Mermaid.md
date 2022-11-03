@@ -1,6 +1,7 @@
 ---
 title: "Mermaid使用方式"
 date: 2022-02-23T17:57:18+08:00
+categories: [Tools]
 tags: [Mermaid]
 description:
 draft: false

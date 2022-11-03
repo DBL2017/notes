@@ -14,6 +14,7 @@ if [ -d "$CURRENT_DIR/public" ]; then
     rm -rf $CURRENT_DIR/public
 fi
 
+cd $CURRENT_DIR/../
 hugo
 
- ./ossutil64 sync -f --update  --delete $CURRENT_DIR/public/ oss://binlin-notes/
+./ossutil64 sync -f --update  --delete $CURRENT_DIR/../public/ oss://binlin-notes/
