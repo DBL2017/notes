@@ -1,7 +1,7 @@
 ---
 title: "APUE-标准IO(三)"
 date: 2022-03-23T20:56:44+08:00
-categories: [读书笔记]
+categories: [APUE]
 tags: [Unix,文件,标准IO, Unix环境高级编程]
 description: 标准IO是以流为基本对象的。
 draft: false

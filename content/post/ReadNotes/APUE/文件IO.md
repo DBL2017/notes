@@ -1,7 +1,7 @@
 ---
 title: "APUE-文件IO(一)"
 date: 2022-02-24T22:29:11+08:00
-categories: [读书笔记]
+categories: [APUE]
 tags: [Unix, 文件IO, Unix环境高级编程]
 description: Unix环境下的非缓冲IO
 draft: false
