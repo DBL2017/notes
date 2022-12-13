@@ -1,0 +1,20 @@
+<!--
+{{ if .Site.IsServer }}
+{{ $styles := resources.Get "css/main.css" | postCSS }}
+<link rel="stylesheet" href="{{ $styles.RelPermalink }}" />
+{{ else }}
+{{ $styles := $styles | minify | fingerprint | resources.PostProcess }}
+<link rel="stylesheet" href="{{ $styles.RelPermalink }}" integrity="{{ $styles.Data.Integrity }}" />
+{{ end }}
+-->
+
+{{if .Site.Params.fancybox }}
+<link rel="stylesheet" href='{{ "css/jquery.fancybox.min.css" | relURL }}' />
+{{ end }}
+
+<link rel="stylesheet" href='{{ "css/normalize.css" | relURL}}' />
+<link rel="stylesheet" href='{{ "css/style.css" | relURL }}' />
+<!-- custom css -->
+{{ range .Site.Params.customCSS }}
+<link rel="stylesheet" href='{{ "/css/" | relURL }}{{ . }}' />
+{{ end }}
