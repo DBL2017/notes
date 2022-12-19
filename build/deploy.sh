@@ -17,4 +17,5 @@ fi
 cd $CURRENT_DIR/../
 hugo
 
+cd $CURRENT_DIR/
 ./ossutil64 sync -f --update  --delete $CURRENT_DIR/../public/ oss://binlin-notes/
