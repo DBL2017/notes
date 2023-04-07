@@ -1,7 +1,7 @@
 ---
 title: "Linux运维书单"
 date: 2022-11-03T22:26:38+08:00
-categories: [Linux]
+categories: [默认]
 tags: [Linux运维,Linux参考书]
 description:
 draft: false
