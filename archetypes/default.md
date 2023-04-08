@@ -1,11 +1,12 @@
 ---
 title: "{{ replace .Name "-" " " | title }}"
 date: {{ .Date }}
-categories: []
+categories: [默认]
 tags: []
+series: []
 description:
 draft: true
-toc: false
+toc: true
 hiddenFromHomePage: false
 ---
 

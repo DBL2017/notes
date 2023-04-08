@@ -1,9 +1,7 @@
 {{ define "content"}}
 <div class="res-cons">
     <h3 class="archive-title">
-        包含标签
-        <span class="keyword">{{ .Data.Term }}</span>
-        的文章
+        <span class="keyword">{{ .Data.Term }}</span>系列中的文章
     </h3>
 
     {{ range $index,$data := .Paginator.Pages }}
