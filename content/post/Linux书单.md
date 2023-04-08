@@ -3,6 +3,7 @@ title: "Linux运维书单"
 date: 2022-11-03T22:26:38+08:00
 categories: [默认]
 tags: [Linux运维,Linux参考书]
+series: [推荐]
 description:
 draft: false
 toc: true
@@ -73,4 +74,3 @@ hiddenFromHomePage: false
 [《Redis设计与实现》](https://book.douban.com/subject/25900156/)：全面而完整地讲解了Redis的内部机制与实现方式，对Redis的大多数单机功能以及所有多机功能的实现原理进行了介绍，展示了这些功能的核心数据结构以及关键的算法思想。
 
 [《MongoDB权威指南（第2版）》](https://book.douban.com/subject/25798102/)：是一本广受好评的MongoDB权威著作。书中介绍了面向文档的存储方式及利用MongoDB的无模式数据模型处理文档、集合和多个数据库，讲述了如何执行基本的写操作以及各种复杂的条件查询，还介绍了索引、聚合工具以及其他高级查询技术，另外对监控、安全性和身份验证、备份和修复、水平扩展MongoDB数据库等内容也有所涉及。
-

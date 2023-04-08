@@ -1,15 +1,16 @@
 {{ range .AlternativeOutputFormats -}} {{ printf `
 <link rel="%s" type="%s" href="%s" title="%s" />` .Rel .MediaType.Type
 .Permalink $.Site.Title | safeHTML }} {{ end -}}
-<script
-  type="text/javascript"
-  src="https://code.jquery.com/jquery-3.4.0.min.js"
-></script>
+<script type="text/javascript" src="https://code.jquery.com/jquery-3.4.0.min.js"></script>
 
 {{ if .Site.Params.googleAd }}
-<script
-  data-ad-client="{{ .Site.Params.googleAd }}"
-  async
-  src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"
-></script>
+<script data-ad-client="{{ .Site.Params.googleAd }}" async
+  src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+{{ end }}
+
+{{ if .Page.Store.Get "hasMermaid" }}
+<script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.esm.min.mjs';
+  mermaid.initialize({ startOnLoad: true });
+</script>
 {{ end }}

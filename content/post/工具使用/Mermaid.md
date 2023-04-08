@@ -23,7 +23,7 @@ graph TD
     B-->B1(数据结构与算法*)
 ~~~
 
-{{<mermaid>}}
+```mermaid
 graph TD
     A(面试)-->B(笔试)
     A-->C(面试)
@@ -31,8 +31,7 @@ graph TD
     C-->C2(计算机网络)
     C-->C3(操作系统Linux)
     B-->B1(数据结构与算法*)
-{{</mermaid>}}
-
+```
 ~~~txt
 graph LR
     A(Christmas) -->|Get money| B(Go shopping)
@@ -42,15 +41,14 @@ graph LR
     C -->|Three| F[fa:fa-car Car]
 ~~~
 
-{{<mermaid>}}
+```mermaid
 graph LR
     A(Christmas) -->|Get money| B(Go shopping)
     B --> C{Let me think}
     C -->|One| D[Laptop]
     C -->|Two| E[iPhone]
     C -->|Three| F[fa:fa-car Car]
-{{</mermaid>}}
-
+```
 ~~~txt
 sequenceDiagram
     Alice->>+John: Hello John, how are you?
@@ -59,13 +57,13 @@ sequenceDiagram
     John-->>-Alice: I feel great!
 ~~~
 
-{{<mermaid>}}
+```mermaid
 sequenceDiagram
     Alice->>+John: Hello John, how are you?
     Alice->>+John: John, can you hear me?
     John-->>-Alice: Hi Alice, I can hear you!
     John-->>-Alice: I feel great!
-{{</mermaid>}}
+```
 
 ~~~txt
 classDiagram
@@ -91,7 +89,7 @@ classDiagram
     }
 ~~~
 
-{{<mermaid>}}
+```mermaid
 classDiagram
     Animal <|-- Duck
     Animal <|-- Fish
@@ -113,7 +111,7 @@ classDiagram
       +bool is_wild
       +run()
     }
-{{</mermaid>}}
+```
 
 ~~~txt
 pie title Pets adopted by volunteers
@@ -122,9 +120,9 @@ pie title Pets adopted by volunteers
     "Rats" : 15
 ~~~
 
-{{<mermaid>}}
+```mermaid
 pie title Pets adopted by volunteers
     "Dogs" : 386
     "Cats" : 85
     "Rats" : 15
-{{</mermaid>}}
+```
