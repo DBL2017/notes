@@ -3,7 +3,8 @@ title: "Makefile学习笔记"
 date: 2022-01-16T19:28:29+08:00
 categories: [构建工具]
 tags: [Makefile, makefile, make]
-series: ['Make']
+series: [Make]
+series_weight: 0
 description: Makefile学习笔记
 draft: false
 toc: false

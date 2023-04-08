@@ -3,6 +3,8 @@ title: "Lua变量类型(三)"
 date: 2022-07-06T16:33:22+08:00
 categories: [编程语言]
 tags: [Lua,Lua变量]
+series: [Lua]
+series_weight: 3
 description:
 draft: false
 toc: true

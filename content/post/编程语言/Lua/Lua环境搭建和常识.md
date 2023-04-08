@@ -3,6 +3,8 @@ title: "Lua环境搭建和常识（二）"
 date: 2022-07-06T14:27:00+08:00
 categories: [编程语言]
 tags: [Lua, Lua环境搭建]
+series: [Lua]
+series_weight: 2
 description:
 draft: false
 toc: true

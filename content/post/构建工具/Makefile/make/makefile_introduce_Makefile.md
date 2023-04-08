@@ -3,6 +3,8 @@ title: "Makefile（二）|Makefile简介"
 date: 2022-01-27T23:08:58+08:00
 categories: [构建工具]
 tags: [Makefile, makefile, make]
+series: [Make]
+series_weight: 2
 description: Makefile简介
 draft: false
 toc: false

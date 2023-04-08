@@ -4,6 +4,7 @@ date: {{ .Date }}
 categories: [默认]
 tags: []
 series: []
+series_weight: 0
 description:
 draft: true
 toc: true

@@ -3,6 +3,8 @@ title: "Makefile（四）|编写规则"
 date: 2022-01-27T23:10:05+08:00
 categories: [构建工具]
 tags: [Makefile, makefile, make]
+series: [Make]
+series_weight: 4
 description: 编写规则
 draft: false
 toc: false
