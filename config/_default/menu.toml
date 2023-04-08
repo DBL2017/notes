@@ -1,0 +1,23 @@
+## 配置网站菜单
+[[main]]
+    identifier = "categories"
+    name = "分类"
+    url = "/categories/"
+    weight = 2
+[[main]]
+  identifier = "series"
+  name = "系列"
+  url = "/series/"
+  weight = 3
+
+[[main]]
+  identifier = "archives"
+  name = "归档"
+  url = "/archives/"
+  weight = 4
+
+[[main]]
+  identifier = "about"
+  name = "关于"
+  url = "/about/"
+  weight = 5

@@ -1,0 +1,2 @@
+googleAnalytics = ""  # UA-XXXXXXXX-X
+disqusShortname = "yourdiscussshortname"  ## 是否开启disqus评论，不要和utteranc同时开启

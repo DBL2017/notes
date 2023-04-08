@@ -1,0 +1,21 @@
+baseURL = "https://blduan.top"
+languageCode = "zh-CN"
+title = "生如夏花的博客"
+theme = ["maupassant"]
+
+## 保持分类的原始名字（false会做转小写处理）
+preserveTaxonomyNames = true
+## 是否禁止URL Path转小写
+disablePathToLower = true
+
+# 禁止自动生成摘要，需要在文章中手动添加摘要
+# hasCJKLanguage = true
+# summaryLength = 80
+
+# Enable Emoji emoticons support for page content;
+enableEmoji = false
+
+# This will then update the Lastmod parameter for each page using the last git commit date for that content file
+enableGitInfo = true
+
+enableRobotsTXT = false

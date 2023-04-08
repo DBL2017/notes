@@ -354,6 +354,8 @@ textarea {
     margin-top: 20px;
     margin-bottom: 20px;
     padding-top: 20px;
+    padding-left: 10px;
+    padding-right: 10px;
     background-color: #FFF;
     float: left;
     border-radius: 5px;
@@ -361,7 +363,7 @@ textarea {
 
 .post {
     padding: 25px 15px;
-    border-bottom: dashed 1px #CCC;
+    border-bottom: solid 1px #CCC;
 }
 
 .post-title {
