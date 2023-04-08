@@ -3,6 +3,11 @@ languageCode = "zh-CN"
 title = "生如夏花的博客"
 theme = ["maupassant"]
 
+[taxonomies]
+  category = 'categories'
+  series = 'series'
+  tag = 'tags'
+
 googleAnalytics = ""  # UA-XXXXXXXX-X
 
 ## 保持分类的原始名字（false会做转小写处理）
@@ -93,21 +98,26 @@ disqusShortname = "yourdiscussshortname"  ## 是否开启disqus评论，不要�
 ## 配置网站菜单
 
 [menu]
+  [[menu.main]]
+    identifier = "categories"
+    name = "分类"
+    url = "/categories/"
+    weight = 2
 
   [[menu.main]]
-    identifier = "tools"
-    name = "工具"
-    url = "/tools/"
-    weight = 2
+    identifier = "series"
+    name = "系列"
+    url = "/series/"
+    weight = 3
 
   [[menu.main]]
     identifier = "archives"
     name = "归档"
     url = "/archives/"
-    weight = 3
+    weight = 4
 
   [[menu.main]]
     identifier = "about"
     name = "关于"
     url = "/about/"
-    weight = 4
+    weight = 5
