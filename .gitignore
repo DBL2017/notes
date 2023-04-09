@@ -4,3 +4,4 @@ ossutil_output/
 node_modules/
 resources/
 .vscode/
+content/post/.obsidian/

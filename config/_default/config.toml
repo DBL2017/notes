@@ -19,3 +19,5 @@ enableEmoji = false
 enableGitInfo = true
 
 enableRobotsTXT = false
+
+ignorefiles = ['content/post/Template']
