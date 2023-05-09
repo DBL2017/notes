@@ -125,7 +125,10 @@
     window.MathJax = {
         tex2jax: {
             inlineMath: [['$', '$']],
-            processEscapes: true
+            displayMath: [['$$', '$$']],
+            processEscapes: true,
+            processEnvironments: true,
+            skipTags: ['script', 'noscript', 'style', 'textarea', 'pre'],
         }
     };
 </script>
