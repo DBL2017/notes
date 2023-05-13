@@ -1,15 +1,18 @@
 ---
 title: 关于IEEE754浮点数的一点思考
-tags: ["CS-APP","IEEE754","浮点数"]
-categories: [读书笔记]
-top: true
-cover: true
-toc: true
-mathjax: true
-summary: IEEE754定义的浮点数的详细介绍，以及自己的一些理解
 date: 2020-04-18 11:23:50
+categories: [读书笔记]
+tags: ["CS-APP", CSAPP, "IEEE754","浮点数"]
+series: [CSAPP]
+series_weight: 2
+description: IEEE754定义的浮点数的详细介绍，以及自己的一些理解
+mathjax: true
+toc: true
+draft: false
+hiddenFromHomePage: false
 ---
 
+<!--more-->
 
 ## 浮点数定义
 
