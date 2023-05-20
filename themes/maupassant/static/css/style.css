@@ -27,9 +27,6 @@
     -moz-osx-font-smoothing: grayscale;
 }
 
-.icon-search:before {
-    content: "\uea6d";
-}
 
 .icon-air:before {
     content: "\uea6d";
@@ -303,13 +300,13 @@ textarea {
 #search {
     position: relative;
     overflow: hidden;
-    border: 1px solid #888;
+    border: 2px solid #888;
     border-radius: 5px;
 }
 
 #search input {
     padding: 1em 2em .75em 1em;
-    line-height: 1.5;
+    line-height: 1.2;
 }
 
 #search button {
@@ -317,7 +314,7 @@ textarea {
     top: 0;
     right: 10px;
     font-size: 20px;
-    line-height: 1.5;
+    line-height: 1.2;
     border: none;
     padding: 14px 0;
     width: auto;
