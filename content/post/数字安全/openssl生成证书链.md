@@ -18,7 +18,7 @@ hiddenFromHomePage: false
 
 <!--more-->
 
-## 根证书
+## RootCA
 
 ```bash
 openssl genrsa -out root.key 2048
@@ -31,7 +31,7 @@ openssl x509 -text -noout -in root.crt
 openssl pkcs12 -export -out root.pfx -inkey root.key -in root.pem
 ```
 
-## 二级CA
+## 2级CA
 
 ```bash
 openssl genrsa -out secondca.key 2048
