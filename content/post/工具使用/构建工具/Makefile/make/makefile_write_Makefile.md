@@ -1,7 +1,7 @@
 ---
-title: "Makefile（三）|编写Makefile"
+title: "编写Makefile"
 date: 2022-01-27T23:09:37+08:00
-categories: [构建工具]
+categories: [工具使用]
 tags: [Makefile, makefile, make]
 series: [Make]
 series_weight: 3

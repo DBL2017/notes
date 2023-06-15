@@ -1,7 +1,7 @@
 ---
-title: "Makefile（五）|编写Recipe"
+title: "编写Recipe"
 date: 2022-01-27T23:46:08+08:00
-categories: [构建工具]
+categories: [工具使用]
 tags: [Makefile, makefile, make]
 series: [Make]
 series_weight: 5

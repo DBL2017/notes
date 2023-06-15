@@ -1,7 +1,7 @@
 ---
 title: "LSP"
 date: 2022-11-18T23:30:45+08:00
-categories: [文本编辑]
+categories: [工具使用]
 tags: [NVIM, LSP]
 description:
 draft: false

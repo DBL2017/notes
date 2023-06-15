@@ -1,7 +1,7 @@
 ---
-title: "Makefile（四）|编写规则"
+title: "编写规则"
 date: 2022-01-27T23:10:05+08:00
-categories: [构建工具]
+categories: [工具使用]
 tags: [Makefile, makefile, make]
 series: [Make]
 series_weight: 4

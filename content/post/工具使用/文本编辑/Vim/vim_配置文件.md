@@ -1,7 +1,7 @@
 ---
 title: "vim 配置文件"
 date: 2022-02-23T15:33:17+08:00
-categories: [文本编辑]
+categories: [工具使用]
 tags: [vim配置, Tool]
 description:
 draft: false
