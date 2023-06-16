@@ -25,9 +25,9 @@ beian="广电总局"
   name = "GNU make官方文档"
   url = "https://www.gnu.org/software/make/manual/make.html"
 [[links]]
-  title = "Emoji表情网站"
-  name = "Emoji表情网站"
-  url = "https://www.webfx.com/tools/emoji-cheat-sheet/"
+  title = "Emojiall表情网站"
+  name = "Emojiall表情网站"
+  url = "https://www.emojiall.com/"
 
 ## 开启版权声明，协议名字和链接都可以换
 [cc]
