@@ -18,7 +18,7 @@
     let xData = [];
     let item = {};
     // 不能格式化，否则会出现错误
-    '{{ range.Data.Terms.Alphabetical }}'
+    '{{ range .Data.Terms.Alphabetical }}'
     item = {
         "name": "{{ .Term }}",
         "value": '{{ .Count }}'
