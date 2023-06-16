@@ -1,5 +1,6 @@
 {{ define "content"}}
 <div class="post-archive">
+    <div id="echart-{{.Type}}" style="width:auto;height:500px;margin-bottom: 20px;"></div>
     {{ range (where (where .Site.Pages "Type" "in" (slice "post" "posts")) "Kind" "page").GroupByDate "2006" }}
     <h2 id="{{ .Key }}">{{ .Key }}</h2>
     <ul class="listing">
@@ -11,6 +12,85 @@
         {{ end }}
     </ul>
     {{ end }}
-
 </div>
+<script type="text/javascript">
+    let xData = [];
+    let xValue = [];
+    let pageNums = 0;
+    '{{ range (where (where .Site.Pages "Type" "in" (slice "post" "posts")) "Kind" "page").GroupByDate "2006" }}'
+    pageNums += parseInt('{{ len .Pages }}')
+    xData.push('{{.Key}}')
+    xValue.push('{{ len .Pages }}')
+    '{{ end }}'
+    let linkName = '{{ .Type }}'
+    // 初始化
+    let chart = echarts.init(document.getElementById('echart-' + linkName));
+    // 指定图表的配置项和数据
+    let option = {
+        title: {
+            text: '归档' + '(' + pageNums + ')',
+            link: '/' + linkName + '/',
+            target: 'self',
+            textStyle: {
+                fontSize: 26,
+            }
+        },
+        tooltip: {},
+        legend: {
+            data: [{
+                name: '数量',
+                icon: 'roundRect'
+            }]
+        },
+        xAxis: {
+            data: xData.reverse(),
+            type: 'category',
+            axisLabel: {
+                //x轴文字的配置
+                show: true,
+                interval: 0,//使x轴文字显示全
+                rotate: 45,
+                fontSize: 13
+            }
+        },
+        yAxis: {
+        },
+        series: [
+            {
+                name: '数量',
+                type: 'line',
+                colorBy: 'data',
+                // showBackground: true,
+                data: xValue.reverse(),
+                itemStyle: {
+                    borderRadius: [5, 5, 0, 0], // 重点
+                    // 阴影的大小
+                    shadowBlur: 200,
+                    // 阴影水平方向上的偏移
+                    shadowOffsetX: 0,
+                    // 阴影垂直方向上的偏移
+                    shadowOffsetY: 0,
+                    // 阴影颜色
+                    shadowColor: 'rgba(0, 0, 0, 0.2)',
+                    emphasis: {
+                        shadowBlur: 200,
+                        shadowColor: 'rgba(0, 0, 0, 0.5)'
+                    }
+                },
+            }
+        ]
+    };
+    chart.setOption(option)
+    // 点击链接跳转
+    chart.on('click', eConsole);
+    function eConsole(param) {
+        if (typeof param.seriesIndex != 'undefined') {
+            window.location.href = '/' + linkName + '/#' + xData[param.dataIndex]
+        }
+    }
+
+    window.addEventListener("resize", function () {
+        chart.resize()
+    });
+</script>
 {{ end }}
