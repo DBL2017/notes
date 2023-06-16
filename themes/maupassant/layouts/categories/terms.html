@@ -1,6 +1,6 @@
 {{ define "content"}}
 <div class="post-archive">
-    <div id="echart-{{.Type}}" style="width:auto;height:400px;"></div>
+    <div id="echart-{{.Type}}" style="width:auto;height:500px;"></div>
     {{ range .Data.Terms.ByCount }}
     <h2><a href="{{ path.Join $.Data.Plural .Term | urlize | absLangURL }}">{{ .Term }}</a> ({{ .Count }})</h2>
     <ul class="listing">
@@ -17,20 +17,21 @@
     let xData = [];
     let xValue = [];
     // 不能格式化，否则会出现错误
-    {{ range.Data.Terms.Alphabetical }}
-        xData.push({{ .Term }})
-        xValue.push({{ .Count }})
-    {{ end }}
-    let linkName = {{.Type}}
+    '{{ range.Data.Terms.Alphabetical }}'
+    xData.push('{{ .Term }}')
+    xValue.push('{{ .Count }}')
+    '{{ end }}'
+    let linkName = '{{.Type}}'
+    let cateNums = '{{ len .Data.Terms }}'
     // 初始化
     let chart = echarts.init(document.getElementById('echart-' + linkName));
     // 指定图表的配置项和数据
     let option = {
         title: {
-            text: '分类',
+            text: '分类' + '(' + cateNums + ')',
             link: '/' + linkName + '/',
             target: 'self',
-            textStyle:{
+            textStyle: {
                 fontSize: 26,
             }
         },
@@ -74,8 +75,8 @@
         }
     }
 
-    
-    window.addEventListener("resize",function (){
+
+    window.addEventListener("resize", function () {
         chart.resize()
     });
 </script>
