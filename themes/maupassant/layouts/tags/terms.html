@@ -1,6 +1,6 @@
 {{ define "content"}}
 <div class="post-archive">
-    <div id="echart-{{.Type}}" style="width:auto;height:700px;margin-bottom: 10px;"></div>
+    <div id="echart-{{.Type}}" style="width:auto;height:500px;margin-bottom: 20px;"></div>
     {{ range .Data.Terms.ByCount }}
     <h2><a id="{{ .Term }}" href="{{ path.Join $.Data.Plural .Term | urlize | absLangURL }}">{{ .Term }}</a> ({{ .Count
         }})</h2>
@@ -44,7 +44,7 @@
             {
                 type: 'wordCloud',
                 colorBy: 'data',
-                sizeRange: [15, 55],
+                sizeRange: [12, 32],
                 shape: 'circle',
                 width: '100%',
                 height: '100%',
