@@ -2,7 +2,8 @@
 <div class="post-archive">
     <div id="echart-{{.Type}}" style="width:auto;height:500px;"></div>
     {{ range .Data.Terms.ByCount }}
-    <h2><a href="{{ path.Join $.Data.Plural .Term | urlize | absLangURL }}">{{ .Term }}</a> ({{ .Count }})</h2>
+    <h2><a id="{{ .Term}}" href="{{ path.Join $.Data.Plural .Term | urlize | absLangURL }}">{{ .Term }}</a> ({{ .Count
+        }})</h2>
     <ul class="listing">
         {{ range .Pages }}
         <li>
@@ -71,10 +72,9 @@
     chart.on('click', eConsole);
     function eConsole(param) {
         if (typeof param.seriesIndex != 'undefined') {
-            window.location.href = '/' + linkName + '/' + xData[param.dataIndex]
+            window.location.href = '/' + linkName + '/#' + xData[param.dataIndex]
         }
     }
-
 
     window.addEventListener("resize", function () {
         chart.resize()

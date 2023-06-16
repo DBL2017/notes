@@ -4,7 +4,8 @@
 </header>
 <div class="post-archive">
     {{ range .Data.Terms.ByCount }}
-    <h2><a href="{{ path.Join $.Data.Plural .Term | urlize | absLangURL }}">{{ .Term }}</a> ({{ .Count }})</h2>
+    <h2><a id="{{ .Term }}" href="{{ path.Join $.Data.Plural .Term | urlize | absLangURL }}">{{ .Term }}</a> ({{ .Count
+        }})</h2>
     <ul class="listing">
         {{ range .Pages }}
         <li>
