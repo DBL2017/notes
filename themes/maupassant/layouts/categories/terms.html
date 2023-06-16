@@ -1,10 +1,9 @@
 {{ define "content"}}
-<header style="margin-left: 20px;">
-    <h1>共有{{ len .Data.Terms }}个分类</h1>
-</header>
 <div class="post-archive">
+    <div id="echart-{{.Type}}" style="width:auto;height:500px;"></div>
     {{ range .Data.Terms.ByCount }}
-    <h2><a href="{{ path.Join $.Data.Plural .Term | urlize | absLangURL }}">{{ .Term }}</a> ({{ .Count }})</h2>
+    <h2><a id="{{ .Term}}" href="{{ path.Join $.Data.Plural .Term | urlize | absLangURL }}">{{ .Term }}</a> ({{ .Count
+        }})</h2>
     <ul class="listing">
         {{ range .Pages }}
         <li>
@@ -14,6 +13,71 @@
         {{ end }}
     </ul>
     {{ end }}
-
 </div>
+<script type="text/javascript">
+    let xData = [];
+    let xValue = [];
+    // 不能格式化，否则会出现错误
+    '{{ range.Data.Terms.Alphabetical }}'
+    xData.push('{{ .Term }}')
+    xValue.push('{{ .Count }}')
+    '{{ end }}'
+    let linkName = '{{.Type}}'
+    let cateNums = '{{ len .Data.Terms }}'
+    // 初始化
+    let chart = echarts.init(document.getElementById('echart-' + linkName));
+    // 指定图表的配置项和数据
+    let option = {
+        title: {
+            text: '分类' + '(' + cateNums + ')',
+            link: '/' + linkName + '/',
+            target: 'self',
+            textStyle: {
+                fontSize: 26,
+            }
+        },
+        tooltip: {},
+        legend: {
+            data: [{
+                name: '数量',
+                icon: 'roundRect'
+            }]
+        },
+        xAxis: {
+            data: xData,
+            type: 'category',
+            axisLabel: {
+                //x轴文字的配置
+                show: true,
+                interval: 0,//使x轴文字显示全
+                rotate: 45,
+                // margin: 10,
+                fontSize: 13
+            }
+        },
+        yAxis: {
+        },
+        series: [
+            {
+                name: '数量',
+                type: 'bar',
+                colorBy: 'data',
+                // showBackground: true,
+                data: xValue
+            }
+        ]
+    };
+    chart.setOption(option)
+    // 点击链接跳转
+    chart.on('click', eConsole);
+    function eConsole(param) {
+        if (typeof param.seriesIndex != 'undefined') {
+            window.location.href = '/' + linkName + '/#' + xData[param.dataIndex]
+        }
+    }
+
+    window.addEventListener("resize", function () {
+        chart.resize()
+    });
+</script>
 {{ end }}

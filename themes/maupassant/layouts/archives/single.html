@@ -1,7 +1,7 @@
 {{ define "content"}}
 <div class="post-archive">
     {{ range (where (where .Site.Pages "Type" "in" (slice "post" "posts")) "Kind" "page").GroupByDate "2006" }}
-    <h2>{{ .Key }}</h2>
+    <h2 id="{{ .Key }}">{{ .Key }}</h2>
     <ul class="listing">
         {{ range .Pages }}
         <li>
