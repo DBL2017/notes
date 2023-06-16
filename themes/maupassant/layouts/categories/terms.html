@@ -1,6 +1,6 @@
 {{ define "content"}}
 <div class="post-archive">
-    <div id="echart-{{.Type}}" style="width:auto;height:500px;"></div>
+    <div id="echart-{{.Type}}" style="width:auto;height:500px;margin-bottom: 20px;"></div>
     {{ range .Data.Terms.ByCount }}
     <h2><a id="{{ .Term}}" href="{{ path.Join $.Data.Plural .Term | urlize | absLangURL }}">{{ .Term }}</a> ({{ .Count
         }})</h2>
@@ -36,6 +36,7 @@
                 fontSize: 26,
             }
         },
+        // backgroundColor: '#2c343c',
         tooltip: {},
         legend: {
             data: [{
@@ -63,7 +64,22 @@
                 type: 'bar',
                 colorBy: 'data',
                 // showBackground: true,
-                data: xValue
+                data: xValue,
+                itemStyle: {
+                    borderRadius: [5, 5, 0, 0], // 重点
+                    // 阴影的大小
+                    shadowBlur: 200,
+                    // 阴影水平方向上的偏移
+                    shadowOffsetX: 0,
+                    // 阴影垂直方向上的偏移
+                    shadowOffsetY: 0,
+                    // 阴影颜色
+                    shadowColor: 'rgba(0, 0, 0, 0.2)',
+                    emphasis: {
+                        shadowBlur: 200,
+                        shadowColor: 'rgba(0, 0, 0, 0.5)'
+                    }
+                },
             }
         ]
     };

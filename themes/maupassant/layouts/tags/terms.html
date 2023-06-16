@@ -1,6 +1,6 @@
 {{ define "content"}}
 <div class="post-archive">
-    <div id="echart-{{.Type}}" style="width:auto;height:700px;"></div>
+    <div id="echart-{{.Type}}" style="width:auto;height:700px;margin-bottom: 10px;"></div>
     {{ range .Data.Terms.ByCount }}
     <h2><a id="{{ .Term }}" href="{{ path.Join $.Data.Plural .Term | urlize | absLangURL }}">{{ .Term }}</a> ({{ .Count
         }})</h2>
