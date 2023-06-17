@@ -2,7 +2,7 @@
 title: openssl生成证书链
 date: 2023-05-20T10:07:32+08:00
 categories: [数字安全]
-tags: [openssl, ca, cafile, 证书, SSL, TLS, 双向通信校验]
+tags: [openssl, CA, cafile, 证书, SSL, TLS, 双向通信校验]
 series: []
 series_weight: 0
 description:
