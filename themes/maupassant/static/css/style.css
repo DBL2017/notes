@@ -975,9 +975,10 @@ screen and (max-width:1057px) {
     }
 
     #secondary {
-        width: 175px;
+        /* width: 175px;
         margin-top: 35px;
-        padding-top: 5px;
+        padding-top: 5px; */
+        display: none;
     }
 
     .post-content {
