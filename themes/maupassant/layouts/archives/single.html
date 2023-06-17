@@ -38,9 +38,17 @@
         tooltip: {},
         legend: {
             data: [{
-                name: '数量',
+                name: '折线图',
+                icon: 'roundRect'
+            }, {
+                name: '柱图',
                 icon: 'roundRect'
             }]
+        },
+        grid: {
+            top: 100,
+            bottom: 60,
+            containLabel: true,
         },
         xAxis: {
             data: xData.reverse(),
@@ -57,11 +65,33 @@
         },
         series: [
             {
-                name: '数量',
+                name: '折线图',
                 type: 'line',
                 colorBy: 'data',
                 // showBackground: true,
                 data: xValue.reverse(),
+                itemStyle: {
+                    borderRadius: [5, 5, 0, 0], // 重点
+                    // 阴影的大小
+                    shadowBlur: 200,
+                    // 阴影水平方向上的偏移
+                    shadowOffsetX: 0,
+                    // 阴影垂直方向上的偏移
+                    shadowOffsetY: 0,
+                    // 阴影颜色
+                    shadowColor: 'rgba(0, 0, 0, 0.2)',
+                    emphasis: {
+                        shadowBlur: 200,
+                        shadowColor: 'rgba(0, 0, 0, 0.5)'
+                    }
+                },
+            },
+            {
+                name: '柱图',
+                type: 'bar',
+                colorBy: 'data',
+                // showBackground: true,
+                data: xValue,
                 itemStyle: {
                     borderRadius: [5, 5, 0, 0], // 重点
                     // 阴影的大小

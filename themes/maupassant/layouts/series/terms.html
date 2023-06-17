@@ -16,6 +16,7 @@
 </div>
 <script type="text/javascript">
     let xData = [];
+    let yData = [];
     // 不能格式化，否则会出现错误
     '{{ range .Data.Terms.Alphabetical}}'
     item = {
@@ -23,6 +24,7 @@
         "value": '{{ .Count }}'
     }
     xData.push(item)
+    yData.push("{{ .Term }}")
     '{{ end }}'
     let linkName = '{{ .Type }}'
     let cateNums = '{{ len .Data.Terms }}'
@@ -40,6 +42,17 @@
             }
         },
         tooltip: {},
+        legend: {
+            orient: "vertical",
+            left: "left",
+            data: yData,
+            top: 60,
+        },
+        grid: {
+            top: 100,
+            bottom: 60,
+            containLabel: true,
+        },
         // backgroundColor: '#2c343c',
         textStyle: {
             color: 'rgba(255, 255, 255, 0.3)'
