@@ -8,7 +8,6 @@ draft: false
 toc: true
 hiddenFromHomePage: false
 ---
-
 什么是 LSP（Language Server Protocol）？
 
 LSP 如何工作？
@@ -16,7 +15,6 @@ LSP 如何工作？
 neovim 是怎么支持 LSP 的以及要如何配置 LSP？
 
 nvim-lspconfig，mason 等插件的安装配置。
-
 <!--more-->
 
 ## LSP
