@@ -1,8 +1,8 @@
 ---
-title: 基于mosquitto搭建mqtt+tls通信
+title: 基于SSL的MQTT双向加密通信
 date: 2023-05-20T10:00:29+08:00
 categories: [数字安全]
-tags: [MQTT, mosquitto, ssl/tls, 证书, 双向通信验证]
+tags: [MQTT, mosquitto, MQTTX, SSL, TLS, SSL/TLS, 证书, 双向通信验证]
 series: []
 series_weight: 0
 description:
@@ -97,6 +97,7 @@ use_subject_as_username false
 此处使用的证书是由 [openssl生成证书链](../openssl生成证书链)文档中生成。
 
 其中的参数意义如下：
+
 | 参数                     | 含义                                                                                                                                                                                                                                   |
 | ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | listener                 | Listen for incoming network connection on the specified port. A second optional argument allows the listener to be bound to a specific ip address/hostname.                                                                            |
@@ -153,6 +154,7 @@ password_file /etc/mosquitto/password_file
 `mosquitto_sub -h localhost -p 8883 --cafile ~/ca/client/full.crt --key ~/ca/client/client.key --cert ~/ca/client/client.crt -t "test" -i "client" -d`
 
 mosquitto_sub的参数说明如下：
+
 | mosquitto_sub参数 | 说明                                                    |
 | ----------------- | ------------------------------------------------------- |
 | --cafile          | 根证书                                                  |

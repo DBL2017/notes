@@ -1,3 +1,6 @@
+# 单独运行hugo命令，默认environment=production
+# hugo --environment staging 这条命令会将environment设置为staging
+# hugo server 这条命令会将environment设置为development
 baseURL = "https://blduan.top"
 languageCode = "zh-CN"
 title = "生如夏花的博客"
