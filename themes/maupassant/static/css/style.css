@@ -360,7 +360,7 @@ textarea {
 }
 
 .post {
-    padding: 25px 15px;
+    padding: 25px 15px 5px 15px;
     border-bottom: solid 1px #CCC;
 }
 
@@ -1225,10 +1225,14 @@ screen and (min-width: 48em) {
 }
 
 /* read more*/
+.readmore {
+    height: 40px;
+}
 .readmore a {
     font-size: 14px;
+    line-height: 1.7;
     color: #444;
-    margin: -10px 0;
+    /* margin: -10px 0; */
     padding: 5px 10px;
     border: 1px solid #ddd;
     border-radius: 5px;
