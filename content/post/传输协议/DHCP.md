@@ -1,10 +1,10 @@
 ---
 title: DHCP
 date: 2023-06-12T15:17:22+08:00
-categories: [工业协议]
-tags: [工业协议,DHCP]
-series: [工业协议]
-series_weight: 0
+categories: [传输协议]
+tags: [传输协议,DHCP]
+series: [传输协议]
+series_weight: 2
 description:
 draft: true
 toc: true
