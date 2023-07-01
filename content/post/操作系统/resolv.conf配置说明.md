@@ -6,14 +6,16 @@ tags: [DNS, resolver, resolv.conf, 域名, 域名解析]
 series: []
 series_weight: 0
 description:
-draft: true
+draft: false
 toc: true
 mathjax: false
 hiddenFromHomePage: false
 ---
-在Linux中，**resolver**（域名解析器）是一组进行域名转换函数组成的库。具体来说，就是通过**查询DNS（Domain Name Server）将域名转换为IP地址**。
+在Linux中，**resolver**（域名解析器）是一组进行域名转换函数组成的库。
 
-在Linux中，/etc/resolv.conf文件被称为域名查询的配置文件。具体来说，/etc/resolv.conf是域名解析器的配置文件。
+具体来说，就是通过**查询DNS（Domain Name Server）将域名转换为IP地址**。
+
+/etc/resolv.conf是域名解析器的配置文件。
 <!--more-->
 
 ## nameserver
