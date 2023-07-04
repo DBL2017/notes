@@ -2,7 +2,7 @@
 title: 对称密码之Feistel网络
 date: 2023-04-17T20:12:56+08:00
 categories: [读书笔记]
-tags: [密码, 密码学, 密码技术, DES, Feistel, 对称密码]
+tags: [图解密码技术, 密码, 密码学, 密码技术, DES, Feistel, 对称密码]
 series: [图解密码技术]
 series_weight: 2
 description:
