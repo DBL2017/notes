@@ -2,7 +2,7 @@
 title: TLS
 date: 2023-07-08T21:23:44+08:00
 categories: [读书笔记]
-tags: [SSL, TLS, SSL/TLS, 主密钥, Diffie-Hellman, TLS握手, GCM, 伪随机函数, PRF, Handshake]
+tags: [图解密码技术, SSL, TLS, SSL/TLS, 主密钥, Diffie-Hellman, TLS握手, GCM, 伪随机函数, PRF, Handshake]
 series: [图解密码技术]
 series_weight: 14
 description:
