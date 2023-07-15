@@ -1,7 +1,7 @@
 {{ define "content"}}
 <div class="post-archive">
     <div id="echart-{{.Type}}" style="width:auto;height:500px;margin-bottom: 20px;"></div>
-    {{ range .Data.Terms.ByCount }}
+    {{ range .Data.Terms.Alphabetical }}
     <h2><a id="{{ .Term}}" href="{{ path.Join $.Data.Plural .Term | urlize | absLangURL }}">{{ .Term }}</a> ({{ .Count
         }})</h2>
     <ul class="listing">
