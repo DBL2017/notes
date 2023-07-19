@@ -1,0 +1,287 @@
+---
+title: MQTT服务质量
+date: 2023-07-18T23:29:49+08:00
+categories: [传输协议]
+tags: [传输协议, MQTT, QoS, 服务质量, QoS1, QoS2, QoS0]
+series: [MQTT]
+series_weight: 5
+description:
+draft: false
+toc: true
+mathjax: false
+hiddenFromHomePage: false
+---
+MQTT Quality of Service（QoS，服务质量）是消息发送方和接收方之间的协议，用于定义消息的传递保证级别。
+
+QoS具有3个级别，分别是：
+1. 最多一次（QoS 0）
+2. 至少一次（QoS 1）
+3. 确定一次（QoS 2）
+<!--more-->
+
+## 消息传递原理
+
+MQTT消息从发布者到订阅者中间有两个过程，一是发布者将消息发送给代理，二是代理将消息传递给订阅者。
+
+具体过程如下图所示：
+
+```mermaid
+sequenceDiagram
+    participant 发布者
+    participant Broker
+    participant 订阅者
+    autonumber
+
+    订阅者 ->> Broker: SUBSCRIBE(Topic, QoS)
+    发布者 ->> Broker: PUBLISH(Payload, Topic, QoS)
+    Broker ->> 订阅者: PUBLISH(Payload, Topic, QoS)
+```
+
+发布者在发送消息给MQTT代理时会指定消息主题以及QoS级别。
+
+MQTT代理根据消息主题将消息传递给对应的订阅者时会**使用订阅者订阅主题时指定的QoS级别**。
+
+**如果订阅者订阅主题时指定的QoS级别小于发布者发布消息时指定的QoS级别，那么MQTT代理在传递消息给订阅者时使用的QoS级别就会比接受发布者发送的消息的QoS级别低**。
+
+一句话总结，**MQTT代理传递消息给订阅者的QoS级别取决于订阅者订阅主题时指定的QoS级别**。
+
+## QoS的工作方式
+
+服务质量（QoS）在MQTT中扮演者重要角色，其主要作用就是能够让客户端根据网络可靠性和应用程序要求来选择具体的QoS级别。
+
+下面是3种不同QoS级别的工作原理
+
+### QoS0
+
+MQTT QoS的最低级别，表示消息最多发送一次。
+
+MQTT代理在接收到该QoS级别的消息之后不会对其进行确认，发布者也不会多次发布。
+```mermaid
+sequenceDiagram
+    participant Sender
+    participant Receiver
+    
+    autonumber
+    Sender ->> Receiver: PUBLISH(Payload, Topic, QoS=0)
+```
+
+### QoS1
+
+MQTT QoS1级别，表示消息最少发送一次。
+
+当发送方使用QoS1发布消息时，发送方会保留消息副本，直到接收到来自接收方返回的PUBACK报文，以确认接收方成功接收为止，否则会不断重复发布消息。
+
+当接受方收到消息时可以立即进行处理，如果接收方为订阅者则需要向MQTT代理返回PUBACK消息，如果接受方为MQTT代理则需要将消息传递给已订阅的订阅者，并返回PUBACK给发送方。
+```mermaid
+sequenceDiagram
+    participant Sender
+    participant Receiver
+    
+    autonumber
+    Sender ->> Sender: Store PUBLISH
+    loop Send Intervall
+    Sender ->> Receiver: PUBLISH(Payload, DUP, PacketId=100, QoS=1)
+    end
+    Receiver ->> Sender: PUBACK(PacketId=100)
+    Sender ->> Sender: Delete PUBLISH
+    Sender ->> Sender: Release PacketId
+```
+
+PUBACK报文内容如下图：
+![](PUBACK.png)
+
+#### 消息重复原因
+
+一般有两种情况导致发送方收不到PUBACK报文：
+1. PUBLISH报文没有到达接收方。
+2. PUBLISH报文到达接收方，接受方的PUBACK报文未到达发送方。
+
+对于第1种情况，虽然发送方重传了PUBLISH报文，但实际上接收方仅接收到一次，**不存在消息重复**。
+```mermaid
+sequenceDiagram
+    participant Sender
+    participant Receiver
+    
+    autonumber
+    Sender ->> Sender: Store PUBLISH
+    Sender ->> Receiver: PUBLISH(Payload, PacketId=100, DUP=0, QoS=1)
+    note right of Sender: Transport failure
+    Sender ->>+ Receiver: PUBLISH(Payload, PacketId=100, DUP=1, QoS=1)
+    Receiver ->>- Sender: PUBACK(PacketId=100)
+    Sender ->> Sender: Delete PUBLISH
+    Sender ->> Sender: Release PacketIds
+```
+
+对于第2种情况，在发送方重传PUBLISH报文时，接收方已经接收到PUBLISH报文了，这就**会导致消息重复**。
+```mermaid
+sequenceDiagram
+    participant Sender
+    participant Receiver
+    
+    autonumber
+    Sender ->> Sender: Store PUBLISH
+    Sender ->> Receiver: PUBLISH(Payload, PacketId=100, DUP=0, QoS=1)
+    Receiver ->> Sender: PUBACK(PacketId=100)
+    note left of Receiver: Transport failure
+    Sender ->>+ Receiver: PUBLISH(Payload, PacketId=100, DUP=1, QoS=1)
+    Receiver ->>- Sender: PUBACK(PacketId=100)
+    Sender ->> Sender: Delete PUBLISH
+    Sender ->> Sender: Release PacketId
+```
+
+
+值得注意的是，MQTT发送方在重传时会设置PUBLISH报文中的DUP标志为1，表示是一个重复的报文。
+
+#### DUP参数的作用
+
+虽然发送方在重传PUBLISH报文时，会将报文中的DUP标志设置为1（表示该报文是重复的），但是接收方并不能因此就假定曾经接受过该报文。从这儿看出**DUP标志的意义不大**。
+
+这是因为对于接收方来说存在以下三种情况：
+
+第一种情况如下图所示：
+```mermaid
+sequenceDiagram
+    participant Sender
+    participant Receiver
+    
+    autonumber
+    Sender ->> Sender: Store PUBLISH
+    Sender ->> Receiver: PUBLISH(Payload, PacketId=100, DUP=0, QoS=1)
+    note right of Sender: Transport failure
+    Sender ->>+ Receiver: PUBLISH(Payload, PacketId=100, DUP=1, QoS=1)
+    Receiver ->>- Sender: PUBACK(PacketId=100)
+    Sender ->> Sender: Delete PUBLISH
+    Sender ->> Sender: Release PacketId
+```
+从图中可以看出，虽然发送方发送的第2个报文中的DUP标志为1，但是**接收方事实上只收到1个报文**，因此必须当作新消息来进行处理。
+
+第二种情况如下图所示：
+```mermaid
+sequenceDiagram
+    participant Sender
+    participant Receiver
+    
+    autonumber
+    Sender ->> Sender: Store PUBLISH
+    Sender ->> Receiver: PUBLISH(Payload, PacketId=100, DUP=0, QoS=1)
+    Receiver ->> Sender: PUBACK(PacketIds=100)
+    note left of Receiver: Transport failure
+    Sender ->>+ Receiver: PUBLISH(Payload, PacketId=100, DUP=1, QoS=1)
+    Receiver ->>- Sender: PUBACK(PacketId=100)
+    Sender ->> Sender: Delete PUBLISH
+    Sender ->> Sender: Release PacketId
+```
+从图中可以看出，接收方分别在步骤1、3处**接收到两个报文，报文PacketId相同并且第2个报文DUP为1**，这可以确定为重复的报文。
+
+第三种情况如下图所示：
+```mermaid
+sequenceDiagram
+    participant Sender
+    participant Receiver
+    
+    autonumber
+    rect rgb(200, 150, 255)
+    Sender ->> Sender: Store PUBLISH
+    Sender ->>+ Receiver: PUBLISH(Payload, PacketId=100, DUP=0, QoS=1)
+    Receiver ->>- Sender: PUBACK(packetId=100)
+    Sender ->> Sender: Delete PUBLISH
+    Sender ->> Sender: Release packetId=100
+    end
+    
+    rect rgb(191, 223, 255)
+    Sender ->> Sender: Store PUBLISH
+    Sender ->> Receiver: PUBLISH(Payload, PacketId=100, DUP=0, QoS=1)
+    note right of Sender: Transport failure
+    Sender ->>+ Receiver: PUBLISH(Payload, PacketId=100, DUP=1, QoS=1)
+    Receiver ->>- Sender: PUBACK(packetId=100)
+    Sender ->> Sender: Delete PUBLISH
+    Sender ->> Sender: Release packetId=100
+    end
+```
+从图中可以看出，第1次PUBLISH/PUBACK报文交互已经完成，PacketId=100的标识符变为可用状态。
+
+当发送方再次使用该PacketId=100发送全新的PUBLISH报文且第1次发送失败，第2次重传该PUBLISH报文，**接收方接收到的报文和上次的PacketId相同并且DUP为1，但是是全新的报文**。
+
+**由于无法区分相同PacketId的报文是否属于重复报文，因此都必须当作全新的报文来进行处理**。因此在使用QoS1时，消息的重复在协议层面是无法避免的。
+
+### QoS2
+
+MQTT消息传递最高级别，消息确保传递一次。
+
+为了实现在这个目的，QoS2就需要**解决QoS1中相同PacketId是否属于重复报文的问题**。
+
+为了解决这个问题，QoS新增了一次交互流程PUBREL/PUBCOMP用于收发双方确认可以释放并重新使用PacketId，具体过程如下图所示：
+```mermaid
+sequenceDiagram
+    participant Sender
+    participant Receiver
+    
+    autonumber
+    Sender ->> Sender: Store PUBLISH
+    loop Send Interval
+    Sender ->> Receiver: PUBLISH(Payload, PacketId=100, QoS=2)
+    end
+    Receiver ->> Sender: PUBREC(packetId=100)
+    Sender ->> Sender: Delete PUBLISH
+    Sender ->> Sender: Store PUBREL
+    loop Send Interval
+    Sender ->> Receiver: PUBREL(PacketId=100)
+    end
+    Receiver ->> Receiver: Relese packetId
+    Receiver ->> Sender: PUBCOMP(packetId=100)
+    Sender ->> Sender: Delete PUBREL
+    Sender ->> Sender: Relese packetId
+```
+
+1. 当发送方发送第一笔PUBLISH之后，在收到接收方反馈的PUBREC报文之前，会再次重复发送DUP=1的PUBLISH报文。
+2. 当接收方收到QoS2的PUBLISH报文后，会向发送方返回PUBREC报文用于确认接收成功，并转发报文给订阅者。
+
+PUBREC报文示例如下图所示：
+![](PUBREC.png)
+
+3. 当发送方收到接收方返回的PUBREC确认报文之后，就可以丢弃原始的PUBLISH报文。
+4. 此时发送方缓存PUBREL报文（用于通知接受方可以释放PacketId），并向接收方发送第一笔PUBREL报文。
+5. 发送方在收到接收方对于PUBREL报文的确认（PUBCOMP）之前，会再次重复发送PUBREL报文。
+
+PUBREL报文示例如下图所示：
+![](PUBREL.png)
+
+6. 当接收方收到PUBREL报文后，就可以释放PacketId，即对接收方来说**该PacketId可以用于标识新报文了**。
+7. 接收方随后返回PUBCOMP报文用于通知发送方已收到PUBREL报文。
+8. 发送方收到PUBCOMP报文后，释放PacketId，表示这一次报文传递结束。其后**PacketId可以用于表示新报文**。
+
+PUBCOMP报文示例如下图所示：
+![](PUBCOMP.png)
+
+## 注意事项
+
+### 为什么QoS2能够保证消息不重复？
+
+QoS2保证消息不丢失的原理和QoS1相同，即在收到确认（PUBREC）之前不停的发送消息。
+
+对于QoS1来说，消息重复的根本原因在于**接收方无法确认收到相同PacketId的报文是全新报文还是没有收到响应重传的**。
+
+因此消息去重的关键就在于**通信双方如果正确同步释放PacketId，即无论是重传消息还是发布新消息，一定要和对端先达成共识**。
+
+相比QoS1，QoS2增加了PUBREL/PUBCOMP报文流程，正式该流程保证了消息不会重复。
+
+QoS2使用以下三个约束保证了消息不重复：
+1. **发送方在收到PUBREC报文之前传输的PUBLISH报文（除了第一笔）都属于重复报文**。
+2. 发送方收到PUBREC报文并发出PUBREL报文之后，就进入了PacketId释放流程，不能再使用当前的PacketId重传PUBLISH报文。
+3. 同时发送方在收到接收方返回的PUBCOMP报文确认接收方完成释放PacketId之前，也不能使用当前PacketId发布新消息。
+
+### 发布者与订阅者之前的QoS级别差异
+
+由于消息发布者到MQTT代理于MQTT代理到订阅者是两个过程，因此这两个过程中的QoS级别就完全有可能不一致，这就会导致消息重复、丢失等问题。
+
+例如，发布者使用QoS2级别发送消息，而订阅者订阅主题时使用QoS1，此时订阅者就有可能接收到重复的消息。
+
+### QoS1和QoS2的消息存储
+
+当MQTT客户端启用持久会话并之前使用QoS1或QoS2订阅过主题，那么在客户端脱机之后，代理仍会为该客户端存储该订阅主题上的消息，直到客户端再次可用。
+
+## 参考文档
+
+> [MQTT QoS 0, 1, 2 介绍 | EMQ (emqx.com)](https://www.emqx.com/zh/blog/introduction-to-mqtt-qos)
+> 
+> [What is MQTT Quality of Service (QoS) 0,1, & 2? – MQTT Essentials: Part 6 (hivemq.com)](https://www.hivemq.com/blog/mqtt-essentials-part-6-mqtt-quality-of-service-levels/)
