@@ -221,12 +221,14 @@ sequenceDiagram
     loop Send Interval
     Sender ->> Receiver: PUBLISH(Payload, PacketId=100, QoS=2)
     end
+    Receiver ->> Receiver: Store PUBLISH
     Receiver ->> Sender: PUBREC(packetId=100)
     Sender ->> Sender: Delete PUBLISH
     Sender ->> Sender: Store PUBREL
     loop Send Interval
     Sender ->> Receiver: PUBREL(PacketId=100)
     end
+    Receiver ->> Receiver: Delete PUBREL
     Receiver ->> Receiver: Relese packetId
     Receiver ->> Sender: PUBCOMP(packetId=100)
     Sender ->> Sender: Delete PUBREL
