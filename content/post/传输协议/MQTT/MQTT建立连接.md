@@ -77,7 +77,7 @@ MQTT的连接通常是客户端将CONNCECT报文发送给代理来启动连接�
 如果**CONNECT报文格式不正确**，或**从打开网络套接字到具体发送CONNECT报文时间过长**（TCP已经连接但未发送MQTT CONNECT报文），代理将会终止连接，以阻止恶意客户端。
 
 CONNECT报文中会携带参数：ClientID、CleanSession、Username/Password、WillMessage、Keep Alive等。
-![](CONNECT.png)
+![](MQTT建立连接/CONNECT.png)
 
 #### ClientID
 
