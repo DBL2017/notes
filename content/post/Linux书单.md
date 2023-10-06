@@ -1,11 +1,14 @@
 ---
-title: "Linux运维书单"
+title: Linux运维书单
 date: 2022-11-03T22:26:38+08:00
-categories: [默认]
-tags: [Linux运维,Linux参考书]
-series: [推荐]
+categories:
+  - 默认
+tags:
+  - Linux运维
+  - Linux参考书
+series: []
 series_weight: 0
-description:
+description: 
 draft: false
 toc: true
 hiddenFromHomePage: false

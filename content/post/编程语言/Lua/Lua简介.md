@@ -1,11 +1,14 @@
 ---
-title: "Lua简介(一)"
+title: Lua简介(一)
 date: 2022-07-04T15:18:33+08:00
-categories: [编程语言]
-tags: [Lua, Lua简介]
-series: [Lua]
+categories:
+  - 编程语言
+tags:
+  - Lua
+  - Lua简介
+series: []
 series_weight: 1
-description:
+description: 
 draft: false
 toc: true
 ---

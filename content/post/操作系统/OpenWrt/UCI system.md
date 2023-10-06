@@ -1,11 +1,19 @@
 ---
 title: UCI system
 date: 2023-08-03T22:38:57+08:00
-categories: [操作系统]
-tags: [OpenWrt, UCI, config, section, option, libuci]
-series: [OpenWrt]
+categories:
+  - 操作系统
+tags:
+  - OpenWrt
+  - UCI
+  - config
+  - section
+  - option
+  - libuci
+series:
+  - 嵌入式系统
 series_weight: 0
-description:
+description: 
 draft: true
 toc: true
 mathjax: false

@@ -1,11 +1,29 @@
 ---
 title: Linux下手动配置网络
 date: 2023-06-26T10:19:40+08:00
-categories: [操作系统]
-tags: [DNS, Linux, 域名, 域名解析, 配置文件, hosts, resolv.conf, ifconfig, 静态路由, 默认路由, DNS服务器, nameserver, GW, 主机路由, 广播地址, route]
-series: []
+categories:
+  - 操作系统
+tags:
+  - DNS
+  - Linux
+  - 域名
+  - 域名解析
+  - 配置文件
+  - hosts
+  - resolv.conf
+  - ifconfig
+  - 静态路由
+  - 默认路由
+  - DNS服务器
+  - nameserver
+  - GW
+  - 主机路由
+  - 广播地址
+  - route
+series:
+  - 嵌入式系统
 series_weight: 0
-description:
+description: 
 draft: false
 toc: true
 mathjax: false

@@ -1,11 +1,18 @@
 ---
 title: resolv.conf配置说明
 date: 2023-06-29T23:19:54+08:00
-categories: [操作系统]
-tags: [DNS, resolver, resolv.conf, 域名, 域名解析]
-series: []
+categories:
+  - 操作系统
+tags:
+  - DNS
+  - resolver
+  - resolv.conf
+  - 域名
+  - 域名解析
+series:
+  - 嵌入式系统
 series_weight: 0
-description:
+description: 
 draft: false
 toc: true
 mathjax: false

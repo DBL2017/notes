@@ -1,11 +1,19 @@
 ---
-title: "APUE-文件IO(一)"
+title: 文件IO
 date: 2022-02-24T22:29:11+08:00
-categories: [读书笔记]
-tags: [APUE, Unix, 文件IO, Unix环境高级编程]
+categories:
+  - 读书笔记
+tags:
+  - APUE
+  - Unix
+  - 文件IO
+  - Unix环境高级编程
 description: Unix环境下的非缓冲IO
 draft: false
 toc: true
+series:
+  - APUE
+series_weight: 0
 ---
 
 本节主要介绍不带缓冲的I/O（unbuffered I/O），不带缓冲指的是每个`read`和`write`都会调用内核中的一个系统调用。

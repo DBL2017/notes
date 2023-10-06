@@ -1,11 +1,29 @@
 ---
 title: Linux路由表
 date: 2023-07-01T12:27:43+08:00
-categories: [操作系统]
-tags: [Linux, 路由表, 路由, route, GW, IP, 路由选择, 静态路由, netmask, 网关, 路由标志, 路由种类, 主机路由, 网络路由, 默认路由, IP选路]
-series: []
+categories:
+  - 操作系统
+tags:
+  - Linux
+  - 路由表
+  - 路由
+  - route
+  - GW
+  - IP
+  - 路由选择
+  - 静态路由
+  - netmask
+  - 网关
+  - 路由标志
+  - 路由种类
+  - 主机路由
+  - 网络路由
+  - 默认路由
+  - IP选路
+series:
+  - 嵌入式系统
 series_weight: 0
-description:
+description: 
 draft: false
 toc: true
 mathjax: false

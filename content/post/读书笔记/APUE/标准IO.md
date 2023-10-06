@@ -1,11 +1,20 @@
 ---
-title: "APUE-标准IO(三)"
+title: 标准IO
 date: 2022-03-23T20:56:44+08:00
-categories: [读书笔记]
-tags: [APUE,Unix,文件,标准IO, Unix环境高级编程]
+categories:
+  - 读书笔记
+tags:
+  - APUE
+  - Unix
+  - 文件
+  - 标准IO
+  - Unix环境高级编程
 description: 标准IO是以流为基本对象的。
 draft: false
 toc: true
+series:
+  - APUE
+series_weight: 2
 ---
 
 标准I/O库由ISO C标准制定的。标准I/O库相对于系统I/O处理了很多细节，比如缓冲区分配、以优化的块大小执行I/O（这个数据存储在`stat`结构体中的`st_blksize`字段）等。
