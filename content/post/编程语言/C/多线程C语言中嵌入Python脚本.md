@@ -569,7 +569,11 @@ if (PyErr_Occurred())
     PyObject* str_exc = PyObject_Str(value);
     const char* error_message = PyUnicode_AsUTF8(str_exc);
 
-    print_log("%s\n", error_message);
+    if (output != NULL)
+    {
+        memset(output, 0x00, size);
+        snprintf(output, size, "%s", error_message);
+    }
 
     // Clean up
     Py_DECREF(type);
