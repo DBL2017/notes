@@ -1,11 +1,20 @@
 ---
-title: 基于SSL的MQTT双向加密通信
+title: 基于SSL的MQTT双向认证加密通信
 date: 2023-05-20T10:00:29+08:00
-categories: [数字安全]
-tags: [MQTT, mosquitto, MQTTX, SSL, TLS, SSL/TLS, 证书, 双向通信验证]
-series: []
+categories:
+  - 数字安全
+tags:
+  - MQTT
+  - mosquitto
+  - MQTTX
+  - SSL
+  - TLS
+  - SSL/TLS
+  - 证书
+  - 双向通信验证
+series: 
 series_weight: 0
-description:
+description: 
 draft: false
 toc: true
 mathjax: false
@@ -169,4 +178,3 @@ mosquitto_sub的参数说明如下：
 | -d                | debug                                                   |
 | -V                | 指定MQTT版本，可选mqttv5 mqttv31 mqtt311                |
 | --help            | 用法说明                                                |
-
