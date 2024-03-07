@@ -1,6 +1,9 @@
 {{ define "content"}}
 <div class="post-archive">
+    {{ if .Site.Params.echart }}
     <div id="echart-{{.Type}}" style="width:auto;height:500px;margin-bottom: 20px;"></div>
+    {{ end }}
+
     {{ range .Data.Terms.Alphabetical }}
     <h2><a id="{{ .Term}}" href="{{ path.Join $.Data.Plural .Term | urlize | absLangURL }}">{{ .Term }}</a> ({{ .Count
         }})</h2>
@@ -14,6 +17,8 @@
     </ul>
     {{ end }}
 </div>
+
+{{ if .Site.Params.echart }}
 <script type="text/javascript">
     let xData = [];
     let xValue = [];
@@ -127,4 +132,5 @@
         chart.resize()
     });
 </script>
+{{ end }}
 {{ end }}
