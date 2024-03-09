@@ -3,7 +3,8 @@ subtitle = "专注于工业物联网行业数据采集，嵌入式Linux系统裁
 keywords = "C语言,Linux系统开发,物联网,博客,项目管理,软件架构"
 description = "专注于物联网行业，包括但不限于工业协议数据采集、5G网关、Linux系统、项目管理以及软件架构"
 localSearch = true # 启用本地搜索
-fancybox = true #图片点击放大
+fancybox = true # 图片点击放大
+echart = false # 是否支持统计图
 
 # 全局开关，你也可以在每一篇内容的 front matter 中针对单篇内容关闭或开启某些功能
 toc = true  # 是否开启目录

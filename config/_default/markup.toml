@@ -13,3 +13,9 @@ defaultMarkdownHandler = 'goldmark'
   noClasses = true # 指定是否使用style，只有为true时下面的style才生效
   style = 'dracula'
   tabWidth = 4
+
+# 配置目录层级
+[tableOfContents]
+  endLevel = 2
+  ordered = false
+  startLevel = 2

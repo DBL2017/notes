@@ -1,0 +1,36 @@
+{{ define "content"}}
+<div class="res-cons">
+    <h3 class="archive-title">
+        包含标签
+        <span class="keyword">{{ .Data.Term }}</span>
+        的文章
+    </h3>
+
+    {{ range $index,$data := .Paginator.Pages }}
+    <article class="post">
+        <header>
+            <h1 class="post-title">
+                <a href="{{ .Permalink }}">{{ .Title }}</a>
+            </h1>
+        </header>
+        <date class="post-meta meta-date">
+            {{ .Date.Year }}年{{ printf "%d" .Date.Month }}月{{ .Date.Day }}日
+        </date>
+        {{ with .Params.Categories }}
+        <div class="post-meta meta-category">
+            |
+            {{ range . }}
+            <a href='{{ "categories/" | relURL }}{{ . | urlize }}'>{{ . }}</a>
+            {{ end }}
+        </div>
+        {{ end }}
+        <div class="post-content">
+            {{ .Summary }}
+            <div class="readmore"><a href="{{ .Permalink }}">阅读全文</a></div>
+        </div>
+    </article>
+    {{ end }}
+
+    {{ partial "paginator" . }}
+</div>
+{{ end }}
