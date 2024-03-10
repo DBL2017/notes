@@ -1,0 +1,217 @@
+.header-main {
+	/* border: solid 1px red; */
+	padding-top: 24px;
+	background-color: #004977;
+
+	display: flex;
+	flex-direction: row;
+	flex-wrap: wrap;
+	justify-content: center;
+	align-items: center;
+
+	zoom: 1;
+}
+
+.header-site-name {
+	/* border: solid 1px red; */
+	/* 容器在父容器的布局 */
+	align-self: flex-end;
+
+	/* 容器属性 */
+	order: 0;
+	/* flex属性是flex-grow, flex-shrink 和 flex-basis的简写，默认值为0 1 auto。后两个属性可选。 */
+	flex: 7;
+	padding-bottom: 32px;
+
+	/* 子容器布局 */
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	/* align-items: center; */
+}
+
+#header-title {
+	/* border: solid 1px red; */
+	margin-left: 156px;
+	font-size: 32px;
+	font-weight: bold;
+	color: #EEE;
+}
+
+#header-title:hover {
+	color: #bbb;
+	/* transform: scale(1.1); */
+	/* transition: all 500ms linear; */
+}
+
+.description {
+	/* border: solid 1px red; */
+	margin: 24px 0 0 160px;
+	color: #fff;
+	/* text-align: center; */
+}
+
+
+.header-menu {
+	/* border: solid 1px red; */
+	/* 容器在父容器的布局 */
+	align-self: flex-end;
+
+	/* 容器属性 */
+	order: 1;
+	flex: 3;
+
+	/* 子容器布局 */
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	justify-content: flex-start;
+}
+
+#header-nav-menu {
+	margin: 10px 0 -1px;
+	padding: 0;
+	display: flex;
+	flex-direction: row;
+	justify-content: flex-start;
+}
+
+#header-nav-menu a {
+	display: inline-block;
+	/* margin-right: -1px; */
+	padding: 0 1em;
+	height: 32px;
+	line-height: 32px;
+	color: #fff;
+}
+
+#header-nav-menu a:first-child {
+	border: none;
+}
+
+#header-nav-menu a:hover {
+	color: #BBB;
+}
+
+#header-nav-menu a.current {
+	border-top: 2px solid #a4a61d;
+	border-left: 2px solid #a4a61d;
+	border-right: 2px solid #a4a61d;
+	border-bottom: 1px solid #fff;
+	background-color: #a4a61d;
+	border-top-left-radius: 3px;
+	border-top-right-radius: 3px;
+
+}
+
+@media print,
+screen and (max-width:860px) {
+
+	.header-main {
+		/* border: solid 1px red; */
+		flex-direction: column;
+	}
+
+	.header-site-name {
+		/* border: solid 1px red; */
+		/* 容器在父容器的布局 */
+		align-self: center;
+		padding: 0 10px 0 10px;
+	}
+
+	#header-title {
+		/* border: solid 1px red; */
+		margin: auto;
+	}
+
+	.description {
+		/* border: solid 1px red; */
+		margin: 24px 0 0 0;
+		text-align: center;
+	}
+
+
+	.header-menu {
+		/* border: solid 1px red; */
+		/* 容器在父容器的布局 */
+		align-self: center;
+	}
+
+	#header-nav-menu {
+		justify-content: center;
+	}
+}
+
+@media print,
+screen and (max-width:1290px) {
+
+	.header-main {
+		/* border: solid 1px red; */
+		flex-direction: column;
+	}
+
+	.header-site-name {
+		/* border: solid 1px red; */
+		/* 容器在父容器的布局 */
+		align-self: center;
+	}
+
+	#header-title {
+		/* border: solid 1px red; */
+		margin: auto;
+	}
+
+	.description {
+		/* border: solid 1px red; */
+		margin: 24px 0 0 0;
+		text-align: center;
+	}
+
+
+	.header-menu {
+		/* border: solid 1px red; */
+		/* 容器在父容器的布局 */
+		align-self: center;
+	}
+
+	#header-nav-menu {
+		justify-content: center;
+	}
+}
+
+@media print,
+screen and (max-width:1290px) {
+
+	.header-main {
+		/* border: solid 1px red; */
+		flex-direction: column;
+	}
+
+	.header-site-name {
+		/* border: solid 1px red; */
+		/* 容器在父容器的布局 */
+		align-self: center;
+	}
+
+	#header-title {
+		/* border: solid 1px red; */
+		margin: auto;
+	}
+
+	.description {
+		/* border: solid 1px red; */
+		margin: 24px 0 0 0;
+		text-align: center;
+	}
+
+
+	.header-menu {
+		/* border: solid 1px red; */
+		/* 容器在父容器的布局 */
+		align-self: center;
+	}
+
+	#header-nav-menu {
+		justify-content: center;
+	}
+}
