@@ -1,4 +1,18 @@
 {{ define "content"}}
+<!-- 用于渲染主页 -->
+<!-- 主页渲染模板查找顺序
+layouts/index.html.html
+layouts/home.html.html
+layouts/list.html.html
+layouts/index.html
+layouts/home.html
+layouts/list.html
+layouts/_default/index.html.html
+layouts/_default/home.html.html
+layouts/_default/list.html.html
+layouts/_default/index.html
+layouts/_default/home.html
+layouts/_default/list.html -->
 <div class="res-cons">
     {{- $paginator := .Paginate (where .Site.RegularPages "Type" "in" (slice "post" "posts")) }}
     {{ range $index,$data := $paginator.Pages }}

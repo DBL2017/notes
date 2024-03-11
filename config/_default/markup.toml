@@ -2,14 +2,21 @@
 ## 配置代码高亮
 defaultMarkdownHandler = 'goldmark'
 [highlight]
-  anchorLineNos=false # 是否将行号设置为锚（可以点击跳转）
-  codeFences = true # 是否允许代码块栅格化
-  guessSyntax = true
-  hl_Lines = '' # '3 4-5' 指定要高亮的行号
-  lineAnchors = '' 
-  lineNoStart = 1 # 行号起始值
-  linenos = false # 是否显示行号，显示行号会导致布局右侧超出
-  lineNumbersInTable = true # 指定行号是否以表格的形式显示在左侧
-  noClasses = true # 指定是否使用style，只有为true时下面的style才生效
-  style = 'dracula'
-  tabWidth = 4
+anchorLineNos = false     # 是否将行号设置为锚（可以点击跳转）
+codeFences = true         # 是否允许代码块栅格化
+guessSyntax = true
+hl_Lines = ''             # '3 4-5' 指定要高亮的行号
+lineAnchors = ''
+lineNoStart = 1           # 行号起始值
+linenos = false           # 是否显示行号，显示行号会导致布局右侧超出
+lineNumbersInTable = true # 指定行号是否以表格的形式显示在左侧
+noClasses = true          # 指定是否使用style，只有为true时下面的style才生效
+style = 'dracula'
+tabWidth = 4
+
+# 配置目录层级
+[tableOfContents]
+endLevel = 2
+ordered = false
+startLevel = 2
+

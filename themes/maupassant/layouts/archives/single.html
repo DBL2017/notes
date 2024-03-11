@@ -1,6 +1,8 @@
 {{ define "content"}}
 <div class="post-archive">
+    {{ if .Site.Params.echart }}
     <div id="echart-{{.Type}}" style="width:auto;height:500px;margin-bottom: 20px;"></div>
+    {{ end }}
     {{ range (where (where .Site.Pages "Type" "in" (slice "post" "posts")) "Kind" "page").GroupByDate "2006" }}
     <h2 id="{{ .Key }}">{{ .Key }}</h2>
     <ul class="listing">
@@ -13,6 +15,8 @@
     </ul>
     {{ end }}
 </div>
+
+{{ if .Site.Params.echart }}
 <script type="text/javascript">
     let xData = [];
     let xValue = [];
@@ -123,4 +127,5 @@
         chart.resize()
     });
 </script>
+{{ end }}
 {{ end }}
