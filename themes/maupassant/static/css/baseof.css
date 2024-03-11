@@ -1,295 +1,303 @@
 @font-face {
-	font-family: 'FiraCode';
-	src: url('fonts/FiraCodeRegularNerdFontComplete.ttf') format('truetype');
-	font-weight: normal;
-	font-style: normal;
+    font-family: "FiraCode";
+    src: url("fonts/FiraCodeRegularNerdFontComplete.ttf") format("truetype");
+    font-weight: normal;
+    font-style: normal;
 }
 
 html,
 body {
-	background-color: #F0EFE4;
+    background-color: #f0efe4;
 
-	margin: 0;
-	width: 100%;
-	height: 100%;
+    margin: 0;
+    width: 100%;
+    height: 100%;
 
-	color: #444;
-	font-size: 15px;
-	font-family: "FiraCode", "Ovo", "Hoefler Text", Georgia, "Times New Roman", "TIBch", "Source Han Sans", "PingFangSC-Regular", "Hiragino Sans GB", "STHeiti", "Microsoft Yahei", "Droid Sans Fallback", "WenQuanYi Micro Hei", sans-serif;
-	/**-webkit-font-smoothing: antialiased;**/
-	-moz-osx-font-smoothing: grayscale;
+    color: #444;
+    font-size: 15px;
+    font-family: "FiraCode", "Ovo", "Hoefler Text", Georgia, "Times New Roman",
+        "TIBch", "Source Han Sans", "PingFangSC-Regular", "Hiragino Sans GB",
+        "STHeiti", "Microsoft Yahei", "Droid Sans Fallback",
+        "WenQuanYi Micro Hei", sans-serif;
+    /**-webkit-font-smoothing: antialiased;**/
+    -moz-osx-font-smoothing: grayscale;
 }
 
 .container {
-	/* border: solid 1px red; */
-	width: 100%;
+    /* border: solid 1px red; */
+    width: 100%;
 }
 
 .container-header {
-	width: 100%;
-	/* position: sticky !important;
+    width: 100%;
+    /* position: sticky !important;
 	top: 0px; */
 }
 
 .container-content {
-	/* border: solid 3px red; */
-	display: flex;
-	flex-direction: row;
+    /* border: solid 3px red; */
+    display: flex;
+    flex-direction: row;
 }
 
 .container-footer {
-	width: 100%;
+    width: 100%;
 }
 
 #footer {
-	border-top: dotted 1px #CCC;
-	padding: 0.8em 0 1.2em;
-	color: #999;
-	text-align: center;
+    border-top: dotted 1px #ccc;
+    padding: 0.8em 0 1.2em;
+    color: #999;
+    text-align: center;
 }
 
 .content-center {
-	margin-top: 20px;
+    margin-top: 20px;
 
-	/* border: solid 1px blue; */
-	order: 1;
-	flex: 7;
-	align-self: flex-start;
+    /* border: solid 1px blue; */
+    order: 1;
+    flex: 7;
+    align-self: flex-start;
 }
 
 .content-right {
-	border-left: dotted 1px #CCC;
-	/* border: solid 2px red; */
-	margin-top: 20px;
-	margin-left: 20px;
+    border-left: dotted 1px #ccc;
+    /* border: solid 2px red; */
+    margin-top: 20px;
+    margin-left: 20px;
 
-	padding-left: 20px;
-	padding-right: 20px;
-	order: 1;
-	flex: 3;
-	/* 在父元素中的位置 */
-	align-self: flex-start;
-	/* 吸顶 */
-	position: sticky !important;
-	top: 60px;
-	z-index: 100;
+    padding-left: 20px;
+    padding-right: 20px;
+    order: 1;
+    flex: 3;
+    /* 在父元素中的位置 */
+    align-self: flex-start;
+    /* 吸顶 */
+    /* 这会导致rocket失效，原因未知 */
+    /* position: sticky !important;
+    top: 60px;
+    z-index: 100; */
 }
 
 .main-single,
+.search-single,
 .main-index,
 .main-series,
 .main-categories,
 .main-tags,
 .main-archive,
 .main-about {
-	display: flex;
-	flex-direction: row;
+    display: flex;
+    flex-direction: row;
 }
 
 .single-toc,
+.search-toc,
 .index-toc,
 .series-toc,
 .categories-toc,
 .tags-toc {
-	align-self: flex-start;
-	/* border: solid 1px red; */
-	flex: 3;
-	display: flex;
-	flex-direction: row;
-	justify-content: flex-end;
-	padding-right: 28px;
-	position: sticky !important;
-	top: 20px;
-	z-index: 100;
+    align-self: flex-start;
+    /* border: solid 1px red; */
+    flex: 3;
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-end;
+    padding-right: 28px;
+    position: sticky !important;
+    top: 154px;
+    z-index: 100;
 }
 
 .single-article,
+.search-list,
 .index-article,
 .series-list,
 .categories-list,
 .tags-list {
-	/* border: solid 1px red; */
-	flex: 7;
-	width: 0;
+    /* border: solid 1px red; */
+    flex: 7;
+    width: 0;
 
-	margin-bottom: 20px;
+    margin-bottom: 20px;
 
-	padding-top: 20px;
-	padding-right: 10px;
-	padding-left: 10px;
+    padding-top: 20px;
+    padding-right: 10px;
+    padding-left: 10px;
 
-	background-color: #FFF;
-	border-radius: 5px;
-	box-shadow: 2px 2px 5px #CCC;
+    background-color: #fff;
+    border-radius: 5px;
+    box-shadow: 2px 2px 5px #ccc;
 }
 
 .sidebar {
-	padding-left: 20px;
-	padding-right: 20px;
+    padding-left: 20px;
+    padding-right: 20px;
 }
 
-@media print,
-screen and (max-width:860px) {
-	.container {
-		zoom: 1.0;
-	}
+@media print, screen and (max-width: 860px) {
+    .container {
+        zoom: 1;
+    }
 
-	.container-content {
-		/* border: solid 3px red; */
-		flex-direction: column;
-		align-items: flex-start;
-	}
+    .container-content {
+        /* border: solid 3px red; */
+        flex-direction: column;
+        align-items: flex-start;
+    }
 
-	.content-center {
-		width: 100%;
-		order: 1;
-		justify-content: flex-start;
-	}
+    .content-center {
+        width: 100%;
+        order: 1;
+        justify-content: flex-start;
+    }
 
-	.content-right {
-		width: 100%;
-		border-bottom: dotted 1px #CCC;
-		margin: 0;
-		margin-top: 20px;
-		padding: 0;
-		order: 0;
-		align-self: none;
-		/* 吸顶 */
-		position: static;
-		top: 0px;
-	}
+    .content-right {
+        width: 100%;
+        border-bottom: dotted 1px #ccc;
+        margin: 0;
+        margin-top: 20px;
+        padding: 0;
+        order: 0;
+        align-self: none;
+        /* 吸顶 */
+        position: static;
+        top: 0px;
+    }
 
-	/* .sidebar {
+    /* .sidebar {
 		padding: 20px;
 	} */
 
-	.main-single,
-	.main-index,
-	.main-series,
-	.main-categories,
-	.main-tags,
-	.main-archive,
-	.main-about {
-		/* border: solid 1px green; */
-		flex-direction: column;
-		align-items: flex-start;
-		padding: 0;
-	}
+    .main-single,
+    .search-single,
+    .main-index,
+    .main-series,
+    .main-categories,
+    .main-tags,
+    .main-archive,
+    .main-about {
+        /* border: solid 1px green; */
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 0;
+    }
 
-	.single-toc,
-	.index-toc,
-	.series-toc,
-	.categories-toc,
-	.tags-toc {
-		/* border: solid 1px red; */
-		justify-content: flex-start;
-		margin: 0;
-		/* padding: 20px; */
-	}
+    .single-toc,
+    .search-toc,
+    .index-toc,
+    .series-toc,
+    .categories-toc,
+    .tags-toc {
+        /* border: solid 1px red; */
+        justify-content: flex-start;
+        margin: 0;
+        /* padding: 20px; */
+    }
 
-	.single-article,
-	.index-article,
-	.series-list,
-	.categories-list,
-	.tags-list {
-		/* border: solid 1px red; */
-		width: 100%;
-		margin: 0;
-		padding: 0;
-	}
+    .single-article,
+    .search-list,
+    .index-article,
+    .series-list,
+    .categories-list,
+    .tags-list {
+        /* border: solid 1px red; */
+        width: 100%;
+        margin: 0;
+        padding: 0;
+    }
 }
 
-@media print,
-screen and (max-width:1290px) {
-	.container {
-		zoom: 1.2;
-	}
+@media print, screen and (max-width: 1290px) {
+    .container {
+        zoom: 1.2;
+    }
 
-	.container-content {
-		/* border: solid 3px red; */
-		flex-direction: column;
-		align-items: flex-start;
-	}
+    .container-content {
+        /* border: solid 3px red; */
+        flex-direction: column;
+        align-items: flex-start;
+    }
 
-	.content-center {
-		width: 100%;
+    .content-center {
+        width: 100%;
 
-		margin: 0px;
-		order: 1;
-		justify-content: flex-start;
-	}
+        margin: 0px;
+        order: 1;
+        justify-content: flex-start;
+    }
 
-	.content-right {
-		width: 100%;
-		border-bottom: dotted 1px #CCC;
-		margin: 0;
-		margin-top: 20px;
-		padding: 0;
-		order: 0;
-		align-self: none;
-		/*取消吸顶 */
-		position: static !important;
-		/* top: 0px; */
-	}
+    .content-right {
+        width: 100%;
+        border-bottom: dotted 1px #ccc;
+        margin: 0;
+        margin-top: 20px;
+        padding: 0;
+        order: 0;
+        align-self: none;
+        /*取消吸顶 */
+        position: static !important;
+        /* top: 0px; */
+    }
 
-	/* .sidebar {
+    /* .sidebar {
 		padding: 20px;
 	} */
 
-	.main-single,
-	.main-index,
-	.main-series,
-	.main-categories,
-	.main-tags,
-	.main-archive,
-	.main-about {
-		/* border: solid 1px green; */
-		flex-direction: column;
-		align-items: flex-start;
-		padding: 0;
-	}
+    .main-single,
+    .search-single,
+    .main-index,
+    .main-series,
+    .main-categories,
+    .main-tags,
+    .main-archive,
+    .main-about {
+        /* border: solid 1px green; */
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 0;
+    }
 
-	.single-toc,
-	.index-toc,
-	.series-toc,
-	.categories-toc,
-	.tags-toc {
-		/* border: solid 1px red; */
-		width: 100%;
-		justify-content: flex-start;
-		margin: 0;
-		background-color: #FFF;
-		top: 0px;
-		border-bottom: dotted 1px #CCC;
-		/* box-shadow: 2px 2px 5px #CCC; */
-		/* border-bottom-left-radius: 5px;
+    .single-toc,
+    .search-toc,
+    .index-toc,
+    .series-toc,
+    .categories-toc,
+    .tags-toc {
+        /* border: solid 1px red; */
+        width: 100%;
+        justify-content: flex-start;
+        margin: 0;
+        background-color: #fff;
+        top: 0px;
+        border-bottom: dotted 1px #ccc;
+        /* box-shadow: 2px 2px 5px #CCC; */
+        /* border-bottom-left-radius: 5px;
 		border-bottom-right-radius: 5px; */
-		/* padding: 20px; */
-	}
+        /* padding: 20px; */
+    }
 
-	.single-article,
-	.index-article,
-	.series-list,
-	.categories-list,
-	.tags-list {
-		/* border: solid 1px red; */
-		width: 100%;
-		margin: 0;
-		padding: 0;
-	}
+    .single-article,
+    .search-list,
+    .index-article,
+    .series-list,
+    .categories-list,
+    .tags-list {
+        /* border: solid 1px red; */
+        width: 100%;
+        margin: 0;
+        padding: 0;
+    }
 }
 
-@media print,
-screen and (min-width:1920px) and (max-width: 2559px) {
-	.container {
-		zoom: 1.1
-	}
-
+@media print, screen and (min-width: 1920px) and (max-width: 2559px) {
+    .container {
+        zoom: 1;
+    }
 }
 
-@media print,
-screen and (min-width: 2560px) and (max-width:3839px) {
-	.container {
-		zoom: 1.2
-	}
+@media print, screen and (min-width: 2560px) and (max-width: 3839px) {
+    .container {
+        zoom: 1.2;
+    }
 }

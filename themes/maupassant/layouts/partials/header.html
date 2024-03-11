@@ -8,7 +8,7 @@
 		</div>
 		<div class="header-menu">
 			<nav id="header-nav-menu">
-				<a class="{{ if or (.IsHome) (eq .Type " post") }}current{{ end }}"
+				<a class='{{ if or (.IsHome) (eq .Type "post") }}current{{ end }}'
 					href="{{ .Site.BaseURL | absURL }}">首页</a>
 				{{ range .Site.Menus.main }}
 				<a {{ if eq .URL $.RelPermalink }}class="current" {{ end }} href="{{ .URL | absURL }}"
@@ -18,3 +18,16 @@
 		</div>
 	</div>
 </header>
+<!-- <script type="text/javascript">
+    function myFunction() {
+        var elmnt = document.getElementById("header");
+		return elmnt.offsetHeight;
+        // document.getElementById("demo").innerHTML = txt;
+    }
+    $(document).ready(function () {
+		// console.log("hello");
+		// console.log(myFunction())
+		var elemnt=document.getElementsByClassName("single-toc");
+		// console.log(elemnt)
+    });
+</script> -->

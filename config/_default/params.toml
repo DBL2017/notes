@@ -14,6 +14,8 @@ customCSS = [
     "webfont.css",
     "table.css",
     "baseof.css",
+    "rocket.css",
+    "toc.css"
 ]
 
 ## 备案信息
