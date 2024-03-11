@@ -8,6 +8,13 @@ echart = false                                                  # 是否支持�
 
 # 全局开关，你也可以在每一篇内容的 front matter 中针对单篇内容关闭或开启某些功能
 toc = true # 是否开启目录
+customCSS = [
+    "badge.css",
+    "header.css",
+    "webfont.css",
+    "table.css",
+    "baseof.css",
+]
 
 ## 备案信息
 beian = "广电总局"
@@ -34,4 +41,3 @@ url = "https://www.emojiall.com/"
 [cc]
 name = "知识共享署名-非商业性使用-禁止演绎 4.0 国际许可协议"
 link = "https://creativecommons.org/licenses/by-nc-nd/4.0/"
-

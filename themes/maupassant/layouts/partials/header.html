@@ -1,20 +1,20 @@
 <header>
-    <div class="header-main">
-        <div class="header-site-name">
-            <a id="header-title" href="{{ .Site.BaseURL | absURL }}">
-                {{ .Site.Title }}
-            </a>
-            {{ with .Site.Params.subtitle }}<p class="description">{{ . }}</p>{{ end }}
-        </div>
-        <div class="header-menu">
-            <nav id="header-nav-menu">
-                <a class="{{ if or (.IsHome) (eq .Type " post") }}current{{ end }}"
-                    href="{{ .Site.BaseURL | absURL }}">首页</a>
-                {{ range .Site.Menus.main }}
-                <a {{ if eq .URL $.RelPermalink }}class="current" {{ end }} href="{{ .URL | absURL }}"
-                    title="{{ .Name }}">{{ .Name }}</a>
-                {{ end }}
-            </nav>
-        </div>
-    </div>
+	<div class="header-main">
+		<div class="header-site-name">
+			<a id="header-title" href="{{ .Site.BaseURL | absURL }}">
+				{{ .Site.Title }}
+			</a>
+			{{ with .Site.Params.subtitle }}<p class="description">{{ . }}</p>{{ end }}
+		</div>
+		<div class="header-menu">
+			<nav id="header-nav-menu">
+				<a class="{{ if or (.IsHome) (eq .Type " post") }}current{{ end }}"
+					href="{{ .Site.BaseURL | absURL }}">首页</a>
+				{{ range .Site.Menus.main }}
+				<a {{ if eq .URL $.RelPermalink }}class="current" {{ end }} href="{{ .URL | absURL }}"
+					title="{{ .Name }}">{{ .Name }}</a>
+				{{ end }}
+			</nav>
+		</div>
+	</div>
 </header>
