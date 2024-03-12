@@ -55,36 +55,36 @@
     line-height: 1.8em;
 }
 
-#TableOfContents ul>li {
+#TableOfContents ul > li {
     white-space: normal;
     word-wrap: break-word;
     word-break: break-all;
 }
 
 /* 三级目录 */
-#TableOfContents ul>li>ul {
+#TableOfContents ul > li > ul {
     list-style-type: lower-alpha;
 }
 
-#TableOfContents ul>li>ul>li {
+#TableOfContents ul > li > ul > li {
     white-space: normal;
     word-wrap: break-word;
     word-break: break-all;
 }
 
 /* 四级目录 */
-#TableOfContents ul>li>ul>li>ul {
+#TableOfContents ul > li > ul > li > ul {
     list-style-type: decimal;
 }
 
-#TableOfContents ul>li>ul>li>ul>li {
+#TableOfContents ul > li > ul > li > ul > li {
     white-space: normal;
     word-wrap: break-word;
     word-break: break-all;
 }
 
-#TableOfContents li>a:hover,
-#TableOfContents li>a:focus {
+#TableOfContents li > a:hover,
+#TableOfContents li > a:focus {
     /* padding-left: 19px; */
     color: #004977;
     text-decoration: none;
@@ -92,11 +92,19 @@
     /* border-left: 1px solid #004977; */
 }
 
-#TableOfContents li.active>a,
-#TableOfContents li.active>a:hover,
-#TableOfContents li.active>a:focus {
+#TableOfContents li.active > a,
+#TableOfContents li.active > a:hover,
+#TableOfContents li.active > a:focus {
     /* padding-left: 19px; */
     font-weight: bold;
     color: #004977;
     background-color: transparent;
+}
+@media print, screen and (max-width: 1290px) {
+    .post-toc {
+        width: 100%;
+    }
+    #TableOfContents {
+        padding-left: 20px;
+    }
 }

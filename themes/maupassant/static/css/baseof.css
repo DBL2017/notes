@@ -15,9 +15,8 @@ body {
 
     color: #444;
     font-size: 15px;
-    font-family: "FiraCode", "Ovo", "Hoefler Text", Georgia, "Times New Roman",
-        "TIBch", "Source Han Sans", "PingFangSC-Regular", "Hiragino Sans GB",
-        "STHeiti", "Microsoft Yahei", "Droid Sans Fallback",
+    font-family: "FiraCode", "Ovo", "Hoefler Text", Georgia, "Times New Roman", "TIBch", "Source Han Sans",
+        "PingFangSC-Regular", "Hiragino Sans GB", "STHeiti", "Microsoft Yahei", "Droid Sans Fallback",
         "WenQuanYi Micro Hei", sans-serif;
     /**-webkit-font-smoothing: antialiased;**/
     -moz-osx-font-smoothing: grayscale;
@@ -101,6 +100,7 @@ body {
 .tags-toc {
     align-self: flex-start;
     /* border: solid 1px red; */
+    width: 0px;
     flex: 3;
     display: flex;
     flex-direction: row;
@@ -192,8 +192,9 @@ body {
     .categories-toc,
     .tags-toc {
         /* border: solid 1px red; */
-        justify-content: flex-start;
+        justify-content: center;
         margin: 0;
+        padding-right: 0px;
         /* padding: 20px; */
     }
 
@@ -268,8 +269,9 @@ body {
     .tags-toc {
         /* border: solid 1px red; */
         width: 100%;
-        justify-content: flex-start;
+        justify-content: center;
         margin: 0;
+        padding-right: 0px;
         background-color: #fff;
         top: 0px;
         border-bottom: dotted 1px #ccc;
@@ -294,7 +296,7 @@ body {
 
 @media print, screen and (min-width: 1920px) and (max-width: 2559px) {
     .container {
-        zoom: 1.0;
+        zoom: 1;
     }
 }
 

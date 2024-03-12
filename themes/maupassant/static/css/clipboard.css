@@ -10,24 +10,24 @@
     padding: 5px;
     font-size: 1rem;
     position: absolute;
-    z-index: 100;
+    z-index: 99;
     right: 0;
     top: 0;
     margin: 10px;
-    transition: .1s;
+    transition: 0.1s;
     opacity: 0.5;
 }
 
-.copy-code-button>svg {
+.copy-code-button > svg {
     fill: var(--white);
 }
 
 .copy-code-button:hover,
 .copy-code-button:focus,
-pre:active~.copy-code-button,
-pre:focus~.copy-code-button,
-div.highlight:active>.copy-code-button,
-div.highlight:focus>.copy-code-button {
+pre:active ~ .copy-code-button,
+pre:focus ~ .copy-code-button,
+div.highlight:active > .copy-code-button,
+div.highlight:focus > .copy-code-button {
     cursor: pointer;
     opacity: 1;
 }

@@ -8,15 +8,6 @@ table {
     text-align: left;
 }
 
-table {
-    margin: auto auto 15px;
-    width: 100%;
-    background: transparent;
-    border-collapse: collapse;
-    border-spacing: 0;
-    text-align: left;
-}
-
 tbody {
     border: 0;
 }
@@ -48,4 +39,14 @@ table tr td {
     border: 1px solid #CCC;
     padding: 0.5em 1em;
     text-align: left;
+}
+
+table tbody tr:hover {
+    background-color: #999;
+    color: #fff;
+}
+table tr th{
+    background-color: #282a36;
+    text-align: center;
+    color: #FFF;
 }
