@@ -133,6 +133,8 @@ textarea {
 }
 
 #form-search {
+    width: 75%;
+    /* border: solid 1px red; */
     position: relative;
     overflow: hidden;
     border: 2px solid #888;
@@ -147,7 +149,7 @@ textarea {
 #form-search button {
     position: absolute;
     top: 0;
-    right: 10px;
+    right: 20px;
     font-size: 20px;
     line-height: 1.2;
     border: none;

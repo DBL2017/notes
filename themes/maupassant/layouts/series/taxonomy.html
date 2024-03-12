@@ -2,23 +2,28 @@
 <div class="main-series">
 	<div class="series-toc">
 	</div>
-	<div class="series-list post-archive">
+	<div class="series-list post-archive" style="padding: 25px 15px 5px 15px;">
 		{{ if .Site.Params.echart }}
 		<div id="echart-{{.Type}}" style="width:auto;height:500px;margin-bottom: 20px;"></div>
 		{{ end }}
 
 		{{ range .Data.Terms.ByCount }}
-		<h2><a id="{{ .Term }}" href="{{ path.Join $.Data.Plural .Term | urlize | absLangURL }}">{{ .Term }}</a> ({{
-			.Count
-			}})</h2>
-		<ul class="listing">
-			{{ range .Pages }}
-			<li>
-				<span class="date">{{ .Date.Format "2006-01-02" }}</span>
-				<a href="{{ .Permalink }}" title="{{ .Title }}">{{ .Title }}</a>
-			</li>
-			{{ end }}
-		</ul>
+		<div>
+			<div style="border-bottom: dotted 1px #CCC; padding: 10px;">
+				<h2><a id="{{ .Term }}" href="{{ path.Join $.Data.Plural .Term | urlize | absLangURL }}">{{ .Term }}</a>
+					({{
+					.Count
+					}})</h2>
+			</div>
+			<ul class="listing">
+				{{ range .Pages }}
+				<li>
+					<span class="date">{{ .Date.Format "2006-01-02" }}</span>
+					<a href="{{ .Permalink }}" title="{{ .Title }}">{{ .Title }}</a>
+				</li>
+				{{ end }}
+			</ul>
+		</div>
 		{{ end }}
 	</div>
 </div>
