@@ -159,3 +159,6 @@
     mermaid.initialize({ startOnLoad: true });
 </script>
 {{ end }}
+{{ if (findRE "<code" .Content 1) }}
+<script src="{{ "/js/clipboard.js" | relURL }}"></script>
+{{ end }}
