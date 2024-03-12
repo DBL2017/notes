@@ -159,6 +159,16 @@
     mermaid.initialize({ startOnLoad: true });
 </script>
 {{ end }}
+
+<!-- 代码一键粘贴 -->
 {{ if (findRE "<code" .Content 1) }}
-<script src="{{ "/js/clipboard.js" | relURL }}"></script>
+<script type="text/javascript" src='{{ "/js/clipboard.js" | relURL }}'></script>
 {{ end }}
+
+<!-- 目录滚动监控 -->
+<script>
+	var spy = new Gumshoe('#TableOfContents a', {
+	    nested: true,
+	    nestedClass: 'active'
+    });
+</script>

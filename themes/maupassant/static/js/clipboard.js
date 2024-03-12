@@ -14,7 +14,12 @@ const addCopyButtons = (clipboard) => {
         button.title = "Copy";
         button.innerHTML = svgCopy;
         button.addEventListener("click", () => {
-            clipboard.writeText(codeBlock.innerText).then(
+            // console.log(codeBlock.innerText);
+            // 解决默认一键复制每行都会有增加一个空行的问题，但引入了新问题，复制的内容会将原有的多个空行也变为1个空行
+            const regexMoreThanTwoWhitespace = /\n{2,}/g; // /((\n)+)/g; ///\s{2,}|<br\s*\/*>/g;
+            const bibContent = codeBlock.innerText.replace(regexMoreThanTwoWhitespace, '\n');
+            // console.log(bibContent);
+            clipboard.writeText(bibContent).then(
                 () => {
                     button.blur();
                     button.innerHTML = svgCheck;

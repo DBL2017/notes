@@ -1,6 +1,8 @@
 {{ if or .Params.toc (and .Site.Params.toc (ne .Params.toc false)) -}}
 <div class="post-toc">
-    <h2 class="post-toc-title">目录</h2>
-    <div class="post-toc-content">{{.TableOfContents}}</div>
+    <h2 class="post-toc-title"><a href="#">目录</a></h2>
+    <div class="post-toc-content">
+        {{.TableOfContents}}
+    </div>
 </div>
 {{- end }}

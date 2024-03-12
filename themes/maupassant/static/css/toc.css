@@ -4,6 +4,7 @@
     font-weight: normal;
     font-style: normal;
 }
+
 .post-toc {
     /* border: solid 1px red; */
     min-width: 260px;
@@ -23,9 +24,9 @@
     border-bottom: solid 1px #ccc;
     width: 100%;
     margin: 0 auto;
-    font-family: "FiraCode";
+    font-family: FiraCode, Athelas, STHeiti, "Microsoft Yahei", serif;
     font-size: 20px;
-    font-weight: 400;
+    font-weight: bold;
     text-transform: uppercase;
     text-align: center;
 }
@@ -35,7 +36,7 @@
     font-size: 13px;
 }
 
-.post-toc .post-toc-content > nav {
+#TableOfContents {
     /* border: solid 1px red; */
     margin-top: 10px;
     width: 100%;
@@ -47,37 +48,55 @@
 } */
 
 /* 二级目录 */
-.post-toc .post-toc-content > nav > ul {
+#TableOfContents ul {
     margin: 0.5em;
-    /* padding: 0px; */
+    padding-left: 20px;
     list-style-type: lower-roman;
     line-height: 1.8em;
 }
 
-.post-toc .post-toc-content > nav > ul > li {
+#TableOfContents ul>li {
     white-space: normal;
     word-wrap: break-word;
     word-break: break-all;
 }
 
 /* 三级目录 */
-.post-toc .post-toc-content > nav > ul > li > ul {
+#TableOfContents ul>li>ul {
     list-style-type: lower-alpha;
 }
 
-.post-toc .post-toc-content > nav > ul > li > ul > li {
+#TableOfContents ul>li>ul>li {
     white-space: normal;
     word-wrap: break-word;
     word-break: break-all;
 }
 
 /* 四级目录 */
-.post-toc .post-toc-content > nav > ul > li > ul > li > ul {
+#TableOfContents ul>li>ul>li>ul {
     list-style-type: decimal;
 }
 
-.post-toc .post-toc-content > nav > ul > li > ul > li > ul > li {
+#TableOfContents ul>li>ul>li>ul>li {
     white-space: normal;
     word-wrap: break-word;
     word-break: break-all;
+}
+
+#TableOfContents li>a:hover,
+#TableOfContents li>a:focus {
+    /* padding-left: 19px; */
+    color: #004977;
+    text-decoration: none;
+    background-color: transparent;
+    /* border-left: 1px solid #004977; */
+}
+
+#TableOfContents li.active>a,
+#TableOfContents li.active>a:hover,
+#TableOfContents li.active>a:focus {
+    /* padding-left: 19px; */
+    font-weight: bold;
+    color: #004977;
+    background-color: transparent;
 }
