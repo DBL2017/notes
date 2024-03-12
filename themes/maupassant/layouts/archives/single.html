@@ -2,20 +2,24 @@
 <div class="main-categories">
     <div class="categories-toc">
     </div>
-    <div class= "categories-list post-archive" style="padding: 25px 15px 5px 15px;">
+    <div class="categories-list post-archive" style="padding: 25px 15px 5px 15px;">
         {{ if .Site.Params.echart }}
         <div id="echart-{{.Type}}" style="width:auto;height:500px;margin-bottom: 20px;"></div>
         {{ end }}
         {{ range (where (where .Site.Pages "Type" "in" (slice "post" "posts")) "Kind" "page").GroupByDate "2006" }}
-        <h2 id="{{ .Key }}">{{ .Key }}</h2>
-        <ul class="listing">
-            {{ range .Pages }}
-            <li>
-                <span class="date">{{ .Date.Format "2006/01/02" }}</span>
-                <a href="{{ .Permalink }}" title="{{ .Title }}">{{ .Title }}</a>
-            </li>
-            {{ end }}
-        </ul>
+        <div>
+            <div style="border-bottom: dotted 1px #CCC; padding: 10px;">
+                <h2 id="{{ .Key }}"><a href="#{{ .Key }}">{{ .Key }} ({{ len .Pages }})</a></h2>
+            </div>
+            <ul class="listing">
+                {{ range .Pages }}
+                <li>
+                    <span class="date">{{ .Date.Format "2006/01/02" }}</span>
+                    <a href="{{ .Permalink }}" title="{{ .Title }}">{{ .Title }}</a>
+                </li>
+                {{ end }}
+            </ul>
+        </div>
         {{ end }}
     </div>
 </div>
