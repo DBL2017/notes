@@ -294,12 +294,12 @@ body {
 
 @media print, screen and (min-width: 1920px) and (max-width: 2559px) {
     .container {
-        zoom: 1;
+        zoom: 1.0;
     }
 }
 
 @media print, screen and (min-width: 2560px) and (max-width: 3839px) {
     .container {
-        zoom: 1.2;
+        zoom: 1.1;
     }
 }

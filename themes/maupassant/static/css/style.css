@@ -103,6 +103,10 @@ textarea {
     outline: none;
 }
 
+input::placeholder {
+    color: #CCC;
+}
+
 button,
 input,
 optgroup,
@@ -134,7 +138,7 @@ textarea {
 }
 
 #form-search {
-    width: 75%;
+    width: 65%;
     /* border: solid 1px red; */
     position: relative;
     overflow: hidden;
@@ -721,19 +725,22 @@ img.alignright {
     padding: 6px;
 }
 
-@media print, screen and (max-width: 1290px) {
+@media print,
+screen and (max-width: 1290px) {
     .post-content img {
         max-width: 100%;
     }
 }
 
-@media print, screen and (max-width: 1057px) {
+@media print,
+screen and (max-width: 1057px) {
     .post-content {
         font-size: 14px;
     }
 }
 
-@media print, screen and (max-width: 680px) {
+@media print,
+screen and (max-width: 680px) {
     .post-title {
         font-size: 22px;
     }
@@ -759,7 +766,8 @@ img.alignright {
     }
 }
 
-@media print, screen and (max-width: 500px) {
+@media print,
+screen and (max-width: 500px) {
     .post-meta li.comment-count {
         display: none;
     }
