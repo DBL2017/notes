@@ -15,7 +15,8 @@ customCSS = [
     "table.css",
     "baseof.css",
     "rocket.css",
-    "toc.css"
+    "toc.css",
+    "clipboard.css"
 ]
 
 ## 备案信息
