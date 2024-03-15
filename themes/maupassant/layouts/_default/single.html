@@ -34,6 +34,18 @@ layouts/_default/single.html -->
             </div>
             {{ end }}
 
+            <!-- 文章字数 -->
+            <div class="post-meta">
+                <span>|</span>
+                <span>共{{ .WordCount }}字</span>
+            </div>
+
+            <!-- 文章字数 -->
+            <div class="post-meta">
+                <span>|</span>
+                <span>阅读时长({{ .ReadingTime }}分钟)</span>
+            </div>
+
             <!-- 显示卜算子统计的阅读数据 -->
             {{ if .Site.Params.busuanzi }}
             <div class="post-meta">

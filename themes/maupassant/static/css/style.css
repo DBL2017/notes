@@ -693,7 +693,7 @@ img.alignright {
     padding: 14px 27px 14px 29px;
     color: #fff;
     white-space: nowrap;
-    border-radius: 50px;
+    border-radius: 10px;
     text-align: center;
     cursor: pointer;
     background: #444;

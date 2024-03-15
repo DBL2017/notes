@@ -1,15 +1,19 @@
 {{ define "content"}}
-<div class="body404">
-    <div class="info404">
+<div class="main-categories">
+    <div class="categories-toc">
+        <!-- 占位 -->
+    </div>
+    <div class="categories-list post-archive" style="padding: 25px 15px 25px 15px;">
         <header id="header404" class="clearfix">
             <div class="site-name404"><i>404</i></div>
         </header>
-        <section>
-            <div class="title404">
-                <p>每一个平凡的日常<br />都是连续发生中的奇迹</p>
+        <section style="display: flex; flex-direction: column;">
+            <div class="title404" style="align-self: center;">
+                <p>每一个平凡的日常</p>
+                <p>都是连续发生中的奇迹</p>
             </div>
             {{ partial "related" . }}
-            <a rel="nofollow" href="{{ .Site.BaseURL }}" class="index404">回首页看看</a>
+            <a rel="nofollow" href="{{ .Site.BaseURL }}" class="index404" style="align-self: center;">回首页看看</a>
         </section>
     </div>
 </div>
