@@ -1,5 +1,9 @@
 {{ if and .IsPage (ne .Params.comment false) }}
-<!-- {{ template "_internal/disqus.html" . }} -->
+
+<!-- discus评论系统 -->
+{{ if .Site.Params.discus.enable}}
+{{ template "_internal/disqus.html" . }}
+{{ end }}
 
 <!-- utteranc -->
 {{ if .Site.Params.utteranc.enable }}

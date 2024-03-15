@@ -1,13 +1,18 @@
 ---
-title: "编写Makefile"
+title: 编写Makefile
 date: 2022-01-27T23:09:37+08:00
-categories: [工具使用]
-tags: [Makefile, makefile, make]
-series: [Make]
+categories:
+  - 工具使用
+tags:
+  - Makefile
+  - makefile
+  - make
+series:
+  - Make
 series_weight: 3
 description: 编写Makefile
 draft: false
-toc: false
+toc: true
 ---
 
 `Makefiles`中包含5种内容，分别是显式规则、隐含规则、变量定义、指令以及注释。

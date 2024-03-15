@@ -1,13 +1,18 @@
 ---
-title: "编写Recipe"
+title: 编写Recipe
 date: 2022-01-27T23:46:08+08:00
-categories: [工具使用]
-tags: [Makefile, makefile, make]
-series: [Make]
+categories:
+  - 工具使用
+tags:
+  - Makefile
+  - makefile
+  - make
+series:
+  - Make
 series_weight: 5
-description:
+description: 
 draft: false
-toc: false 
+toc: true
 ---
 
 规则中的`recipe`由一条或多条`shell`命令组成， 并会按照顺序执行。

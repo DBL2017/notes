@@ -1,5 +1,12 @@
 googleAd = ""   #ca-pub-xxxxxxxxxxxxxx
-busuanzi = true #启用不算子网页统计
+busuanzi = false #启用不算子网页统计
+
+# 评论功能总开关
+comment = false # 是否开启评论功能
+
+# 是否启用discus评论功能，国内可能用不了
+[discus]
+enable = false
 
 ## 配置 utteranc评论,教程参考 https://utteranc.es/
 [utteranc]
@@ -10,7 +17,6 @@ theme = "github-light"
 
 # 侧边栏广告位
 [[ads]]
-title = "助力产业智慧升级，云服务器首年88元起，更有千元代金券礼包免费领！"
-url = "https://cloud.tencent.com/act/cps/redirect?redirect=1048&cps_key=14ff722692ac784fa8c3301c8c28d924&from=console"
-img = "https://upload-dianshi-1255598498.file.myqcloud.com/345-7c71532bd4935fbdd9a67c1a71e577b1767b805c.200%E7%89%88%E6%9C%ACB.jpg"
-
+# title = "助力产业智慧升级，云服务器首年88元起，更有千元代金券礼包免费领！"
+# url = "https://cloud.tencent.com/act/cps/redirect?redirect=1048&cps_key=14ff722692ac784fa8c3301c8c28d924&from=console"
+# img = "https://upload-dianshi-1255598498.file.myqcloud.com/345-7c71532bd4935fbdd9a67c1a71e577b1767b805c.200%E7%89%88%E6%9C%ACB.jpg"

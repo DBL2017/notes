@@ -1,13 +1,18 @@
 ---
-title: "Makefile简介"
+title: Makefile简介
 date: 2022-01-27T23:08:58+08:00
-categories: [工具使用]
-tags: [Makefile, makefile, make]
-series: [Make]
+categories:
+  - 工具使用
+tags:
+  - Makefile
+  - makefile
+  - make
+series:
+  - Make
 series_weight: 2
 description: Makefile简介
 draft: false
-toc: false
+toc: true
 ---
 
 `makefile`文件告诉`make`如何编译和链接一个程序。

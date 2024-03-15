@@ -1,13 +1,18 @@
 ---
-title: "make简介"
+title: make简介
 date: 2022-01-27T23:07:25+08:00
-categories: [工具使用]
-tags: [Makefile, makefile, make]
-series: [Make]
+categories:
+  - 工具使用
+tags:
+  - Makefile
+  - makefile
+  - make
+series:
+  - Make
 series_weight: 1
 description: make简介
 draft: false
-toc: false
+toc: true
 ---
 
 `make`能够自动识别大型应用程序中哪些部分需要重新编译，并且会自动编译它们。

@@ -1,13 +1,18 @@
 ---
-title: "编写规则"
+title: 编写规则
 date: 2022-01-27T23:10:05+08:00
-categories: [工具使用]
-tags: [Makefile, makefile, make]
-series: [Make]
+categories:
+  - 工具使用
+tags:
+  - Makefile
+  - makefile
+  - make
+series:
+  - Make
 series_weight: 4
 description: 编写规则
 draft: false
-toc: false
+toc: true
 ---
 
 `Makefile`中的规则是为了说明何时以及如何生成`target`，规则列出了`target`的`prerequisites`和`recipe`。
