@@ -42,8 +42,8 @@ mark {
 pre,
 code {
     font-family: FiraCode, "Courier New", monospace;
-    font-size: 1em;
     border-radius: 5px;
+    font-size: 13px
 }
 
 pre {
@@ -302,7 +302,7 @@ textarea {
 }
 
 .post-content pre {
-    padding: 1em;
+    /* padding: 1em; */
 }
 
 .post-content code {
