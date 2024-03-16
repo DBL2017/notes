@@ -1,7 +1,7 @@
 {{ range .AlternativeOutputFormats -}} {{ printf `
 <link rel="%s" type="%s" href="%s" title="%s" />` .Rel .MediaType.Type
 .Permalink $.Site.Title | safeHTML }} {{ end -}}
-<script type="text/javascript" src="https://cdn.staticfile.org/jquery/3.4.0/jquery.min.js"></script>
+<script type="text/javascript" src="js/jquery.min.js"></script>
 <!-- <script type="text/javascript" src="https://ajax.aspnetcdn.com/ajax/jquery/jquery-3.4.0.min.js"></script> -->
 
 {{ if .Site.Params.googleAd }}
@@ -26,4 +26,4 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/vim.min.js"></script>
 
 <!-- 目录滚动监控 -->
-<script type="text/javascript" src="https://cdn.bootcdn.net/ajax/libs/gumshoe/5.1.1/gumshoe.min.js"></script>
+<script type="text/javascript" src="js/gumshoe.min.js"></script>
