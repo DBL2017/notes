@@ -6,6 +6,9 @@ languageCode = "zh-CN"
 title = "生如夏花的博客"
 theme = ["maupassant"]
 
+# 设置内容包含中日韩文字，确保WordCount字数统计正确
+hasCJKLanguage=true
+
 ## 保持分类的原始名字（false会做转小写处理）
 preserveTaxonomyNames = true
 ## 是否禁止URL Path转小写
