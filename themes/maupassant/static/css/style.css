@@ -43,7 +43,7 @@ pre,
 code {
     font-family: FiraCode, "Courier New", monospace;
     border-radius: 5px;
-    font-size: 13px
+    font-size: 13px;
 }
 
 pre {
@@ -286,6 +286,26 @@ textarea {
 
 .post-content h5 .post-content h6 {
     color: #d26911;
+}
+
+.post-content h2 > a {
+    color: #a52a2a;
+    border: none;
+}
+
+.post-content h3 > a {
+    color: #4169e1;
+    border: none;
+}
+
+.post-content h4 > a {
+    color: #6b8e23;
+    border: none;
+}
+
+.post-content h5 > a .post-content h6 > a {
+    color: #d26911;
+    border: none;
 }
 
 .page-content {
