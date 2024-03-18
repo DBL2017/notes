@@ -136,12 +136,12 @@
 <script src='https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-MML-AM_CHTML' async></script>
 
 {{- if .Site.Params.fancybox -}}
-<script type="text/javascript" src='{{ "js/jquery.fancybox.min.js" | relURL }}' async=""></script>
+<script type="text/javascript" src='{{ "/js/jquery.fancybox.min.js" | relURL }}' async=""></script>
 {{- end -}}
 {{ end }}
 
 <a id="rocket" href="#top"></a>
-<script type="text/javascript" src='{{ "js/totop.js?v=0.0.0" | relURL }}' async=""></script>
+<script type="text/javascript" src='{{ "/js/totop.js?v=0.0.0" | relURL }}' async=""></script>
 {{ template "_internal/google_analytics_async.html" . }}
 
 {{ if .Site.Params.busuanzi }}
