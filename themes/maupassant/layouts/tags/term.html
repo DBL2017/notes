@@ -8,9 +8,9 @@
             <span class="keyword">{{ .Data.Term }}</span>
             的文章
         </h3>
-
+        {{ $pagelen:=.Paginator.Pages.Len }}
         {{ range $index,$data := .Paginator.Pages }}
-        <article class="post">
+        <article class="post" {{ if le $pagelen 1 }} style="border:none;" {{ end}}>
             <header>
                 <h1 class="post-title">
                     <a href="{{ .Permalink }}">{{ .Title }}</a>
