@@ -9,8 +9,8 @@ tags:
   - 源码阅读
 series: 
 series_weight: 0
-description: 
-draft: true
+description: 基于WEB的源码阅读CodeBrowser的使用
+draft: false
 toc: true
 mathjax: false
 hiddenFromHomePage: false

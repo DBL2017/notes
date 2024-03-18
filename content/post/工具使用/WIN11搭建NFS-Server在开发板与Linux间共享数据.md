@@ -12,7 +12,7 @@ tags:
 series: 
 series_weight: 0
 description: 本文通过使用NFS Server工具在WIN11上搭建NMS Server，打通Linux开发环境到嵌入式板子之间的通路，优化Linux服务器与嵌入式板子之间的多次SCP拷贝操作。
-draft: true
+draft: false
 toc: true
 mathjax: false
 hiddenFromHomePage: false
