@@ -14,9 +14,13 @@ draft: true
 toc: true
 mathjax: false
 hiddenFromHomePage: false
-slug: aaaaa
 ---
+codebrowser能够对源码生成静态HTML网页，搭配nginx可以在WEB上浏览源码。
 
+支持功能如下：
+1. 代码跳转。
+2. 代码高亮。
+3. 代码提示。
 <!--more-->
 
 ## 下载编译
