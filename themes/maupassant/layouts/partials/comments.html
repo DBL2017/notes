@@ -14,4 +14,20 @@
         </script>
 </div>
 {{ end }}
+{{ if .Site.Params.valine.enable }}
+<div id="vcomments" class="post bg-white"></div>
+<script>
+    new Valine({
+        el: '#vcomments',
+        appId: 'E7COm5iHDM70WhcFfoYyAcH7-gzGzoHsz',
+        appKey: 'KoQ86O8YhLSQvyTavTCZdWbe',
+        placeholder: '请写下你的建议！',
+        avatar: '',
+        avatarForce: true,
+        recordIP: true,
+        enableQQ: true,
+        requiredFields: ['nick','mail']
+    })
+</script>
+{{ end }}
 {{- end }}
