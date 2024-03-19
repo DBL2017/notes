@@ -15,7 +15,13 @@
 </div>
 {{ end }}
 {{ if .Site.Params.valine.enable }}
-<div id="vcomments" class="post bg-white"></div>
+<div class="post bg-white">
+    <div>
+        <h2><a href="#">评论</a></h2>
+    </div>
+    <div id="vcomments"></div>
+</div>
+
 <script>
     new Valine({
         el: '#vcomments',
@@ -26,7 +32,8 @@
         avatarForce: true,
         recordIP: true,
         enableQQ: true,
-        requiredFields: ['nick','mail']
+        requiredFields: ['nick', 'mail'],
+        meta: ['nick', 'mail']
     })
 </script>
 {{ end }}

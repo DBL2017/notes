@@ -168,8 +168,8 @@ textarea {
 
 /* 文档 */
 .post {
-    padding: 25px 15px 5px 15px;
-    border-bottom: solid 1px #ccc;
+    margin: 25px 15px 0px 15px;
+    border-bottom: dotted 1px #ccc;
 }
 
 /* 文档标题 */
