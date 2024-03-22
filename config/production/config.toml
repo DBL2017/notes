@@ -1,4 +1,4 @@
 # 单独运行hugo命令，默认environment=production
-googleAnalytics = ""  # UA-XXXXXXXX-X
+# googleAnalytics = ""  # UA-XXXXXXXX-X
 disqusShortname = "yourdiscussshortname"  ## 是否开启disqus评论，不要和utteranc同时开启
 ignorefiles = ['content/post/个人随笔','content/post/食谱料理', 'content/post/Template', 'content/post/.obsidian']

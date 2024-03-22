@@ -199,6 +199,10 @@ textarea {
 .meta-category a {
     position: relative;
 }
+.meta-category a:hover {
+    color: #333;
+    text-decoration: underline;
+}
 
 .meta-tags {
     display: inline-block;
