@@ -39,9 +39,7 @@
             sParameterName = sURLVariables[i].split("=");
 
             if (sParameterName[0] === sParam) {
-                return sParameterName[1] === undefined
-                    ? true
-                    : decodeURIComponent(sParameterName[1]);
+                return sParameterName[1] === undefined ? true : decodeURIComponent(sParameterName[1]);
             }
         }
     };
@@ -59,7 +57,15 @@
                     .each(function () {
                         var item = $(this);
                         var title = item.find("title").text();
-                        if (title.toLowerCase().indexOf(q.toLowerCase()) >= 0) {
+                        let description = item.find("description").text();
+                        let tags = item.find("tags").text();
+                        let summary = item.find("summary").text();
+                        if (
+                            title.toLowerCase().indexOf(q.toLowerCase()) >= 0 ||
+                            description.toLowerCase().indexOf(q.toLowerCase()) >= 0 ||
+                            tags.toLowerCase().indexOf(q.toLowerCase()) >= 0 ||
+                            summary.toLowerCase().indexOf(q.toLowerCase()) >= 0
+                        ) {
                             var url = item.find("link").text();
                             var searchItem =
                                 `<article class="post"><header><h1 class="post-title"><a href="` +
@@ -78,7 +84,7 @@
                                 `日</date>`;
                             searchItem +=
                                 `<div class="post-content">` +
-                                item.find("description").text() +
+                                summary +
                                 `……<p class="readmore"><a href="` +
                                 url +
                                 `">阅读全文</a></p></div></article>`;
