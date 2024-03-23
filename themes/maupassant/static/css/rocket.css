@@ -2,6 +2,7 @@
 @media print, screen and (min-width: 48em) {
     #rocket {
         position: fixed;
+        z-index: 99;
         right: 50px;
         bottom: 50px;
         display: block;

@@ -77,7 +77,9 @@ body {
     /* 这会导致rocket失效，原因未知 */
     position: sticky !important;
     top: 60px;
-    z-index: 100;
+    /* 解决导致rocket失效的问题，问题原因在z-index值过大，覆盖了rocket */
+    /* 默认。堆叠顺序与父元素相等。 */
+    z-index: auto; 
 }
 
 .main-single,
@@ -108,7 +110,7 @@ body {
     padding-right: 28px;
     position: sticky !important;
     top: 154px;
-    z-index: 100;
+    z-index: auto;
 }
 
 .single-article,
