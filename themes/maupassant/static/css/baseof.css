@@ -75,9 +75,9 @@ body {
     align-self: flex-start;
     /* 吸顶 */
     /* 这会导致rocket失效，原因未知 */
-    /* position: sticky !important;
+    position: sticky !important;
     top: 60px;
-    z-index: 100; */
+    z-index: 100;
 }
 
 .main-single,
