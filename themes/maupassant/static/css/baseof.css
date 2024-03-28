@@ -62,7 +62,8 @@ body {
 }
 
 .content-right {
-    border-left: dotted 1px #ccc;
+    border-left: dotted 1px #ddd;
+    border-top: dotted 1px #ddd;
     /* border: solid 2px red; */
     margin-top: 20px;
     margin-left: 20px;
@@ -76,7 +77,7 @@ body {
     /* 吸顶 */
     /* 这会导致rocket失效，原因未知 */
     position: sticky !important;
-    top: 60px;
+    top: 20px;
     /* 解决导致rocket失效的问题，问题原因在z-index值过大，覆盖了rocket */
     /* 默认。堆叠顺序与父元素相等。 */
     z-index: auto; 
@@ -109,7 +110,7 @@ body {
     justify-content: flex-end;
     padding-right: 28px;
     position: sticky !important;
-    top: 154px;
+    top: 165px;
     z-index: auto;
 }
 
@@ -133,8 +134,7 @@ body {
 }
 
 .sidebar {
-    padding-left: 20px;
-    padding-right: 20px;
+    padding: 20px 20px 0px 20px;
 }
 
 @media print, screen and (max-width: 860px) {
