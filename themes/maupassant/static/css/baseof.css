@@ -108,9 +108,9 @@ body {
     display: flex;
     flex-direction: row;
     justify-content: flex-end;
-    padding-right: 28px;
+    padding: 0px 28px;
     position: sticky !important;
-    top: 165px;
+    top: 20px;
     z-index: auto;
 }
 
