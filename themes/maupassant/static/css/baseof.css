@@ -15,8 +15,9 @@ body {
 
     color: #444;
     font-size: 15px;
-    font-family: "FiraCode", "Ovo", "Hoefler Text", Georgia, "Times New Roman", "TIBch", "Source Han Sans",
-        "PingFangSC-Regular", "Hiragino Sans GB", "STHeiti", "Microsoft Yahei", "Droid Sans Fallback",
+    font-family: "FiraCode", "Ovo", "Hoefler Text", Georgia, "Times New Roman",
+        "TIBch", "Source Han Sans", "PingFangSC-Regular", "Hiragino Sans GB",
+        "STHeiti", "Microsoft Yahei", "Droid Sans Fallback",
         "WenQuanYi Micro Hei", sans-serif;
     /**-webkit-font-smoothing: antialiased;**/
     -moz-osx-font-smoothing: grayscale;
@@ -80,7 +81,7 @@ body {
     top: 20px;
     /* 解决导致rocket失效的问题，问题原因在z-index值过大，覆盖了rocket */
     /* 默认。堆叠顺序与父元素相等。 */
-    z-index: auto; 
+    z-index: auto;
 }
 
 .main-single,
@@ -303,5 +304,34 @@ body {
 @media print, screen and (min-width: 2560px) and (max-width: 3839px) {
     .container {
         zoom: 1.1;
+    }
+}
+
+@media print, screen and (max-width: 1920px) {
+    .content-center {
+        flex: 7;
+    }
+
+    .content-right {
+        flex: 2;
+    }
+
+    .single-toc,
+    .search-toc,
+    .index-toc,
+    .series-toc,
+    .categories-toc,
+    .tags-toc {
+        flex: 3;
+        /* padding: 0px 10px; */
+    }
+
+    .single-article,
+    .search-list,
+    .index-article,
+    .series-list,
+    .categories-list,
+    .tags-list {
+        flex: 8;
     }
 }

@@ -103,6 +103,17 @@
 @media print, screen and (max-width: 1290px) {
     .post-toc {
         width: 100%;
+        min-width: 0px;
+    }
+    #TableOfContents {
+        padding-left: 20px;
+    }
+}
+
+@media print, screen and (max-width: 1920px) {
+    .post-toc {
+        width: 100%;
+        min-width: 0px;
     }
     #TableOfContents {
         padding-left: 20px;
