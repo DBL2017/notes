@@ -110,7 +110,7 @@
     }
 }
 
-@media print, screen and (max-width: 1920px) {
+@media print, screen and (max-width: 1440px) {
     .post-toc {
         width: 100%;
         min-width: 0px;
