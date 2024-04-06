@@ -128,7 +128,7 @@
     }
 
     .header-menu {
-        border: solid 1px red;
+        /* border: solid 1px red; */
         /* 容器在父容器的布局 */
         align-self: center;
     }

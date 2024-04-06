@@ -195,8 +195,10 @@ body {
         /* border: solid 1px red; */
         justify-content: center;
         margin: 0;
-        padding-right: 0px;
+        padding: 0px;
         /* padding: 20px; */
+        /*取消吸顶 */
+        position: static !important;
     }
 
     .single-article,
