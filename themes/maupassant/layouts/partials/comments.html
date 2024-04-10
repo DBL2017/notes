@@ -17,14 +17,15 @@
 {{ if .Site.Params.valine.enable }}
 <div class="post bg-white">
     <div>
-        <h2><a href="#">评论</a></h2>
+        <!-- <h2><a href="#">评论</a></h2> -->
+        <h2>评论</h2>
     </div>
-    <div id="vcomments"></div>
+    <div id="comments"></div>
 </div>
 
 <script>
     new Valine({
-        el: '#vcomments',
+        el: '#comments',
         appId: 'E7COm5iHDM70WhcFfoYyAcH7-gzGzoHsz',
         appKey: 'KoQ86O8YhLSQvyTavTCZdWbe',
         placeholder: '请写下你的建议！',
