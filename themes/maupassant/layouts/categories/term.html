@@ -5,13 +5,15 @@
 <div class="main-categories">
     <div class="categories-toc">
     </div>
-    <div class="categories-list post-archive">
-        <!-- <div class="res-cons"> -->
-        <h3 class="archive-title">
-            分类
-            <span class="keyword">{{ .Data.Term }}</span>
-            中的文章
-        </h3>
+    <div class="categories-list post-archive" style="padding: 25px 15px 5px 15px;">
+        <div style="border-bottom: solid 1px #EEE; padding: 10px;">
+            <h2>
+                <a id="{{ .Page.Title }}"
+                    href="{{ path.Join $.Data.Plural | urlize | absLangURL }}/#{{ .Page.Title }}">{{
+                    .Page.Title}}</a>({{ .Pages.Len }})
+                <!-- <span class="keyword">{{ .Page.Title}}</span>({{ .Pages.Len }}) -->
+            </h2>
+        </div>
         {{ $pagelen:=.Paginator.Pages.Len }}
         {{ range $index,$data := .Paginator.Pages }}
         <article class="post" {{ if le $pagelen 1 }} style="border:none;" {{ end}}>

@@ -10,13 +10,13 @@
 		{{ end }}
 
 		<!-- 以字母序将当前分类法下的术语列出来 -->
-		{{ range .Data.Terms.Alphabetical }}
+		{{ range .Site.Taxonomies.categories.Alphabetical}}
 		<div>
-			<div style="border-bottom: dotted 1px #CCC; padding: 10px;">
-				<h2><a id="{{ .Term}}" href="{{ path.Join $.Data.Plural .Term | urlize | absLangURL }}">{{ .Term }}</a>
-					({{
-					.Count
-					}})</h2>
+			<div style="border-bottom: solid 1px #EEE; padding: 10px;">
+				<h2>
+					<a id="{{ .Page.Title }}" href="{{ path.Join $.Data.Plural .Page.Title | urlize | absLangURL }}">{{
+						.Page.Title }}</a>({{ .Count }})
+				</h2>
 			</div>
 			<ul class="listing">
 				{{ range .Pages }}

@@ -6,19 +6,28 @@
         {{ if .Site.Params.echart }}
         <div id="echart-{{.Type}}" style="width:auto;height:500px;margin-bottom: 20px;"></div>
         {{ end }}
+        <div style="border-bottom: solid 1px #EEE; padding: 10px;">
+            {{ $pagetotal := (where (where .Site.Pages "Type" "in" (slice "post" "posts")) "Kind" "page")}}
+            <h2>
+                <a id="{{ .Page.Title }}" href="#">总计</a>({{ len $pagetotal }})
+                <!-- <span class="keyword">{{ .Page.Title}}</span>({{ .Pages.Len }}) -->
+            </h2>
+        </div>
         {{ range (where (where .Site.Pages "Type" "in" (slice "post" "posts")) "Kind" "page").GroupByDate "2006" }}
-        <div>
-            <div style="border-bottom: dotted 1px #CCC; padding: 10px;">
-                <h2 id="{{ .Key }}"><a href="#{{ .Key }}">{{ .Key }} ({{ len .Pages }})</a></h2>
+        <div style="display: flex; flex-direction:row; border-bottom: solid 1px #EEE;">
+            <div style="padding: 20px 10px; flex: 2;">
+                <h2 id="{{ .Key }}"><a href="#{{ .Key }}">{{ .Key }}</a>({{ len .Pages }})</h2>
             </div>
-            <ul class="listing">
-                {{ range .Pages }}
-                <li>
-                    <span class="date">{{ .Date.Format "2006/01/02" }}</span>
-                    <a href="{{ .Permalink }}" title="{{ .Title }}">{{ .Title }}</a>
-                </li>
-                {{ end }}
-            </ul>
+            <div style="flex:14;">
+                <ul class="listing">
+                    {{ range .Pages }}
+                    <li >
+                        <span class="date">{{ .Date.Format "2006/01/02" }}</span>
+                        <a href="{{ .Permalink }}" title="{{ .Title }}">{{ .Title }}</a>
+                    </li>
+                    {{ end }}
+                </ul>
+            </div>
         </div>
         {{ end }}
     </div>
