@@ -6,22 +6,25 @@
         {{ if .Site.Params.echart }}
         <div id="echart-{{.Type}}" style="width:auto;height:500px;margin-bottom: 20px;"></div>
         {{ end }}
+        {{ $pagetotal := (where (where .Site.Pages "Type" "in" (slice "post" "posts")) "Kind" "page")}}
+        {{ $pagebyyear := $pagetotal.GroupByDate "2006" }}
+        {{ $pagebyyearlen := sub (len $pagebyyear) 1 }}
         <div style="border-bottom: solid 1px #EEE; padding: 10px;">
-            {{ $pagetotal := (where (where .Site.Pages "Type" "in" (slice "post" "posts")) "Kind" "page")}}
             <h2>
                 <a id="{{ .Page.Title }}" href="#">总计</a>({{ len $pagetotal }})
                 <!-- <span class="keyword">{{ .Page.Title}}</span>({{ .Pages.Len }}) -->
             </h2>
         </div>
-        {{ range (where (where .Site.Pages "Type" "in" (slice "post" "posts")) "Kind" "page").GroupByDate "2006" }}
-        <div style="display: flex; flex-direction:row; border-bottom: solid 1px #EEE;">
+        {{ range $k, $v := $pagebyyear }}
+        <div {{ if eq $k $pagebyyearlen }} style="display: flex; flex-direction:row; border-bottom: none;" {{ else }}
+            style="display: flex; flex-direction:row; border-bottom: solid 1px #EEE;" {{end}}>
             <div style="padding: 20px 10px; flex: 2;">
                 <h2 id="{{ .Key }}"><a href="#{{ .Key }}">{{ .Key }}</a>({{ len .Pages }})</h2>
             </div>
             <div style="flex:14;">
                 <ul class="listing">
                     {{ range .Pages }}
-                    <li >
+                    <li>
                         <span class="date">{{ .Date.Format "2006/01/02" }}</span>
                         <a href="{{ .Permalink }}" title="{{ .Title }}">{{ .Title }}</a>
                     </li>
