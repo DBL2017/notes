@@ -28,4 +28,6 @@
 <!-- 目录滚动监控 -->
 <script type="text/javascript" src="/js/gumshoe.min.js"></script>
 
-<script src='//unpkg.com/valine/dist/Valine.min.js'></script>
+{{ if .Site.Params.valine.enable }}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/valine/1.5.1/Valine.min.js" integrity="sha512-FxPzcGnQGjqsUr1ofvicx9Y7T53thxBSvYCBdKeW/Sfr5dQVEkh70r7sl1TMsEVheXsoOTqXZ9z2t75JNeak/g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+{{ end }}
