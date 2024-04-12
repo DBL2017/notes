@@ -103,7 +103,7 @@ use_identity_as_username false
 use_subject_as_username false
 ```
 
-此处使用的证书是由 [openssl生成证书链](../openssl生成证书链)文档中生成。
+此处使用的证书是由 [OpenSSL生成RSA证书链](OpenSSL生成RSA证书链.md)文档中生成。
 
 其中的参数意义如下：
 

@@ -1,18 +1,28 @@
 ---
-title: openssl生成证书链
+title: OpenSSL生成RSA证书链
 date: 2023-05-20T10:07:32+08:00
-categories: [数字安全]
-tags: [openssl, CA, cafile, 证书, SSL, TLS, 双向通信校验]
-series: []
+categories:
+  - 数字安全
+tags:
+  - openssl
+  - CA
+  - cafile
+  - 证书
+  - SSL
+  - TLS
+  - 双向通信校验
+  - RSA
+  - 认证
+series: 
 series_weight: 0
-description:
+description: 使用openssl工具以及RSA加密算法生成证书链，其中包含根证书CA、服务器证书server.crt以及客户端证书client.crt。
 draft: false
 toc: true
 mathjax: false
 hiddenFromHomePage: false
 ---
 
-本文使用openssl生成三级CA证书，组成证书链，并使用证书链签名客户端证书和服务端证书。
+本文使用openssl工具生成RSA算法的三级CA证书，组成证书链，并使用证书链签名客户端证书和服务端证书。
 
 可以通过证书链对生成的客户端和服务端证书进行校验。
 
@@ -123,3 +133,6 @@ openssl verify -verbose -CAfile full.crt server.crt
 # 验证client证书
 openssl verify -verbose -CAfile full.pem client.pem
 openssl verify -verbose -CAfile full.crt client.crt
+```
+
+
