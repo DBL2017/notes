@@ -21,16 +21,20 @@ toc: true
 mathjax: false
 hiddenFromHomePage: false
 ---
-本文使用openssl工具生成国密算法SM2的三级CA证书，组成证书链，并使用证书链签名客户端证书和服务端证书。
+本文使用OpenSSL工具生成国密算法SM2的三级CA证书，组成证书链，并使用证书链签名客户端证书和服务端证书。
 
 可以通过证书链对生成的客户端和服务端证书进行校验。
+
+**虽然OpenSSL工具可以使用SM2算法来生成并校验证书，但是在TLS握手过程中主要支持RSA和ECC算法作为公钥加密算法，不支持SM2算法**，因此无法在TLS加密连接中使用SM2证书。
+
+SSL/TLS协议主要使用RSA和ECC（椭圆曲线密码学）算法作为公钥加密算法，而SM2算法属于ECC算法的一种。[RFC8898](https://www.rfc-editor.org/rfc/rfc8998)
 <!--more-->
 
 ## OpenSSL配置
 
 openssl.cnf配置文件节选内容如下：
 
-```C
+```ini
 ####################################################################
 [ ca ]
 default_ca      = CA_default            # The default ca section
@@ -39,19 +43,20 @@ default_ca      = CA_default            # The default ca section
 [ CA_default ]
 # 默认CA配置
 
-dir             = /home/blduan/CA               # Where everything is kept 存放CA相关信息的总目录
+dir             = /home/xxx/CA                  # Where everything is kept 存放CA相关信息的总目录
 certs           = $dir/certs                    # Where the issued certs are kept 颁发证书存放目录
 crl_dir         = $dir/crl                      # Where the issued crl are kept 证书吊销列表目录
 database        = $dir/index.txt                # database index file. 所有用户颁发证书的索引数据库，证书编号
 #unique_subject = no                            # Set to 'no' to allow creation of several certs with same subject.
-new_certs_dir   = $dir/newcerts             # default place for new certs. 新颁发证书存储目录
+new_certs_dir   = $dir/newcerts                 # default place for new certs. 新颁发证书存储目录
 certificate     = $dir/rootca.pem               # The CA certificate CA的自签名证书
 serial          = $dir/serial                   # The current serial number 每个证书的编号 序列号存放的将要颁发的证书的编号  需要赋予初始值
 crlnumber       = $dir/crlnumber                # the current crl number 证书吊销列表的编号
-                                        # must be commented out to leave a V1 CRL
-crl             = $dir/crl.pem                      # The current CRL 证书吊销列表文件
-private_key     = $dir/private/rootkey.pem  # The private key CA私钥
-RANDFILE        = $dir/private/.rand        # private random number file
+# must be commented out to leave a V1 CRL
+
+crl             = $dir/crl.pem                  # The current CRL 证书吊销列表文件
+private_key     = $dir/private/rootkey.pem      # The private key CA私钥
+RANDFILE        = $dir/private/.rand            # private random number file
 
 x509_extensions = usr_cert                      # The extensions to add to the cert
 
@@ -70,8 +75,8 @@ cert_opt        = ca_default                    # Certificate field options
 
 default_days    = 365                   # how long to certify for
 default_crl_days= 30                    # how long before next CRL
-default_md      = default                   # use public key default MD
-preserve        = no                        # keep passed DN ordering
+default_md      = default               # use public key default MD
+preserve        = no                    # keep passed DN ordering
 
 # A few difference way of specifying how similar the request should look
 # For type CA, the listed attributes must be the same, and the optional
@@ -80,64 +85,118 @@ policy          = policy_anything
 
 # For the CA policy 证书的匹配策略
 [ policy_match ]
-countryName                     = match     # 国家
+countryName             = match     # 国家
 stateOrProvinceName     = match     # 省份
 organizationName        = match     # 组织
 organizationalUnitName  = optional  # 部门
-commonName                      = supplied  # 通用名
-emailAddress                = optional  # 邮箱可选
+commonName              = supplied  # 通用名
+emailAddress            = optional  # 邮箱可选
 
 # For the 'anything' policy
 # At this point in time, you must list all acceptable 'object'
 # types.
 [ policy_anything ]
-countryName                     = optional
+countryName                 = optional
 stateOrProvinceName         = optional
 localityName                = optional
 organizationName            = optional
-organizationalUnitName  = optional
-commonName                      = supplied
-emailAddress            = optional
+organizationalUnitName      = optional
+commonName                  = supplied
+emailAddress                = optional
 ```
+
+**在生成证书之前需要用上面的配置覆盖系统中openssl.cnf文件中的相关配置**。
 
 ## RootCA
 
-```bash
-~$ mkdir -p ~/CA/{cert,crl,newcerts,private} ~/SecondCA ~/ThirdCA ~/Server ~/Client
-~/CA$ touch index.txt
-~/CA$ echo 01 > serial
-# 生成根证书SM2私钥
-~/CA$ openssl ecparam -genkey -name SM2 -param_enc explicit -outform pem -out private/rootkey.pem
-~/CA$ tree
-.
-├── cert
-├── crl
-├── index.txt
-├── newcerts
-├── private
-│   └── rootkey.pem
-└── serial
+根CA证书生成脚本`gen_rootca.sh`脚本内容如下：
 
-4 directories, 3 files
-# 使用SM2私钥生成根证书
-~/CA$ openssl req -sha512 -new -x509 -key private/rootkey.pem -out rootca.pem -days 3560
-You are about to be asked to enter information that will be incorporated
-into your certificate request.
-What you are about to enter is what is called a Distinguished Name or a DN.
-There are quite a few fields but you can leave some blank
-For some fields there will be a default value,
-If you enter '.', the field will be left blank.
------
-Country Name (2 letter code) [AU]:CN
-State or Province Name (full name) [Some-State]:SH
-Locality Name (eg, city) []:XA
-Organization Name (eg, company) [Internet Widgits Pty Ltd]:demo
-Organizational Unit Name (eg, section) []:demo
-Common Name (e.g. server FQDN or YOUR name) []:rootca
-Email Address []:rootca@test.com
-# 将pem证书转为crt
-~/CA$ openssl x509 -in rootca.pem -out rootca.crt
-~/CA$ tree
+```bash
+#!/bin/bash
+
+# 创建相关目录
+if ! mkdir -p "$HOME"/CA/{cert,crl,newcerts,private} ;
+then
+    echo "mkdir failed"
+    exit 1
+fi
+
+# # cd失败立即退出
+cd "$HOME/CA" || { echo "cd $HOME/CA failed and remove $HOME/CA and exit 1"; rm -rf "$HOME"/CA; exit 1; }
+
+# ~/CA中执行以下命令
+if ! touch index.txt;
+then
+    echo "touch index.txt and remove $HOME/CA and exit 1";
+    cd .. || { echo "cd .. failed and exit."; exit; }
+    rm -rf "$HOME"/CA;
+    exit 1;
+fi
+#
+if ! echo 01 > serial;
+then
+    echo "echo 01 > serial failed and remove $HOME/CA and exit 1";
+    cd .. || { echo "cd .. failed and exit."; exit; }
+    rm -rf "$HOME"/CA;
+    exit 1;
+fi
+
+#
+# 定义相关变量
+#
+C=CN            # 国家
+ST=SH           # 省份
+L=XA            # 城市
+O=demo          # 组织
+OU=demo         # 部门
+CN=rootca       # 通用名
+email=rootca@test.com       # 邮箱
+RootKey=private/rootkey.pem # 生成的RootCA私钥
+RootCA=rootca.pem           # pem格式的RootCA证书
+RootCACert=rootca.crt       # crt格式的RootCA证书
+
+# 生成根证书SM2私钥
+if ! openssl ecparam -genkey -name SM2 -param_enc explicit -outform pem -out "$RootKey";
+then
+    echo "generate SM2 root private key failed and remove $HOME/CA and exit 1";
+    cd .. || { echo "cd .. failed and exit."; exit; }
+    rm -rf "$HOME"/CA;
+    exit 1;
+fi
+#
+# 使用SM2私钥创建根CA证书
+if ! openssl req -new -x509 -key private/rootkey.pem -subj "/C=$C/ST=$ST/L=$L/O=$O/OU=$OU/CN=$CN/emailAddress=$email" -days 3650 -config "$HOME"/openssl.cnf -out "$RootCA";
+then
+    echo "generate SM2 root ca file failed and remove $HOME/CA and exit 1";
+    cd .. || { echo "cd .. failed and exit."; exit; }
+    rm -rf "$HOME"/CA;
+    exit 1;
+fi
+#
+# pem格式证书转为crt
+if ! openssl x509 -in "$RootCA" -out "$RootCACert";
+then
+    echo "pem convert to crt failed and remove $HOME/CA and exit 1";
+    cd .. || { echo "cd .. failed and exit."; exit; }
+    rm -rf "$HOME"/CA;
+    exit 1;
+fi
+
+echo "-----------------------------------------------------------------"
+echo "~$ tree"
+tree
+
+echo "-----------------------------------------------------------------"
+echo "~$ openssl x509 -noout -text -in $RootCACert"
+openssl x509 -in "$RootCACert" -noout -text
+```
+
+RootCA生成结果如下：
+
+```shell
+~$ ./gen_rootca.sh
+-----------------------------------------------------------------
+~$ tree
 .
 ├── cert
 ├── crl
@@ -146,33 +205,32 @@ Email Address []:rootca@test.com
 ├── private
 │   └── rootkey.pem
 ├── rootca.crt
-├── rootca.csr
 ├── rootca.pem
 └── serial
 
-4 directories, 6 files
-# rootkey.pem是私钥，rootca.pem、rootca.crt是根CA证书
-~/CA$ openssl x509 -in rootca.crt -noout -text
+5 directories, 5 files
+-----------------------------------------------------------------
+~$ openssl x509 -noout -text -in rootca.crt
 Certificate:
     Data:
         Version: 3 (0x2)
         Serial Number:
-            6e:af:ea:86:d9:da:de:9c:7f:ea:79:76:e4:2e:1b:ee:14:37:7e:fa
-        Signature Algorithm: ecdsa-with-SHA512
+            72:8c:11:8a:e1:b7:31:8c:89:6c:15:ed:20:e0:46:9e:2a:cc:11:6c
+        Signature Algorithm: SM2-with-SM3
         Issuer: C = CN, ST = SH, L = XA, O = demo, OU = demo, CN = rootca, emailAddress = rootca@test.com
         Validity
-            Not Before: Apr 12 10:01:14 2024 GMT
-            Not After : Jan 10 10:01:14 2034 GMT
+            Not Before: Apr 13 03:21:31 2024 GMT
+            Not After : Apr 11 03:21:31 2034 GMT
         Subject: C = CN, ST = SH, L = XA, O = demo, OU = demo, CN = rootca, emailAddress = rootca@test.com
         Subject Public Key Info:
-            Public Key Algorithm: id-ecPublicKey
+            Public Key Algorithm: sm2
                 Public-Key: (256 bit)
                 pub:
-                    04:b5:95:d7:38:76:fc:50:26:bb:ed:c3:22:a1:85:
-                    78:fc:08:ba:b8:4e:28:75:a2:8c:c2:bb:b4:bc:6e:
-                    56:0c:a7:f5:30:9d:bd:10:68:84:5c:4c:db:13:c1:
-                    46:d3:13:a9:70:54:6f:2a:e8:f6:a9:1c:70:2d:d9:
-                    1b:22:5a:c4:9e
+                    04:e8:a5:b3:e1:b6:7a:bd:ce:af:74:2b:7a:04:46:
+                    05:99:fd:e3:8b:88:2e:0d:80:48:b3:42:9d:a4:3d:
+                    8f:fa:22:e5:42:a7:a1:be:e2:98:2c:5a:67:2b:38:
+                    9d:5b:c2:e2:78:21:eb:23:bb:2f:f0:49:da:5a:16:
+                    36:ee:d5:f3:ef
                 Field Type: prime-field
                 Prime:
                     00:ff:ff:ff:fe:ff:ff:ff:ff:ff:ff:ff:ff:ff:ff:
@@ -199,68 +257,129 @@ Certificate:
                 Cofactor:  1 (0x1)
         X509v3 extensions:
             X509v3 Subject Key Identifier:
-                B9:B1:5E:B2:3B:36:67:EC:AC:B9:70:A6:72:EE:2F:DF:CB:94:74:A2
+                90:A4:1B:E5:A6:15:C3:C3:6D:BC:BA:23:12:28:54:18:90:C9:52:81
             X509v3 Authority Key Identifier:
-                keyid:B9:B1:5E:B2:3B:36:67:EC:AC:B9:70:A6:72:EE:2F:DF:CB:94:74:A2
-
+                90:A4:1B:E5:A6:15:C3:C3:6D:BC:BA:23:12:28:54:18:90:C9:52:81
             X509v3 Basic Constraints: critical
-                CA:TRUE
-    Signature Algorithm: ecdsa-with-SHA512
-         30:45:02:20:60:b1:c4:ce:f7:11:6b:02:6a:b1:d4:26:fe:f7:
-         d6:17:95:64:2d:2c:d0:d6:10:74:5d:8c:ed:35:e5:8a:d8:66:
-         02:21:00:db:18:fe:4e:a7:8b:32:69:ab:ee:02:0b:48:51:c7:
-         f5:4f:da:45:45:8b:dd:0d:f6:6a:a8:12:00:2d:11:60:a5
+                CA:TRUE # 这里表明该证书可用于签名其他证书
+    Signature Algorithm: SM2-with-SM3
+    Signature Value:
+        30:45:02:21:00:da:c3:8a:49:bd:34:21:7a:23:95:84:ca:9e:
+        59:87:83:d4:15:0b:b7:ba:3b:6b:7d:ba:0b:a5:ab:55:05:44:
+        d9:02:20:14:46:09:44:57:b0:90:f2:e2:67:18:d8:bc:a5:c7:
+        14:f5:cc:b8:e6:ad:35:32:f4:3a:52:48:ab:35:96:50:36
 ```
 
 ## 二级CA
 
-### 生成二级CA证书SM2私钥
+二级CA证书生成脚本`gen_secondca.sh`内容如下：
 
 ```bash
-~/SecondCA$ openssl ecparam -genkey -name SM2 -param_enc explicit -outform pem -out secondkey.pem
+#!/bin/bash
+
+# 创建相关目录
+if ! mkdir -p "$HOME"/SecondCA ;
+then
+    echo "mkdir failed"
+    exit 1
+fi
+
+# # cd失败立即退出
+cd "$HOME/SecondCA" || { echo "cd $HOME/SecondCA failed and remove $HOME/SecondCA and exit 1"; rm -rf "$HOME"/SecondCA ; exit 1; }
+
+# ~/SecondCA 中执行以下命令
+#
+# 定义相关变量
+#
+C=CN            # 国家
+ST=SH           # 省份
+L=XA            # 城市
+O=demo          # 组织
+OU=demo         # 部门
+CN=secondca     # 通用名
+email=secondca@test.com     # 邮箱
+SecondKey=secondkey.pem     # 生成的SecondCA私钥
+SecondCSR=secondca.csr      # 生成证书的签名请求文件
+SecondCA=secondca.pem       # pem格式的SecondCA证书
+SecondCACert=secondca.crt   # crt格式的SecondCA证书
+
+if ! echo 02 > "$HOME"/CA/serial;
+then
+    echo "echo 02 > $HOME/CA/serial failed and remove $HOME/SecondCA and exit 1";
+    cd .. || { echo "cd .. failed and exit."; exit; }
+    rm -rf "$HOME"/SecondCA ;
+    exit 1;
+fi
+
+# 生成二级证书SM2私钥
+if ! openssl ecparam -genkey -name SM2 -param_enc explicit -outform pem -out "$SecondKey";
+then
+    echo "generate SM2 secondca private key failed and remove $HOME/SecondCA and exit 1";
+    cd .. || { echo "cd .. failed and exit."; exit; }
+    rm -rf "$HOME"/SecondCA ;
+    exit 1;
+fi
+#
+# 使用SM2私钥创建签名请求
+if ! openssl req -new -key "$SecondKey" -subj "/C=$C/ST=$ST/L=$L/O=$O/OU=$OU/CN=$CN/emailAddress=$email" -config "$HOME"/openssl.cnf -out "$SecondCSR";
+then
+    echo "generate SM2 secondca csr failed failed and remove $HOME/SecondCA and exit 1";
+    cd .. || { echo "cd .. failed and exit."; exit; }
+    rm -rf "$HOME"/SecondCA ;
+    exit 1;
+fi
+
+# 使用根CA证书进行签名，这里不显示指定根证书的原因在于openssl.cnf中已经设置
+if ! openssl ca -extensions v3_ca -in "$SecondCSR" -days 3650 -config "$HOME"/openssl.cnf -out "$SecondCA";
+then
+    echo "generate SM2 secondca certificate failed failed and remove $HOME/SecondCA and exit 1";
+    cd .. || { echo "cd .. failed and exit."; exit; }
+    rm -rf "$HOME"/SecondCA ;
+    exit 1;
+fi
+
+# pem格式证书转为crt
+if ! openssl x509 -in "$SecondCA" -out "$SecondCACert";
+then
+    echo "pem convert to crt failed and remove $HOME/SecondCA and exit 1";
+    cd .. || { echo "cd .. failed and exit."; exit; }
+    rm -rf "$HOME"/SecondCA ;
+    exit 1;
+fi
+
+echo "-----------------------------------------------------------------"
+echo "~$ tree"
+tree
+
+echo "-----------------------------------------------------------------"
+echo "~$ openssl verify -verbose -CAfile $HOME/CA/rootca.crt $SecondCA"
+openssl verify -verbose -CAfile "$HOME"/CA/rootca.crt "$SecondCA"
+
+echo "-----------------------------------------------------------------"
+echo "~$ openssl verify -verbose -CAfile $HOME/CA/rootca.crt $SecondCACert"
+openssl verify -verbose -CAfile "$HOME"/CA/rootca.crt "$SecondCACert"
+
+echo "-----------------------------------------------------------------"
+echo "~$ openssl x509 -in secondca.crt -noout -dates"
+openssl x509 -in secondca.crt -noout -dates
+
+echo "-----------------------------------------------------------------"
+echo "~$ openssl x509 -noout -text -in secondca.crt"
+openssl x509 -noout -text -in secondca.crt
 ```
 
-### 根据SM2私钥生成签名请求
+生成结果如下：
 
-```bash
-~/SecondCA$ echo 02 >  ~/CA/serial
-~/SecondCA$ openssl req -new -key secondkey.pem -out secondca.csr
-You are about to be asked to enter information that will be incorporated
-into your certificate request.
-What you are about to enter is what is called a Distinguished Name or a DN.
-There are quite a few fields but you can leave some blank
-For some fields there will be a default value,
-If you enter '.', the field will be left blank.
------
-Country Name (2 letter code) [AU]:CN
-State or Province Name (full name) [Some-State]:SH
-Locality Name (eg, city) []:XA
-Organization Name (eg, company) [Internet Widgits Pty Ltd]:demo
-Organizational Unit Name (eg, section) []:demo
-Common Name (e.g. server FQDN or YOUR name) []:secondca
-Email Address []:secondca@test.com
-
-Please enter the following 'extra' attributes
-to be sent with your certificate request
-A challenge password []:
-An optional company name []:
-```
-
-### 用根证书与其私钥签发二级CA
-
-```bash
-~/SecondCA$ openssl ca -extensions v3_ca -days 3650 -in secondca.csr -out secondca.pem # 这里不指定根证书的原因是openssl.cnf中已经设置
-Using configuration from /usr/local/ssl/openssl.cnf
-Can't open /home/blduan/CA/index.txt.attr for reading, No such file or directory
-140298856036096:error:02001002:system library:fopen:No such file or directory:crypto/bio/bss_file.c:72:fopen('/home/blduan/CA/index.txt.attr','r')
-140298856036096:error:2006D080:BIO routines:BIO_new_file:no such file:crypto/bio/bss_file.c:79:
+```shell
+~$ ./gen_secondca.sh
+Using configuration from /home/xxx/openssl.cnf
 Check that the request matches the signature
 Signature ok
 Certificate Details:
         Serial Number: 2 (0x2)
         Validity
-            Not Before: Apr 12 10:04:23 2024 GMT
-            Not After : Apr 10 10:04:23 2034 GMT
+            Not Before: Apr 13 03:22:00 2024 GMT
+            Not After : Apr 11 03:22:00 2034 GMT
         Subject:
             countryName               = CN
             stateOrProvinceName       = SH
@@ -270,76 +389,59 @@ Certificate Details:
             commonName                = secondca
             emailAddress              = secondca@test.com
         X509v3 extensions:
-            X509v3 Basic Constraints:
-                CA:FALSE
-            Netscape Comment:
-                OpenSSL Generated Certificate
             X509v3 Subject Key Identifier:
-                89:BF:35:56:12:07:FF:57:E1:6E:FC:FF:8C:98:2E:A0:E2:5A:E9:1F
+                00:5F:38:E1:B9:68:22:D4:01:6B:FC:68:A3:56:58:7A:19:88:66:3C
             X509v3 Authority Key Identifier:
-                keyid:B9:B1:5E:B2:3B:36:67:EC:AC:B9:70:A6:72:EE:2F:DF:CB:94:74:A2
-
-Certificate is to be certified until Apr 10 10:04:23 2034 GMT (3650 days)
+                90:A4:1B:E5:A6:15:C3:C3:6D:BC:BA:23:12:28:54:18:90:C9:52:81
+            X509v3 Basic Constraints: critical
+                CA:TRUE
+Certificate is to be certified until Apr 11 03:22:00 2034 GMT (3650 days)
 Sign the certificate? [y/n]:y
 
 
 1 out of 1 certificate requests certified, commit? [y/n]y
 Write out database with 1 new entries
-Data Base Updated
-```
-
-### 查看并校验二级CA证书
-
-```bash
-# 将pem证书转为crt
-~/SecondCA$ openssl x509 -in secondca.pem -out secondca.crt
-~/SecondCA$ tree
+Database updated
+-----------------------------------------------------------------
+~$ tree
 .
 ├── secondca.crt
 ├── secondca.csr
 ├── secondca.pem
 └── secondkey.pem
 
-0 directories, 4 files
-~/CA$ tree
-.
-├── cert
-├── crl
-├── index.txt
-├── index.txt.attr
-├── index.txt.old
-├── newcerts
-│   └── 02.pem
-├── private
-│   └── rootkey.pem
-├── rootca.crt
-├── rootca.csr
-├── rootca.pem
-├── serial
-└── serial.old
-
-4 directories, 10 files
-
-~/SecondCA$ openssl x509 -in secondca.crt -noout -text
+1 directory, 4 files
+-----------------------------------------------------------------
+~$ openssl verify -verbose -CAfile /home/xxx/CA/rootca.crt secondca.pem
+secondca.pem: OK
+-----------------------------------------------------------------
+~$ openssl verify -verbose -CAfile /home/xxx/CA/rootca.crt secondca.crt
+secondca.crt: OK
+-----------------------------------------------------------------
+~$ openssl x509 -in secondca.crt -noout -dates
+notBefore=Apr 13 03:22:00 2024 GMT
+notAfter=Apr 11 03:22:00 2034 GMT
+-----------------------------------------------------------------
+~$ openssl x509 -noout -text -in secondca.crt
 Certificate:
     Data:
         Version: 3 (0x2)
         Serial Number: 2 (0x2)
-        Signature Algorithm: ecdsa-with-SHA256
+        Signature Algorithm: SM2-with-SM3
         Issuer: C = CN, ST = SH, L = XA, O = demo, OU = demo, CN = rootca, emailAddress = rootca@test.com
         Validity
-            Not Before: Apr 12 10:32:18 2024 GMT
-            Not After : Apr 10 10:32:18 2034 GMT
+            Not Before: Apr 13 03:22:00 2024 GMT
+            Not After : Apr 11 03:22:00 2034 GMT
         Subject: C = CN, ST = SH, L = XA, O = demo, OU = demo, CN = secondca, emailAddress = secondca@test.com
         Subject Public Key Info:
-            Public Key Algorithm: id-ecPublicKey
+            Public Key Algorithm: sm2
                 Public-Key: (256 bit)
                 pub:
-                    04:18:b7:85:2b:41:e1:1e:3c:8e:4a:26:ef:39:80:
-                    7a:5c:e4:63:b7:d4:4a:6e:79:c7:73:a3:be:36:b0:
-                    ce:e6:69:a4:55:87:33:75:f9:7f:b0:5c:46:b9:bb:
-                    ba:ca:06:a7:db:44:70:e6:e7:46:ab:d5:cb:19:40:
-                    15:40:87:e9:02
+                    04:cb:e5:cd:7d:d1:92:39:62:94:b0:32:b7:d6:51:
+                    35:31:78:5b:76:93:e5:33:78:e3:23:7c:bc:67:77:
+                    35:02:25:65:d9:2b:89:ce:81:bf:8a:b3:b6:4b:a9:
+                    9b:71:74:58:c7:0f:ba:8a:03:c0:1a:2d:50:34:f4:
+                    c8:17:d3:20:a4
                 Field Type: prime-field
                 Prime:
                     00:ff:ff:ff:fe:ff:ff:ff:ff:ff:ff:ff:ff:ff:ff:
@@ -366,75 +468,143 @@ Certificate:
                 Cofactor:  1 (0x1)
         X509v3 extensions:
             X509v3 Subject Key Identifier:
-                F6:9F:82:16:2E:44:72:FA:BC:7F:B5:69:CD:5D:E1:D9:44:F4:4A:AF
+                00:5F:38:E1:B9:68:22:D4:01:6B:FC:68:A3:56:58:7A:19:88:66:3C
             X509v3 Authority Key Identifier:
-                keyid:E2:20:DD:FC:56:3A:3A:95:EF:71:85:08:B4:86:3A:4B:14:1D:2B:D0
-
+                90:A4:1B:E5:A6:15:C3:C3:6D:BC:BA:23:12:28:54:18:90:C9:52:81
             X509v3 Basic Constraints: critical
-                CA:TRUE # 这里的标识决定该证书能否用来校验其他证书，由-extensions v3_ca指定
-    Signature Algorithm: ecdsa-with-SHA256
-         30:45:02:21:00:c3:14:5f:ee:f6:9e:a2:46:c6:ee:c5:cc:49:
-         27:24:22:02:6d:fb:8d:fe:e3:9d:0e:df:35:7b:f5:93:8f:24:
-         c5:02:20:53:f2:a7:01:dd:e2:99:fb:d9:35:4b:5c:82:46:8a:
-         d3:b3:df:43:2a:8b:e4:32:5e:84:53:f5:19:f8:a8:a8:0d
-
-# 验证2级证书
-~/SecondCA$ openssl verify -verbose -CAfile ~/CA/rootca.crt secondca.pem
-secondca.pem: OK
-~/SecondCA$ openssl verify -verbose -CAfile ~/CA/rootca.crt secondca.crt
-secondca.crt: OK
-# 查看证书有效期
-~/SecondCA$ openssl x509 -in secondca.crt -noout -dates
-notBefore=Apr 12 09:23:54 2024 GMT
-notAfter=Apr 10 09:23:54 2034 GMT
+                CA:TRUE # 这里表明该证书可用于签名其他证书
+    Signature Algorithm: SM2-with-SM3
+    Signature Value:
+        30:45:02:21:00:ce:e5:9e:cb:e0:8d:5b:a8:ff:75:7f:87:15:
+        7e:4c:3a:8d:9d:45:bb:1c:32:8f:14:4b:79:1d:e5:70:9e:3e:
+        bb:02:20:7b:4e:ab:fd:b8:79:74:fb:d1:a9:9c:d7:cc:d1:66:
+        cf:5b:c8:aa:0f:e4:de:0c:a3:62:39:f6:f9:72:66:5b:0a
 ```
 
 ## 三级CA
 
-### 生成三级CA证书SM2私钥
+三级CA证书生成脚本`gen_thirdca.sh`内容如下：
 
 ```bash
-~/ThirdCA$ openssl ecparam -genkey -name SM2 -param_enc explicit -outform pem -out thridkey.pem
+#!/bin/bash
+
+# 创建相关目录
+if ! mkdir -p "$HOME"/ThirdCA ;
+then
+    echo "mkdir failed"
+    exit 1
+fi
+
+# # cd失败立即退出
+cd "$HOME/ThirdCA" || { echo "cd $HOME/ThirdCA failed and remove $HOME/ThirdCA and exit 1"; rm -rf "$HOME"/ThirdCA ; exit 1; }
+
+# ~/ThirdCA 中执行以下命令
+#
+# 定义相关变量
+#
+C=CN            # 国家
+ST=SH           # 省份
+L=XA            # 城市
+O=demo          # 组织
+OU=demo         # 部门
+CN=thirdca              # 通用名
+email=thirdca@test.com  # 邮箱
+ThirdKey=thirdkey.pem   # 生成的三级CA私钥
+ThirdCSR=thirdca.csr    # 三级CA证书的签名请求文件
+ThirdCA=thirdca.pem     # pem格式的三级CA证书
+ThirdCACert=thirdca.crt # crt格式的三级CA证书
+SignCert="$HOME"/SecondCA/secondca.crt  # 签名证书
+SignKey="$HOME"/SecondCA/secondkey.pem  # 签名私钥
+ChainCert=ca-chain.crt                  # 证书链
+#
+# 生成三级证书SM2私钥
+if ! openssl ecparam -genkey -name SM2 -param_enc explicit -outform pem -out "$ThirdKey";
+then
+    echo "generate SM2 thirdca private key failed and remove $HOME/ThirdCA and exit 1";
+    cd .. || { echo "cd .. failed and exit."; exit; }
+    rm -rf "$HOME"/ThirdCA ;
+    exit 1;
+fi
+#
+# 使用SM2私钥创建签名请求
+if ! openssl req -new -key "$ThirdKey" -subj "/C=$C/ST=$ST/L=$L/O=$O/OU=$OU/CN=$CN/emailAddress=$email" -config "$HOME"/openssl.cnf -out "$ThirdCSR";
+then
+    echo "generate SM2 thirdca csr failed failed and remove $HOME/ThirdCA and exit 1";
+    cd .. || { echo "cd .. failed and exit."; exit; }
+    rm -rf "$HOME"/ThirdCA ;
+    exit 1;
+fi
+
+# 使用二级CA进行签名，这里要指定签名的证书与私钥
+if [ ! -f "$SignKey" ] || [ ! -f "$SignCert" ];
+then
+    echo "$SignKey or $SignCert doesn't exist and remove $HOME/ThirdCA and exit 1";
+    cd .. || { echo "cd .. failed and exit."; exit; }
+    rm -rf "$HOME"/ThirdCA ;
+    exit 1;
+fi
+if ! openssl ca -extensions v3_ca -in "$ThirdCSR" -cert "$SignCert" -keyfile "$SignKey" -days 3650 -config "$HOME"/openssl.cnf -out "$ThirdCA";
+then
+    echo "generate SM2 thirdca certificate failed failed and remove $HOME/ThirdCA and exit 1";
+    cd .. || { echo "cd .. failed and exit."; exit; }
+    rm -rf "$HOME"/ThirdCA ;
+    exit 1;
+fi
+
+# pem格式证书转为crt
+if ! openssl x509 -in "$ThirdCA" -out "$ThirdCACert";
+then
+    echo "pem convert to crt failed and remove $HOME/ThirdCA and exit 1";
+    cd .. || { echo "cd .. failed and exit."; exit; }
+    rm -rf "$HOME"/ThirdCA ;
+    exit 1;
+fi
+
+# 将根证书与二级证书合并为证书链
+
+echo "-----------------------------------------------------------------"
+echo "~$ cat $SignCert $HOME/CA/rootca.crt > $ChainCert"
+if ! cat "$SignCert" "$HOME"/CA/rootca.crt > ca-chain.crt;
+then
+    echo "generate cert chain file failed and remove $HOME/ThirdCA and exit 1";
+    cd .. || { echo "cd .. failed and exit."; exit; }
+    rm -rf "$HOME"/ThirdCA ;
+    exit 1;
+fi
+
+echo "-----------------------------------------------------------------"
+echo "~$ tree"
+tree
+
+echo "-----------------------------------------------------------------"
+echo "~$ openssl verify -verbose -CAfile $ChainCert $ThirdCA"
+openssl verify -verbose -CAfile "$ChainCert" "$ThirdCA"
+
+echo "-----------------------------------------------------------------"
+echo "~$ openssl verify -verbose -CAfile $ChainCert $ThirdCACert"
+openssl verify -verbose -CAfile "$ChainCert" "$ThirdCACert"
+
+echo "-----------------------------------------------------------------"
+echo "~$ openssl x509 -in thirdca.crt -noout -dates"
+openssl x509 -in thirdca.crt -noout -dates
+
+echo "-----------------------------------------------------------------"
+echo "~$ openssl x509 -noout -text -in thirdca.crt"
+openssl x509 -noout -text -in thirdca.crt
 ```
 
-### 根据SM2私钥生成签名请求
+三级CA生成结果如下：
 
-```bash
-~/ThirdCA$ echo 03 > ~/CA/serial
-~/ThirdCA$ openssl req -new -key thridkey.pem -out thirdca.csr
-You are about to be asked to enter information that will be incorporated
-into your certificate request.
-What you are about to enter is what is called a Distinguished Name or a DN.
-There are quite a few fields but you can leave some blank
-For some fields there will be a default value,
-If you enter '.', the field will be left blank.
------
-Country Name (2 letter code) [AU]:CN
-State or Province Name (full name) [Some-State]:SH
-Locality Name (eg, city) []:XA
-Organization Name (eg, company) [Internet Widgits Pty Ltd]:demo
-Organizational Unit Name (eg, section) []:demo
-Common Name (e.g. server FQDN or YOUR name) []:thirdca
-Email Address []:thirdca@test.com
-
-Please enter the following 'extra' attributes
-to be sent with your certificate request
-A challenge password []:
-An optional company name []:
-```
-
-### 用根证书与其私钥签发三级CA
-
-```bash
-~/ThirdCA$ openssl ca -extensions v3_ca -days 3650 -in thirdca.csr -out thirdca.pem -cert ~/SecondCA/secondca.crt -keyfile ~/SecondCA/secondkey.pem
-Using configuration from /usr/local/ssl/openssl.cnf
+```shell
+~$ ./gen_thirdca.sh
+Using configuration from /home/xxx/openssl.cnf
 Check that the request matches the signature
 Signature ok
 Certificate Details:
         Serial Number: 3 (0x3)
         Validity
-            Not Before: Apr 12 10:35:04 2024 GMT
-            Not After : Apr 10 10:35:04 2034 GMT
+            Not Before: Apr 13 03:23:10 2024 GMT
+            Not After : Apr 11 03:23:10 2034 GMT
         Subject:
             countryName               = CN
             stateOrProvinceName       = SH
@@ -445,75 +615,61 @@ Certificate Details:
             emailAddress              = thirdca@test.com
         X509v3 extensions:
             X509v3 Subject Key Identifier:
-                93:79:B8:70:B3:54:AA:5E:79:10:2E:92:C5:35:B9:99:75:62:C0:62
+                C1:0D:90:4B:C2:CF:9A:64:48:D7:C5:92:F6:B9:AB:73:95:A1:74:9A
             X509v3 Authority Key Identifier:
-                keyid:F6:9F:82:16:2E:44:72:FA:BC:7F:B5:69:CD:5D:E1:D9:44:F4:4A:AF
-
+                00:5F:38:E1:B9:68:22:D4:01:6B:FC:68:A3:56:58:7A:19:88:66:3C
             X509v3 Basic Constraints: critical
                 CA:TRUE
-Certificate is to be certified until Apr 10 10:35:04 2034 GMT (3650 days)
+Certificate is to be certified until Apr 11 03:23:10 2034 GMT (3650 days)
 Sign the certificate? [y/n]:y
 
 
 1 out of 1 certificate requests certified, commit? [y/n]y
 Write out database with 1 new entries
-Data Base Updated
-```
-
-### 查看并校验三级CA证书
-
-```bash
-# 将pem证书转为crt
-~/ThirdCA$ openssl x509 -in thirdca.pem -out thirdca.crt
-~/ThirdCA$ tree
+Database updated
+-----------------------------------------------------------------
+~$ cat /home/xxx/SecondCA/secondca.crt /home/xxx/CA/rootca.crt > ca-chain.crt
+-----------------------------------------------------------------
+~$ tree
 .
+├── ca-chain.crt # 和并生成证书链文件
 ├── thirdca.crt
 ├── thirdca.csr
 ├── thirdca.pem
-└── thridkey.pem
+└── thirdkey.pem
 
-0 directories, 4 files
-# thridkey.pem是私钥，thirdca.pem、thirdca.crt是二级CA证书
-~/CA$ tree
-.
-├── cert
-├── crl
-├── index.txt
-├── index.txt.attr
-├── index.txt.attr.old
-├── index.txt.old
-├── newcerts
-│   ├── 02.pem
-│   └── 03.pem
-├── private
-│   └── rootkey.pem
-├── rootca.crt
-├── rootca.csr
-├── rootca.pem
-├── serial
-└── serial.old
-
-4 directories, 12 files
-~/ThirdCA$ openssl x509 -in thirdca.crt -noout -text
+1 directory, 5 files
+-----------------------------------------------------------------
+~$ openssl verify -verbose -CAfile ca-chain.crt thirdca.pem
+thirdca.pem: OK
+-----------------------------------------------------------------
+~$ openssl verify -verbose -CAfile ca-chain.crt thirdca.crt
+thirdca.crt: OK
+-----------------------------------------------------------------
+~$ openssl x509 -in thirdca.crt -noout -dates
+notBefore=Apr 13 03:23:10 2024 GMT
+notAfter=Apr 11 03:23:10 2034 GMT
+-----------------------------------------------------------------
+~$ openssl x509 -noout -text -in thirdca.crt
 Certificate:
     Data:
         Version: 3 (0x2)
         Serial Number: 3 (0x3)
-        Signature Algorithm: ecdsa-with-SHA256
+        Signature Algorithm: SM2-with-SM3
         Issuer: C = CN, ST = SH, L = XA, O = demo, OU = demo, CN = secondca, emailAddress = secondca@test.com
         Validity
-            Not Before: Apr 12 10:07:15 2024 GMT
-            Not After : Apr 10 10:07:15 2034 GMT
+            Not Before: Apr 13 03:23:10 2024 GMT
+            Not After : Apr 11 03:23:10 2034 GMT
         Subject: C = CN, ST = SH, L = XA, O = demo, OU = demo, CN = thirdca, emailAddress = thirdca@test.com
         Subject Public Key Info:
-            Public Key Algorithm: id-ecPublicKey
+            Public Key Algorithm: sm2
                 Public-Key: (256 bit)
                 pub:
-                    04:dd:40:15:d1:90:05:b7:7b:7e:c3:82:a6:ef:fe:
-                    6d:c9:5c:b5:84:bb:f8:dd:e1:bd:f3:b8:aa:a1:3e:
-                    db:81:00:54:47:c6:cf:60:aa:dc:57:6e:ab:b0:e7:
-                    13:46:03:59:32:10:7c:94:2f:ff:cc:80:71:a4:92:
-                    3a:7f:8f:fc:fe
+                    04:ab:fc:54:30:8f:8f:37:28:34:6b:7a:a8:6a:12:
+                    65:84:08:e3:6b:bc:ef:3a:ed:85:c1:b9:7d:29:14:
+                    6f:11:7f:b0:ba:76:2c:89:20:8e:d1:31:7d:80:c4:
+                    68:b8:88:24:ac:92:e5:78:72:12:bc:d1:01:66:29:
+                    13:f9:2b:93:81
                 Field Type: prime-field
                 Prime:
                     00:ff:ff:ff:fe:ff:ff:ff:ff:ff:ff:ff:ff:ff:ff:
@@ -539,113 +695,209 @@ Certificate:
                     d5:41:23
                 Cofactor:  1 (0x1)
         X509v3 extensions:
-            X509v3 Basic Constraints:
-                CA:FALSE
-            Netscape Comment:
-                OpenSSL Generated Certificate
             X509v3 Subject Key Identifier:
-                44:BA:F9:B8:6B:EC:F3:A0:0D:6A:15:A1:B9:E2:C0:02:FA:71:D5:39
+                C1:0D:90:4B:C2:CF:9A:64:48:D7:C5:92:F6:B9:AB:73:95:A1:74:9A
             X509v3 Authority Key Identifier:
-                keyid:89:BF:35:56:12:07:FF:57:E1:6E:FC:FF:8C:98:2E:A0:E2:5A:E9:1F
-
-    Signature Algorithm: ecdsa-with-SHA256
-         30:46:02:21:00:c7:20:30:7b:30:c0:13:35:2c:b9:dd:10:59:
-         bb:02:b0:cc:89:b5:54:a7:e9:ca:e8:9d:17:45:3b:9b:f3:63:
-         5a:02:21:00:ee:77:c1:1e:b1:f4:48:81:a1:56:07:01:5c:a0:
-         32:2e:6c:cb:47:a3:b1:6e:95:0a:35:d4:7b:3e:1d:3e:8e:95
-
-# 根证书与二级证书合并为证书链
-~/ThirdCA$ cat ~/SecondCA/secondca.crt ~/CA/rootca.crt > ca-chain.crt
-# 使用证书链验证三级证书
-~/ThirdCA$ openssl verify -verbose -CAfile ca-chain.crt thirdca.crt
-thirdca.crt: OK
-# 查看证书有效期
-~/ThirdCA$ openssl x509 -in thirdca.crt -noout -dates
-notBefore=Apr 12 09:30:04 2024 GMT
-notAfter=Apr 10 09:30:04 2034 GMT
+                00:5F:38:E1:B9:68:22:D4:01:6B:FC:68:A3:56:58:7A:19:88:66:3C
+            X509v3 Basic Constraints: critical
+                CA:TRUE  # 这里表明该证书可用于签名其他证书
+    Signature Algorithm: SM2-with-SM3
+    Signature Value:
+        30:45:02:21:00:c2:09:8e:2f:65:2c:4f:75:52:75:33:7b:0c:
+        a6:91:f7:74:8e:28:b5:c7:0b:f9:7c:6d:6f:48:e3:f5:4e:9a:
+        c3:02:20:51:67:dc:fe:30:4c:db:fc:aa:46:7c:06:6c:b3:ed:
+        bd:33:52:a0:e3:ca:bf:e4:22:b7:86:df:da:f5:86:fa:69
 ```
 
 ## 服务端证书
 
-```bash
-~/Server$ openssl ecparam -genkey -name SM2 -param_enc explicit -outform pem -out server.pem
-~/Server$ echo 04 > ~/CA/serial
-~/Server$  openssl req -new -key server.pem -out server.csr
-You are about to be asked to enter information that will be incorporated
-into your certificate request.
-What you are about to enter is what is called a Distinguished Name or a DN.
-There are quite a few fields but you can leave some blank
-For some fields there will be a default value,
-If you enter '.', the field will be left blank.
------
-Country Name (2 letter code) [AU]:CN
-State or Province Name (full name) [Some-State]:SH
-Locality Name (eg, city) []:XA
-Organization Name (eg, company) [Internet Widgits Pty Ltd]:demo
-Organizational Unit Name (eg, section) []:demo
-Common Name (e.g. server FQDN or YOUR name) []:server
-Email Address []:server@test.com
+Server证书生成脚本`get_servercert.sh`内容如下：
 
-Please enter the following 'extra' attributes
-to be sent with your certificate request
-A challenge password []:
-An optional company name []:
-~/Server$ openssl ca -days 3650 -in server.csr -out server.pem -cert ~/ThirdCA/thirdca.crt -keyfile ~/ThirdCA/t
-hirdkey.pem
-Using configuration from /usr/local/ssl/openssl.cnf
+```bash
+#!/bin/bash
+
+# 创建相关目录
+if ! mkdir -p "$HOME"/Server ;
+then
+    echo "mkdir failed"
+    exit 1
+fi
+
+# # cd失败立即退出
+cd "$HOME/Server" || { echo "cd $HOME/Server failed and remove $HOME/Server and exit 1"; rm -rf "$HOME"/Server ; exit 1; }
+
+# ~/Server 中执行以下命令
+#
+# 定义相关变量
+#
+C=CN            # 国家
+ST=SH           # 省份
+L=XA            # 城市
+O=demo          # 组织
+OU=demo         # 部门
+CN=servercert   # 通用名
+email=servercert@test.com               # 邮箱
+ServerKey=serverkey.pem                 # 生成的Server私钥
+ServerCert=servercert.pem               # pem格式的Server证书
+ServerCertCRT=servercert.crt            # crt格式的Server证书
+ServerCSR=servercert.csr                # 生成证书时的签名请求文件
+SignCert="$HOME"/ThirdCA/thirdca.crt    # 签名证书
+SignKey="$HOME"/ThirdCA/thirdkey.pem    # 签名私钥
+ChainCert=ca-chain.crt                  # 证书链
+# 生成Server证书SM2私钥
+if ! openssl ecparam -genkey -name SM2 -param_enc explicit -outform pem -out "$ServerKey";
+then
+    echo "generate SM2 server private key failed and remove $HOME/Server and exit 1";
+    cd .. || { echo "cd .. failed and exit."; exit; }
+    rm -rf "$HOME"/Server ;
+    exit 1;
+fi
+#
+# 使用SM2私钥创建签名请求
+if ! openssl req -new -key "$ServerKey" -subj "/C=$C/ST=$ST/L=$L/O=$O/OU=$OU/CN=$CN/emailAddress=$email" -config "$HOME"/openssl.cnf -out "$ServerCSR";
+then
+    echo "generate SM2 servert csr failed failed and remove $HOME/Server and exit 1";
+    cd .. || { echo "cd .. failed and exit."; exit; }
+    rm -rf "$HOME"/Server ;
+    exit 1;
+fi
+
+# 使用三级CA进行签名，这里要指定签名的证书与私钥
+if [ ! -f "$SignKey" ] || [ ! -f "$SignCert" ];
+then
+    echo "$SignKey or $SignCert doesn't exist and remove $HOME/Server and exit 1";
+    cd .. || { echo "cd .. failed and exit."; exit; }
+    rm -rf "$HOME"/Server ;
+    exit 1;
+fi
+# -extensions v3_ca 这里要去掉该参数，这个参数用于指定当前在证书是否可以认证其他证书
+if ! openssl ca -in "$ServerCSR" -cert "$SignCert" -keyfile "$SignKey" -days 3650 -config "$HOME"/openssl.cnf -out "$ServerCert";
+then
+    echo "generate SM2 thirdca certificate failed failed and remove $HOME/Server and exit 1";
+    cd .. || { echo "cd .. failed and exit."; exit; }
+    rm -rf "$HOME"/Server ;
+    exit 1;
+fi
+
+# pem格式证书转为crt
+if ! openssl x509 -in "$ServerCert" -out "$ServerCertCRT";
+then
+    echo "pem convert to crt failed and remove $HOME/Server and exit 1";
+    cd .. || { echo "cd .. failed and exit."; exit; }
+    rm -rf "$HOME"/Server ;
+    exit 1;
+fi
+
+# 将根证书与二级证书合并为证书链
+
+echo "-----------------------------------------------------------------"
+echo "~$ cat $SignCert $HOME/SecondCA/secondca.crt $HOME/CA/rootca.crt > $ChainCert"
+if ! cat "$SignCert" "$HOME"/SecondCA/secondca.crt "$HOME"/CA/rootca.crt > "$ChainCert";
+then
+    echo "generate cert chain file failed and remove $HOME/Server and exit 1";
+    cd .. || { echo "cd .. failed and exit."; exit; }
+    rm -rf "$HOME"/Server ;
+    exit 1;
+fi
+
+echo "-----------------------------------------------------------------"
+echo "~$ tree"
+tree
+
+echo "-----------------------------------------------------------------"
+echo "~$ openssl verify -verbose -CAfile $ChainCert $ServerCert"
+openssl verify -verbose -CAfile "$ChainCert" "$ServerCert"
+
+echo "-----------------------------------------------------------------"
+echo "~$ openssl verify -verbose -CAfile $ChainCert $ServerCertCRT"
+openssl verify -verbose -CAfile "$ChainCert" "$ServerCertCRT"
+
+echo "-----------------------------------------------------------------"
+echo "~$ openssl x509 -in $ServerCertCRT -noout -dates"
+openssl x509 -in "$ServerCertCRT" -noout -dates
+
+echo "-----------------------------------------------------------------"
+echo "~$ openssl x509 -noout -text -in $ServerCertCRT"
+openssl x509 -noout -text -in "$ServerCertCRT"
+```
+
+Server证书生成结果如下：
+
+```shell
+~$ ./gen_servercert.sh
+Using configuration from /home/xxx/openssl.cnf
 Check that the request matches the signature
 Signature ok
 Certificate Details:
         Serial Number: 4 (0x4)
         Validity
-            Not Before: Apr 12 10:39:55 2024 GMT
-            Not After : Apr 10 10:39:55 2034 GMT
+            Not Before: Apr 13 03:25:29 2024 GMT
+            Not After : Apr 11 03:25:29 2034 GMT
         Subject:
             countryName               = CN
             stateOrProvinceName       = SH
             localityName              = XA
             organizationName          = demo
             organizationalUnitName    = demo
-            commonName                = server
-            emailAddress              = server@test.com
+            commonName                = servercert
+            emailAddress              = servercert@test.com
         X509v3 extensions:
             X509v3 Basic Constraints:
                 CA:FALSE
-            Netscape Comment:
-                OpenSSL Generated Certificate
             X509v3 Subject Key Identifier:
-                12:F3:D4:C5:F9:D6:33:D6:8A:59:4A:16:9D:58:F2:3F:EF:0F:9D:E8
+                50:EB:78:B5:06:71:C4:BC:B9:B5:AC:C4:ED:A5:05:21:96:35:EA:8B
             X509v3 Authority Key Identifier:
-                keyid:93:79:B8:70:B3:54:AA:5E:79:10:2E:92:C5:35:B9:99:75:62:C0:62
-
-Certificate is to be certified until Apr 10 10:39:55 2034 GMT (3650 days)
+                C1:0D:90:4B:C2:CF:9A:64:48:D7:C5:92:F6:B9:AB:73:95:A1:74:9A
+Certificate is to be certified until Apr 11 03:25:29 2034 GMT (3650 days)
 Sign the certificate? [y/n]:y
 
 
 1 out of 1 certificate requests certified, commit? [y/n]y
 Write out database with 1 new entries
-Data Base Updated
-~/Server$ openssl x509 -in server.pem -out server.crt
-~/Server$ openssl x509 -noout -text -in server.crt
+Database updated
+-----------------------------------------------------------------
+~$ cat /home/xxx/ThirdCA/thirdca.crt /home/xxx/SecondCA/secondca.crt /home/xxx/CA/rootca.crt > ca-chain.crt
+-----------------------------------------------------------------
+~$ tree
+.
+├── ca-chain.crt
+├── servercert.crt
+├── servercert.csr
+├── servercert.pem
+└── serverkey.pem
+
+1 directory, 5 files
+-----------------------------------------------------------------
+~$ openssl verify -verbose -CAfile ca-chain.crt servercert.pem
+servercert.pem: OK
+-----------------------------------------------------------------
+~$ openssl verify -verbose -CAfile ca-chain.crt servercert.crt
+servercert.crt: OK
+-----------------------------------------------------------------
+~$ openssl x509 -in servercert.crt -noout -dates
+notBefore=Apr 13 03:25:29 2024 GMT
+notAfter=Apr 11 03:25:29 2034 GMT
+-----------------------------------------------------------------
+~$ openssl x509 -noout -text -in servercert.crt
 Certificate:
     Data:
         Version: 3 (0x2)
         Serial Number: 4 (0x4)
-        Signature Algorithm: ecdsa-with-SHA256
+        Signature Algorithm: SM2-with-SM3
         Issuer: C = CN, ST = SH, L = XA, O = demo, OU = demo, CN = thirdca, emailAddress = thirdca@test.com
         Validity
-            Not Before: Apr 12 10:39:55 2024 GMT
-            Not After : Apr 10 10:39:55 2034 GMT
-        Subject: C = CN, ST = SH, L = XA, O = demo, OU = demo, CN = server, emailAddress = server@test.com
+            Not Before: Apr 13 03:25:29 2024 GMT
+            Not After : Apr 11 03:25:29 2034 GMT
+        Subject: C = CN, ST = SH, L = XA, O = demo, OU = demo, CN = servercert, emailAddress = servercert@test.com
         Subject Public Key Info:
-            Public Key Algorithm: id-ecPublicKey
+            Public Key Algorithm: sm2
                 Public-Key: (256 bit)
                 pub:
-                    04:21:af:ec:45:a6:08:a2:d3:48:41:3e:c8:15:73:
-                    61:8b:ed:d2:7e:9b:d6:61:bc:51:d2:c7:3a:c2:10:
-                    14:c8:69:8f:fe:af:26:29:86:01:bb:4d:4e:9a:51:
-                    4e:6c:59:c2:83:db:ff:c3:2d:79:6e:96:44:90:ad:
-                    40:4a:6d:b5:3d
+                    04:2a:8c:9d:87:fb:34:94:89:22:48:2d:fe:8e:34:
+                    a5:73:49:32:89:ca:fe:10:f8:26:4a:55:8d:92:f3:
+                    05:ca:47:a0:7f:36:1c:be:5f:bc:60:9d:eb:26:8d:
+                    24:fe:ff:5b:d2:e2:a5:90:ee:55:8e:fa:a1:75:1d:
+                    05:ef:c9:9b:d5
                 Field Type: prime-field
                 Prime:
                     00:ff:ff:ff:fe:ff:ff:ff:ff:ff:ff:ff:ff:ff:ff:
@@ -672,104 +924,209 @@ Certificate:
                 Cofactor:  1 (0x1)
         X509v3 extensions:
             X509v3 Basic Constraints:
-                CA:FALSE
-            Netscape Comment:
-                OpenSSL Generated Certificate
+                CA:FALSE  # 这里表明该证书不能签发其他证书，只有由证书链认证
             X509v3 Subject Key Identifier:
-                12:F3:D4:C5:F9:D6:33:D6:8A:59:4A:16:9D:58:F2:3F:EF:0F:9D:E8
+                50:EB:78:B5:06:71:C4:BC:B9:B5:AC:C4:ED:A5:05:21:96:35:EA:8B
             X509v3 Authority Key Identifier:
-                keyid:93:79:B8:70:B3:54:AA:5E:79:10:2E:92:C5:35:B9:99:75:62:C0:62
-
-    Signature Algorithm: ecdsa-with-SHA256
-         30:46:02:21:00:c2:0a:9f:1e:61:76:50:3a:92:83:0c:72:09:
-         ea:0b:b3:81:ee:3b:92:cf:70:ab:e7:a5:10:5d:3f:6e:03:b6:
-         e3:02:21:00:e4:f4:77:74:ef:32:cc:ad:84:3c:3a:35:47:56:
-         21:1d:6c:ea:a7:d3:db:9f:4f:fd:19:c1:f7:f0:4d:2e:bd:ef
-~/Server$ cat ~/ThirdCA/thirdca.crt ~/SecondCA/secondca.crt ~/CA/rootca.crt > ca-chain.crt
-~/Server$ openssl verify -verbose -CAfile ca-chain.crt server.crt
-server.crt: OK
+                C1:0D:90:4B:C2:CF:9A:64:48:D7:C5:92:F6:B9:AB:73:95:A1:74:9A
+    Signature Algorithm: SM2-with-SM3
+    Signature Value:
+        30:45:02:21:00:ae:ed:e7:56:c0:ce:61:9f:c5:1f:f3:d5:61:
+        82:ca:ee:03:1a:61:8e:a2:7a:59:e4:4f:23:7e:35:01:a9:f8:
+        c9:02:20:62:aa:04:fa:f8:89:b8:58:b9:6b:a4:7c:11:37:ea:
+        bf:e3:d1:bb:b0:02:69:61:cb:e5:63:39:ed:4d:28:2c:ce
 ```
 
 ## 客户端证书
 
-```
-~/Client$ openssl ecparam -genkey -name SM2 -param_enc explicit -outform pem -out client.pem
-~/Client$ echo 05 > ~/CA/serial
-~/Client$ openssl req -new -key client.pem -out client.csr
-You are about to be asked to enter information that will be incorporated
-into your certificate request.
-What you are about to enter is what is called a Distinguished Name or a DN.
-There are quite a few fields but you can leave some blank
-For some fields there will be a default value,
-If you enter '.', the field will be left blank.
------
-Country Name (2 letter code) [AU]:CN
-State or Province Name (full name) [Some-State]:SH
-Locality Name (eg, city) []:XA
-Organization Name (eg, company) [Internet Widgits Pty Ltd]:demo
-Organizational Unit Name (eg, section) []:demo
-Common Name (e.g. server FQDN or YOUR name) []:client
-Email Address []:client@test.com
+Client证书生成脚本`gen_clientcert.sh`的内容如下：
 
-Please enter the following 'extra' attributes
-to be sent with your certificate request
-A challenge password []:
-An optional company name []:
-~/Client$ openssl ca -days 3650 -in client.csr -out client.pem -cert ~/ThirdCA/thirdca.crt -keyfile ~/ThirdCA/thridkey.pem
-Using configuration from /usr/local/ssl/openssl.cnf
+```bash
+#!/bin/bash
+
+# 创建相关目录
+if ! mkdir -p "$HOME"/Client ;
+then
+    echo "mkdir failed"
+    exit 1
+fi
+
+# # cd失败立即退出
+cd "$HOME/Client" || { echo "cd $HOME/Client failed and remove $HOME/Client and exit 1"; rm -rf "$HOME"/Client ; exit 1; }
+
+# ~/Client 中执行以下命令
+#
+# 定义相关变量
+#
+C=CN            # 国家
+ST=SH           # 省份
+L=XA            # 城市
+O=demo          # 组织
+OU=demo         # 部门
+CN=servercert   # 通用名
+email=servercert@test.com               # 邮箱
+ClientKey=clientkey.pem                 # 生成的Client私钥
+ClientCert=clientcert.pem               # pem格式的Client证书
+ClientCertCRT=clientcert.crt            # crt格式的Client证书
+ClientCSR=clientcert.csr                # 生成证书时的签名请求文件
+SignCert="$HOME"/ThirdCA/thirdca.crt    # 签名证书
+SignKey="$HOME"/ThirdCA/thirdkey.pem    # 签名私钥
+ChainCert=ca-chain.crt                  # 证书链
+
+# 生成Client证书SM2私钥
+if ! openssl ecparam -genkey -name SM2 -param_enc explicit -outform pem -out "$ClientKey";
+then
+    echo "generate SM2 client private key failed and remove $HOME/Client and exit 1";
+    cd .. || { echo "cd .. failed and exit."; exit; }
+    rm -rf "$HOME"/Client ;
+    exit 1;
+fi
+#
+# 使用SM2私钥创建签名请求
+if ! openssl req -new -key "$ClientKey" -subj "/C=$C/ST=$ST/L=$L/O=$O/OU=$OU/CN=$CN/emailAddress=$email" -config "$HOME"/openssl.cnf -out "$ClientCSR";
+then
+    echo "generate SM2 client csr failed failed and remove $HOME/Client and exit 1";
+    cd .. || { echo "cd .. failed and exit."; exit; }
+    rm -rf "$HOME"/Client ;
+    exit 1;
+fi
+
+# 使用三级CA进行签名，这里要指定签名的证书与私钥
+if [ ! -f "$SignKey" ] || [ ! -f "$SignCert" ];
+then
+    echo "$SignKey or $SignCert doesn't exist and remove $HOME/Client and exit 1";
+    cd .. || { echo "cd .. failed and exit."; exit; }
+    rm -rf "$HOME"/Client ;
+    exit 1;
+fi
+# -extensions v3_ca 这里要去掉该参数，这个参数用于指定当前在证书是否可以认证其他证书
+if ! openssl ca -in "$ClientCSR" -cert "$SignCert" -keyfile "$SignKey" -days 3650 -config "$HOME"/openssl.cnf -out "$ClientCert";
+then
+    echo "generate SM2 client certificate failed failed and remove $HOME/Client and exit 1";
+    cd .. || { echo "cd .. failed and exit."; exit; }
+    rm -rf "$HOME"/Client ;
+    exit 1;
+fi
+
+# pem格式证书转为crt
+if ! openssl x509 -in "$ClientCert" -out "$ClientCertCRT";
+then
+    echo "pem convert to crt failed and remove $HOME/Client and exit 1";
+    cd .. || { echo "cd .. failed and exit."; exit; }
+    rm -rf "$HOME"/Client ;
+    exit 1;
+fi
+
+# 将根证书与二级证书合并为证书链
+
+echo "-----------------------------------------------------------------"
+echo "~$ cat $SignCert $HOME/SecondCA/secondca.crt $HOME/CA/rootca.crt > $ChainCert"
+if ! cat "$SignCert" "$HOME"/SecondCA/secondca.crt "$HOME"/CA/rootca.crt > "$ChainCert";
+then
+    echo "generate cert chain file failed and remove $HOME/Client and exit 1";
+    cd .. || { echo "cd .. failed and exit."; exit; }
+    rm -rf "$HOME"/Client ;
+    exit 1;
+fi
+
+echo "-----------------------------------------------------------------"
+echo "~$ tree"
+tree
+
+echo "-----------------------------------------------------------------"
+echo "~$ openssl verify -verbose -CAfile $ChainCert $ClientCert"
+openssl verify -verbose -CAfile "$ChainCert" "$ClientCert"
+
+echo "-----------------------------------------------------------------"
+echo "~$ openssl verify -verbose -CAfile $ChainCert $ClientCertCRT"
+openssl verify -verbose -CAfile "$ChainCert" "$ClientCertCRT"
+
+echo "-----------------------------------------------------------------"
+echo "~$ openssl x509 -in $ClientCertCRT -noout -dates"
+openssl x509 -in "$ClientCertCRT" -noout -dates
+
+echo "-----------------------------------------------------------------"
+echo "~$ openssl x509 -noout -text -in $ClientCertCRT"
+openssl x509 -noout -text -in "$ClientCertCRT"
+```
+
+Client证书生成结果如下：
+
+```shell
+~$ ./gen_clientcert.sh
+Using configuration from /home/xxx/openssl.cnf
 Check that the request matches the signature
 Signature ok
 Certificate Details:
         Serial Number: 5 (0x5)
         Validity
-            Not Before: Apr 12 10:44:54 2024 GMT
-            Not After : Apr 10 10:44:54 2034 GMT
+            Not Before: Apr 13 03:26:27 2024 GMT
+            Not After : Apr 11 03:26:27 2034 GMT
         Subject:
             countryName               = CN
             stateOrProvinceName       = SH
             localityName              = XA
             organizationName          = demo
             organizationalUnitName    = demo
-            commonName                = client
-            emailAddress              = client@test.com
+            commonName                = clientcert
+            emailAddress              = clientcert@test.com
         X509v3 extensions:
             X509v3 Basic Constraints:
                 CA:FALSE
-            Netscape Comment:
-                OpenSSL Generated Certificate
             X509v3 Subject Key Identifier:
-                51:BC:6D:15:11:E1:A9:12:94:D4:2E:89:D0:4E:19:56:F6:DC:E6:0A
+                F9:94:D1:9C:4C:F4:6A:55:F2:68:FB:33:A9:A4:F3:F6:4E:84:5A:D9
             X509v3 Authority Key Identifier:
-                keyid:93:79:B8:70:B3:54:AA:5E:79:10:2E:92:C5:35:B9:99:75:62:C0:62
-
-Certificate is to be certified until Apr 10 10:44:54 2034 GMT (3650 days)
+                C1:0D:90:4B:C2:CF:9A:64:48:D7:C5:92:F6:B9:AB:73:95:A1:74:9A
+Certificate is to be certified until Apr 11 03:26:27 2034 GMT (3650 days)
 Sign the certificate? [y/n]:y
 
 
 1 out of 1 certificate requests certified, commit? [y/n]y
 Write out database with 1 new entries
-Data Base Updated
-~/Client$ openssl x509 -in client.pem -out client.crt
-~/Client$ openssl x509 -noout -text -in client.crt
+Database updated
+-----------------------------------------------------------------
+~$ cat /home/xxx/ThirdCA/thirdca.crt /home/xxx/SecondCA/secondca.crt /home/xxx/CA/rootca.crt > ca-chain.crt
+-----------------------------------------------------------------
+~$ tree
+.
+├── ca-chain.crt
+├── clientcert.crt
+├── clientcert.csr
+├── clientcert.pem
+└── clientkey.pem
+
+1 directory, 5 files
+-----------------------------------------------------------------
+~$ openssl verify -verbose -CAfile ca-chain.crt clientcert.pem
+clientcert.pem: OK
+-----------------------------------------------------------------
+~$ openssl verify -verbose -CAfile ca-chain.crt clientcert.crt
+clientcert.crt: OK
+-----------------------------------------------------------------
+~$ openssl x509 -in clientcert.crt -noout -dates
+notBefore=Apr 13 03:26:27 2024 GMT
+notAfter=Apr 11 03:26:27 2034 GMT
+-----------------------------------------------------------------
+~$ openssl x509 -noout -text -in clientcert.crt
 Certificate:
     Data:
         Version: 3 (0x2)
         Serial Number: 5 (0x5)
-        Signature Algorithm: ecdsa-with-SHA256
+        Signature Algorithm: SM2-with-SM3
         Issuer: C = CN, ST = SH, L = XA, O = demo, OU = demo, CN = thirdca, emailAddress = thirdca@test.com
         Validity
-            Not Before: Apr 12 10:44:54 2024 GMT
-            Not After : Apr 10 10:44:54 2034 GMT
-        Subject: C = CN, ST = SH, L = XA, O = demo, OU = demo, CN = client, emailAddress = client@test.com
+            Not Before: Apr 13 03:26:27 2024 GMT
+            Not After : Apr 11 03:26:27 2034 GMT
+        Subject: C = CN, ST = SH, L = XA, O = demo, OU = demo, CN = clientcert, emailAddress = clientcert@test.com
         Subject Public Key Info:
-            Public Key Algorithm: id-ecPublicKey
+            Public Key Algorithm: sm2
                 Public-Key: (256 bit)
                 pub:
-                    04:01:56:b7:87:cb:14:a7:7e:71:8b:e8:ef:11:e5:
-                    d4:86:9c:b4:e3:b5:6e:ff:c0:0b:49:94:61:e6:89:
-                    f6:4a:c6:bf:dd:fc:2a:10:0d:09:a6:d9:fb:7e:ab:
-                    3b:7e:74:c8:d1:4a:e7:4c:7b:33:b0:c1:39:d3:4e:
-                    9a:14:0a:5a:bb
+                    04:1b:2b:12:2c:cb:69:d5:9a:f2:cb:f6:a3:85:35:
+                    49:87:7c:c0:62:86:68:f6:7a:d5:b6:d2:83:43:3b:
+                    76:dd:2b:4d:cd:26:d7:ed:58:60:65:a5:3d:fe:46:
+                    15:80:ac:8e:34:ed:36:9e:1e:af:c7:39:88:15:4e:
+                    ca:18:ea:2c:3e
                 Field Type: prime-field
                 Prime:
                     00:ff:ff:ff:fe:ff:ff:ff:ff:ff:ff:ff:ff:ff:ff:
@@ -796,20 +1153,15 @@ Certificate:
                 Cofactor:  1 (0x1)
         X509v3 extensions:
             X509v3 Basic Constraints:
-                CA:FALSE
-            Netscape Comment:
-                OpenSSL Generated Certificate
+                CA:FALSE  # 这里表明该证书不能签发其他证书，只有由证书链认证
             X509v3 Subject Key Identifier:
-                51:BC:6D:15:11:E1:A9:12:94:D4:2E:89:D0:4E:19:56:F6:DC:E6:0A
+                F9:94:D1:9C:4C:F4:6A:55:F2:68:FB:33:A9:A4:F3:F6:4E:84:5A:D9
             X509v3 Authority Key Identifier:
-                keyid:93:79:B8:70:B3:54:AA:5E:79:10:2E:92:C5:35:B9:99:75:62:C0:62
-
-    Signature Algorithm: ecdsa-with-SHA256
-         30:45:02:21:00:cb:01:6e:b8:f8:51:aa:9f:50:1d:4a:2e:9b:
-         92:8a:68:cc:8f:7a:a6:aa:f0:7c:71:4c:ea:fd:b7:db:03:57:
-         00:02:20:51:40:e9:e3:a2:74:4f:9c:d7:db:41:04:bc:86:dd:
-         ca:e3:f5:6d:e9:19:4d:9a:d5:57:b9:3b:ee:bf:f6:62:b6
-~/Client$ cat ~/ThirdCA/thirdca.crt ~/SecondCA/secondca.crt ~/CA/rootca.crt > ca-chain.crt
-~/Client$ openssl verify -verbose -CAfile ca-chain.crt client.crt
-client.crt: OK
+                C1:0D:90:4B:C2:CF:9A:64:48:D7:C5:92:F6:B9:AB:73:95:A1:74:9A
+    Signature Algorithm: SM2-with-SM3
+    Signature Value:
+        30:44:02:20:27:93:e7:01:54:d2:1c:fa:34:e9:a3:1f:60:41:
+        8f:7d:c7:c1:79:47:6a:92:95:6b:10:96:47:33:fd:8b:9c:3d:
+        02:20:37:34:d7:8a:29:2a:71:8e:7c:5a:08:3a:8f:94:24:83:
+        49:37:26:1b:b1:d4:62:ae:7c:11:f1:a4:e1:5b:55:b4
 ```
