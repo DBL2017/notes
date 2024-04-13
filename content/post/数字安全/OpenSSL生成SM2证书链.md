@@ -16,7 +16,7 @@ tags:
 series: 
 series_weight: 0
 description: 使用openssl工具并采用国密SM2算法生成证书链，包括根证书CA、二级CA、三级CA、服务端证书server.crt以及客户端证书client.crt。
-draft: true
+draft: false
 toc: true
 mathjax: false
 hiddenFromHomePage: false
