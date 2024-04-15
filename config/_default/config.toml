@@ -1,13 +1,13 @@
 # 单独运行hugo命令，默认environment=production
 # hugo --environment staging 这条命令会将environment设置为staging
 # hugo server 这条命令会将environment设置为development
-baseURL = "https://blduan.top"
+baseURL = "http://localhost:1313"
 languageCode = "zh-CN"
 title = "生如夏花的博客"
 theme = ["maupassant"]
 
 # 设置内容包含中日韩文字，确保WordCount字数统计正确
-hasCJKLanguage=true
+hasCJKLanguage = true
 
 ## 保持分类的原始名字（false会做转小写处理）
 preserveTaxonomyNames = true
@@ -27,4 +27,3 @@ enableGitInfo = true
 enableRobotsTXT = false
 
 ignorefiles = ['content/post/Template', 'content/post/.obsidian']
-
