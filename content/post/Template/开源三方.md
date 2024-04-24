@@ -10,6 +10,7 @@ draft: true
 toc: true
 mathjax: false
 hiddenFromHomePage: false
+stickyHomePage: false
 ---
 
 <!--more-->

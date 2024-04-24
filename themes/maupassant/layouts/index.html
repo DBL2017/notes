@@ -16,37 +16,76 @@ layouts/_default/list.html -->
 <div class="main-index">
     <div class="index-toc"></div>
     <div class="index-article">
-        {{- $paginator := .Paginate (where .Site.RegularPages "Type" "in" (slice
-        "post" "posts")) }} {{ range $index,$data := $paginator.Pages }} {{if
-        not .Params.hiddenFromHomePage }}
+        <!-- 遍历将设置的文章钉在首页，如果有多篇文章则按照默认顺序排列 -->
+        {{ range $index,$data := where .Site.RegularPages "Type" "in" (slice "post" "posts") }}
+        {{ if .Params.stickyHomePage }}
         <article class="post">
             <header>
                 <h1 class="post-title">
-                    <a href="{{ .Permalink }}" title="{{ .Title }}"
-                        >{{ .Title }}</a
-                    >
+                    <a href="{{ .Permalink }}" title="{{ .Title }}">{{ .Title }}</a>
                 </h1>
             </header>
             <date class="post-meta meta-date">
-                {{ .Date.Year }}年{{ printf "%d" .Date.Month }}月{{ .Date.Day
-                }}日
+                <span class="meta-category"><a href='{{ "archives/#" | relURL }}{{ .Date.Year | urlize }}'>{{ .Date.Year }}年{{ printf "%d" .Date.Month }}月{{ .Date.Day }}日</a></span>
             </date>
             {{ with .Params.Categories }}
             <div class="post-meta">
                 <span>|</span>
                 {{ range . }}
-                <span class="meta-category"
-                    ><a href='{{ "categories/" | relURL }}{{ . | urlize }}'
-                        >{{ . }}</a
-                    ></span
-                >
+                <span class="meta-category"><a href='{{ "categories/#" | relURL }}{{ . | urlize }}'>{{ . }}</a></span>
+                {{ end }}
+            </div>
+            {{ end }}
+            {{ with .Params.Series}}
+            <div class="post-meta">
+                <span>|</span>
+                {{ range . }}
+                <span class="meta-category"><a href='{{ "series/#" | relURL }}{{ . | urlize }}'>{{ . }}</a></span>
                 {{ end }}
             </div>
             {{ end }}
             <div class="post-content">{{ .Summary }}</div>
             <div class="readmore"><a href="{{ .Permalink }}">阅读全文</a></div>
         </article>
-        {{ end }} {{ end }} {{ partial "paginator" . }}
+        {{ end }}
+        {{ end }}
+
+        {{- $paginator := .Paginate (where .Site.RegularPages "Type" "in" (slice "post" "posts")) }}
+        {{ range $index,$data := $paginator.Pages }}
+        {{ if not .Params.hiddenFromHomePage }}
+        {{ if not .Params.stickyHomePage}}
+        <article class="post">
+            <header>
+                <h1 class="post-title">
+                    <a href="{{ .Permalink }}" title="{{ .Title }}">{{ .Title }}</a>
+                </h1>
+            </header>
+            <date class="post-meta meta-date">
+                <span class="meta-category"><a href='{{ "archives/#" | relURL }}{{ .Date.Year | urlize }}'>{{ .Date.Year }}年{{ printf "%d" .Date.Month }}月{{ .Date.Day }}日</a></span>
+            </date>
+            {{ with .Params.Categories }}
+            <div class="post-meta">
+                <span>|</span>
+                {{ range . }}
+                <span class="meta-category"><a href='{{ "categories/#" | relURL }}{{ . | urlize }}'>{{ . }}</a></span>
+                {{ end }}
+            </div>
+            {{ end }}
+            {{ with .Params.Series}}
+            <div class="post-meta">
+                <span>|</span>
+                {{ range . }}
+                <span class="meta-category"><a href='{{ "series/#" | relURL }}{{ . | urlize }}'>{{ . }}</a></span>
+                {{ end }}
+            </div>
+            {{ end }}
+            <div class="post-content">{{ .Summary }}</div>
+            <div class="readmore"><a href="{{ .Permalink }}">阅读全文</a></div>
+        </article>
+        {{ end }}
+        {{ end }}
+        {{ end }}
+        {{ partial "paginator" . }}
     </div>
 </div>
 {{ end }}

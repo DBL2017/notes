@@ -202,7 +202,7 @@ textarea {
 
 .meta-category a:hover {
     color: #333;
-    text-decoration: underline;
+    text-decoration: none;
 }
 
 .meta-tags {
