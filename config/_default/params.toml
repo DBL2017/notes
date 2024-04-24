@@ -28,6 +28,10 @@ title = "Mermaid"
 name = "Mermaid 编辑"
 url = "https://mermaid.live/"
 [[links]]
+title = "EXCALIDRAW"
+name = "Excalidraw 绘图"
+url = "https://excalidraw.com/"
+[[links]]
 title = "Git命令参考手册"
 name = "Git命令参考手册"
 url = "https://git-scm.com/docs"
