@@ -5,7 +5,6 @@ categories:
   - 工具使用
 tags:
   - Makefile
-  - makefile
   - make
 series:
   - Make

@@ -1,100 +1,102 @@
 {{ define "content"}}
 <div class="main-tags">
-	<div class="tags-toc">
-	</div>
-	<div class="tags-list post-archive" style="padding: 25px 15px 5px 15px;">
-		{{ if .Site.Params.echart }}
-		<div id="echart-{{.Type}}" style="width:auto;height:500px;margin-bottom: 20px;"></div>
-		{{ end }}
+    <div class="tags-toc">
+    </div>
+    <div class="tags-list post-archive" style="padding: 25px 15px 5px 15px;">
+        {{ if .Site.Params.echart }}
+        <div id="echart-{{.Type}}" style="width:auto;height:500px;margin-bottom: 20px;"></div>
+        {{ end }}
 
-		<!-- 以字母序将当前分类法下的术语列出来 -->
-		{{ range .Site.Taxonomies.tags.Alphabetical}}
-		<div>
-			<div style="border-bottom: solid 1px #EEE; padding: 10px;">
-				<h2>
-					<a id="{{ .Page.Title }}" href="{{ path.Join $.Data.Plural .Page.Title | urlize | absLangURL }}">{{
-						.Page.Title }}</a>({{ .Count }})
-				</h2>
-			</div>
-			<ul class="listing">
-				{{ range .Pages }}
-				<li>
-					<span class="date">{{ .Date.Format "2006-01-02" }}</span>
-					<a href="{{ .Permalink }}" title="{{ .Title }}">{{ .Title }}</a>
-				</li>
-				{{ end }}
-			</ul>
-		</div>
-		{{ end }}
-	</div>
+        <!-- 以字母序将当前分类法下的术语列出来 -->
+        <!-- 下面这个获取方式在任何模板页都可以使用 -->
+        <!-- .Site.Taxonomies.tags.Alphabetical -->
+        <!-- .Data.Terms.Alphabetical -->
+        {{ range .Site.Taxonomies.tags.Alphabetical }}
+        <div>
+            <div style="border-bottom: solid 1px #EEE; padding: 10px;">
+                <h2>
+                    <a id="{{ .Page.Title }}" href="{{ .Page.RelPermalink }}">{{ .Page.Title }}</a>({{ .Count }})
+                </h2>
+            </div>
+            <ul class="listing">
+                {{ range .Pages }}
+                <li>
+                    <span class="date">{{ .Date.Format "2006-01-02" }}</span>
+                    <a href="{{ .RelPermalink }}" title="{{ .Title }}">{{ .Title }}</a>
+                </li>
+                {{ end }}
+            </ul>
+        </div>
+        {{ end }}
+    </div>
 </div>
 
 {{ if .Site.Params.echart }}
 <script type="text/javascript">
-	let xData = [];
-	let item = {};
-	// 不能格式化，否则会出现错误
-	'{{ range .Data.Terms.Alphabetical }}'
-	item = {
-		"name": "{{ .Term }}",
-		"value": '{{ .Count }}'
-	}
-	xData.push(item)
-	'{{ end }}'
-	let linkName = '{{.Type}}'
-	let tagNums = '{{ len .Data.Terms }}'
-	// 初始化
-	let chart = echarts.init(document.getElementById('echart-' + linkName));
-	// 指定图表的配置项和数据
-	let option = {
-		title: {
-			text: '标签' + '(' + tagNums + ')',
-			link: '/' + linkName + '/',
-			target: 'self',
-			textStyle: {
-				fontSize: 26,
-			}
-		},
-		tooltip: {},
-		grid: {
-			top: 20,
-			bottom: 0,
-			containLabel: true,
-		},
-		series: [
-			{
-				type: 'wordCloud',
-				colorBy: 'data',
-				sizeRange: [10, 24],
-				shape: 'circle',
-				width: '100%',
-				height: '100%',
-				rotationRange: [-90, 90],
-				rotationStep: 45,
-				gridSize: 8,
-				textStyle: {
-					emphasis: {
-						shadowBlur: 10,
-						shadowColor: '#333'
-					}
-				},
-				data: xData
-			}
-		]
-	};
-	chart.setOption(option)
+    let xData = [];
+    let item = {};
+    // 不能格式化，否则会出现错误
+    '{{ range .Data.Terms.Alphabetical }}'
+    item = {
+        "name": "{{ .Term }}",
+        "value": '{{ .Count }}'
+    }
+    xData.push(item)
+    '{{ end }}'
+    let linkName = '{{.Type}}'
+    let tagNums = '{{ len .Data.Terms }}'
+    // 初始化
+    let chart = echarts.init(document.getElementById('echart-' + linkName));
+    // 指定图表的配置项和数据
+    let option = {
+        title: {
+            text: '标签' + '(' + tagNums + ')',
+            link: '/' + linkName + '/',
+            target: 'self',
+            textStyle: {
+                fontSize: 26,
+            }
+        },
+        tooltip: {},
+        grid: {
+            top: 20,
+            bottom: 0,
+            containLabel: true,
+        },
+        series: [
+            {
+                type: 'wordCloud',
+                colorBy: 'data',
+                sizeRange: [10, 24],
+                shape: 'circle',
+                width: '100%',
+                height: '100%',
+                rotationRange: [-90, 90],
+                rotationStep: 45,
+                gridSize: 8,
+                textStyle: {
+                    emphasis: {
+                        shadowBlur: 10,
+                        shadowColor: '#333'
+                    }
+                },
+                data: xData
+            }
+        ]
+    };
+    chart.setOption(option)
 
-	// 点击链接跳转
-	chart.on('click', eConsole);
-	function eConsole(param) {
-		if (typeof param.seriesIndex != 'undefined') {
-			window.location.href = '/' + linkName + '/#' + xData[param.dataIndex].name
-		}
-	}
+    // 点击链接跳转
+    chart.on('click', eConsole);
+    function eConsole(param) {
+        if (typeof param.seriesIndex != 'undefined') {
+            window.location.href = '/' + linkName + '/#' + xData[param.dataIndex].name
+        }
+    }
 
-	window.addEventListener("resize", function () {
-		chart.resize()
-	});
+    window.addEventListener("resize", function () {
+        chart.resize()
+    });
 </script>
 {{ end }}
 {{ end }}

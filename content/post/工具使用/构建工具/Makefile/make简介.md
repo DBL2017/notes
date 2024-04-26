@@ -5,14 +5,13 @@ categories:
   - 工具使用
 tags:
   - Makefile
-  - makefile
   - make
 series:
   - Make
 series_weight: 1
 description: make简介
 draft: false
-toc: true
+toc: false
 ---
 
 `make`能够自动识别大型应用程序中哪些部分需要重新编译，并且会自动编译它们。

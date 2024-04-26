@@ -19,14 +19,14 @@
         <div {{ if eq $k $pagebyyearlen }} style="display: flex; flex-direction:row; border-bottom: none;" {{ else }}
             style="display: flex; flex-direction:row; border-bottom: solid 1px #EEE;" {{end}}>
             <div style="padding: 20px 10px; flex: 2;">
-                <h2 id="{{ .Key }}"><a href="#{{ .Key }}">{{ .Key }}</a>({{ len .Pages }})</h2>
+                <h2 id="{{ .Key }}"><a href="#{{ .Key }}">{{ .Key }}</a>({{ printf "%.2d" .Len }})</h2>
             </div>
             <div style="flex:14;">
                 <ul class="listing">
                     {{ range .Pages }}
                     <li>
-                        <span class="date">{{ .Date.Format "2006/01/02" }}</span>
-                        <a href="{{ .Permalink }}" title="{{ .Title }}">{{ .Title }}</a>
+                        <span class="date">{{ .Date.Format "01-02" }}</span>
+                        <a href="{{ .RelPermalink }}" title="{{ .Title }}">{{ .Title }}</a>
                     </li>
                     {{ end }}
                 </ul>
