@@ -1,15 +1,14 @@
 ---
-title: make简介
+title: GNU Make简介
 date: 2022-01-27T23:07:25+08:00
 categories:
   - 工具使用
 tags:
   - Makefile
-  - make
 series:
   - Make
 series_weight: 1
-description: make简介
+description: "GNU Make是一个可以自动运行shell命令并帮助执行重复任务的程序。它通常用于将文件转换成其他形式，例如将源代码文件编译成程序或库。\r\r它通过跟踪先决条件和执行命令层次结构来生成目标来实现这一点。"
 draft: false
 toc: false
 ---

@@ -20,8 +20,25 @@
                 </h1>
             </header>
             <date class="post-meta meta-date">
-                {{ .Date.Year }}年{{ printf "%d" .Date.Month }}月{{ .Date.Day }}日
+                <span class="meta-category"><a href='{{ "archives/#" | relURL }}{{ .Date.Year | urlize }}'>{{ .Date.Year }}年{{ printf "%d" .Date.Month }}月{{ .Date.Day }}日</a></span>
             </date>
+            {{ with .GetTerms "categories"}}
+            <div class="post-meta">
+                <span>|</span>
+                {{ range . }}
+                <span class="meta-category"><a href='{{ "categories/#" | relURL }}{{ .LinkTitle }}'>{{ .LinkTitle }}</a></span>
+                {{ end }}
+            </div>
+            {{ end }}
+            <!-- GetTerms是Page提供的方法，用于获取当前页的指定分类法下的术语 -->
+            {{ with .GetTerms "series"}}
+            <div class="post-meta">
+                <span>|</span>
+                {{ range . }}
+                <span class="meta-category"><a href='{{ "series/#" | relURL }}{{ .LinkTitle }}'>{{ .LinkTitle }}</a></span>
+                {{ end }}
+            </div>
+            {{ end }}
             <div class="post-content">
                 {{ .Summary }}
                 <div class="readmore"><a href="{{ .Permalink }}">阅读全文</a></div>

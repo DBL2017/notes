@@ -5,7 +5,6 @@ categories:
   - 工具使用
 tags:
   - Makefile
-  - make
 series:
   - Make
 series_weight: 5

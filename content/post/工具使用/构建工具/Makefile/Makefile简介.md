@@ -5,7 +5,6 @@ categories:
   - 工具使用
 tags:
   - Makefile
-  - make
 series:
   - Make
 series_weight: 2
@@ -14,7 +13,7 @@ draft: false
 toc: true
 ---
 
-`makefile`文件告诉`make`如何编译和链接一个程序。
+`Makefile`文件告诉`make`如何编译和链接一个程序。
 <!--more-->
 
 `make`编译3条规则：

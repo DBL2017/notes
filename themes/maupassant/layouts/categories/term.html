@@ -23,13 +23,21 @@
                 </h1>
             </header>
             <date class="post-meta meta-date">
-                {{ .Date.Year }}年{{ printf "%d" .Date.Month }}月{{ .Date.Day }}日
+                <span class="meta-category"><a href='{{ "archives/#" | relURL }}{{ .Date.Year | urlize }}'>{{ .Date.Year }}年{{ printf "%d" .Date.Month }}月{{ .Date.Day }}日</a></span>
             </date>
-            {{ with .Params.Categories }}
+            {{ with .GetTerms "categories"}}
             <div class="post-meta meta-category">
-                |
+                <span>|</span>
                 {{ range . }}
-                <a href='{{ "categories/" | relURL }}{{ . | urlize }}'>{{ . }}</a>
+                <span class="meta-category"><a href='{{ "categories/#" | relURL }}{{ .LinkTitle }}'>{{ .LinkTitle }}</a></span>
+                {{ end }}
+            </div>
+            {{ end }}
+            {{ with .GetTerms "series"}}
+            <div class="post-meta">
+                <span>|</span>
+                {{ range . }}
+                <span class="meta-category"><a href='{{ "series/#" | relURL }}{{ .LinkTitle }}'>{{ .LinkTitle }}</a></span>
                 {{ end }}
             </div>
             {{ end }}
