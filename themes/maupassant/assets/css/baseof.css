@@ -1,9 +1,5 @@
-@font-face {
-    font-family: "FiraCode";
-    src: url("fonts/FiraCodeRegularNerdFontComplete.ttf") format("truetype");
-    font-weight: normal;
-    font-style: normal;
-}
+/* 引入字体css */
+@import url("fonts.css");
 
 html,
 body {
@@ -15,10 +11,7 @@ body {
 
     color: #444;
     font-size: 15px;
-    font-family: "FiraCode", "Ovo", "Hoefler Text", Georgia, "Times New Roman",
-        "TIBch", "Source Han Sans", "PingFangSC-Regular", "Hiragino Sans GB",
-        "STHeiti", "Microsoft Yahei", "Droid Sans Fallback",
-        "WenQuanYi Micro Hei", sans-serif;
+    font-family: "FiraCode","HYShuFang_65W", "FandolHei-Regular", system-ui;
     /**-webkit-font-smoothing: antialiased;**/
     -moz-osx-font-smoothing: grayscale;
 }

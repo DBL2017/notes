@@ -1,8 +1,8 @@
 {{ range .AlternativeOutputFormats -}} {{ printf `
 <link rel="%s" type="%s" href="%s" title="%s" />` .Rel .MediaType.Type
 .Permalink $.Site.Title | safeHTML }} {{ end -}}
-<script type="text/javascript" src="/js/jquery.min.js"></script>
-<!-- <script type="text/javascript" src="https://ajax.aspnetcdn.com/ajax/jquery/jquery-3.4.0.min.js"></script> -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js" integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<!-- <script type="text/javascript" src="/js/jquery.min.js"></script> -->
 
 {{ if .Site.Params.googleAd }}
 <script data-ad-client="{{ .Site.Params.googleAd }}" async
@@ -16,8 +16,13 @@
 </script>
 {{ end }}
 {{ if .Site.Params.echart }}
-<script src='{{ "js/echarts.min.js" | relURL }}'></script>
-<script src='{{ "js/echarts-wordcloud.min.js" | relURL }}'></script>
+<!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.5.0/echarts.min.js" integrity="sha512-k37wQcV4v2h6jgYf5IUz1MoSKPpDs630XGSmCaCCOXxy2awgAWKHGZWr9nMyGgk3IOxA1NxdkN8r1JHgkUtMoQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script> -->
+<!-- <script src='{{ "js/echarts.min.js" | relURL }}'></script> -->
+{{ $securityJS := resources.Get "/js/echarts.min.js" | resources.Minify | resources.Fingerprint "sha512" }}
+<script src="{{ $securityJS.RelPermalink }}" integrity="{{ $securityJS.Data.Integrity }}" crossorigin="anonymous"></script>
+<!-- <script src='{{ "js/echarts-wordcloud.min.js" | relURL }}'></script> -->
+{{ $securityJS := resources.Get "/js/echarts-wordcloud.min.js" | resources.Minify | resources.Fingerprint "sha512" }}
+<script src="{{ $securityJS.RelPermalink }}" integrity="{{ $securityJS.Data.Integrity }}" crossorigin="anonymous"></script>
 {{ end }}
 
 <!-- 代码高亮 -->
@@ -26,7 +31,9 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/vim.min.js"></script>
 
 <!-- 目录滚动监控 -->
-<script type="text/javascript" src="/js/gumshoe.min.js"></script>
+<!-- <script type="text/javascript" src="/js/gumshoe.min.js"></script> -->
+{{ $securityJS := resources.Get "/js/gumshoe.min.js" | resources.Minify | resources.Fingerprint "sha512" }}
+<script src="{{ $securityJS.RelPermalink }}" integrity="{{ $securityJS.Data.Integrity }}" crossorigin="anonymous"></script>
 
 {{ if .Site.Params.valine.enable }}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/valine/1.5.1/Valine.min.js" integrity="sha512-FxPzcGnQGjqsUr1ofvicx9Y7T53thxBSvYCBdKeW/Sfr5dQVEkh70r7sl1TMsEVheXsoOTqXZ9z2t75JNeak/g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>

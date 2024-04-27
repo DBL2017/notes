@@ -1,15 +1,11 @@
-@font-face {
-    font-family: "FiraCode";
-    src: url("fonts/FiraCodeRegularNerdFontComplete.ttf") format("truetype");
-    font-weight: normal;
-    font-style: normal;
-}
+/* 引入字体css */
+@import url("fonts.css");
 
 .post-toc {
     /* border: solid 1px red; */
     min-width: 260px;
     padding: 15px 10px 5px 10px;
-    font-family: FiraCode, Athelas, STHeiti, Microsoft Yahei, serif;
+    font-family: "FiraCode","HYShuFang_65W", "FandolHei-Regular";
     font-size: 12px;
     word-wrap: break-word;
     white-space: nowrap;
@@ -24,7 +20,6 @@
     border-bottom: solid 1px #ccc;
     width: 100%;
     margin: 0 auto;
-    font-family: FiraCode, Athelas, STHeiti, "Microsoft Yahei", serif;
     font-size: 20px;
     font-weight: bold;
     text-transform: uppercase;

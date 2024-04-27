@@ -136,12 +136,17 @@
 <script src='https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-MML-AM_CHTML' async></script>
 
 {{- if .Site.Params.fancybox -}}
-<script type="text/javascript" src='{{ "/js/jquery.fancybox.min.js" | relURL }}' async=""></script>
+<!-- <script type="text/javascript" src='{{ "/js/jquery.fancybox.min.js" | relURL }}' async=""></script> -->
+{{ $securityJS := resources.Get "/js/jquery.fancybox.min.js" | resources.Minify | resources.Fingerprint "sha512" }}
+<script src="{{ $securityJS.RelPermalink }}" integrity="{{ $securityJS.Data.Integrity }}" crossorigin="anonymous"></script>
 {{- end -}}
 {{ end }}
 
 <a id="rocket" href="#top"></a>
-<script type="text/javascript" src='{{ "/js/totop.js?v=0.0.0" | relURL }}' async=""></script>
+<!-- <script type="text/javascript" src='{{ "/js/totop.js?v=0.0.0" | relURL }}' async=""></script> -->
+{{ $securityJS := resources.Get "/js/totop.js" | resources.Minify | resources.Fingerprint "sha512" }}
+<script src="{{ $securityJS.RelPermalink }}" integrity="{{ $securityJS.Data.Integrity }}" crossorigin="anonymous"></script>
+
 <!-- hugo取消内部google分析支持 -->
 <!-- {{ template "_internal/google_analytics_async.html" . }} -->
 
@@ -151,7 +156,9 @@
 
 <!-- custom js -->
 {{ range .Site.Params.customJS }}
-<script src='{{ "/js/" | relURL }}{{ . }}'></script>
+<!-- <script src='{{ "/js/" | relURL }}{{ . }}'></script> -->
+{{ $securityJS := resources.Get (path.Join "/js/" .) | resources.Minify | resources.Fingerprint "sha512" }}
+<script src="{{ $securityJS.RelPermalink }}" integrity="{{ $securityJS.Data.Integrity }}" crossorigin="anonymous"> </script>
 {{ end }}
 
 {{ if .Page.Store.Get "hasMermaid" }}
@@ -162,7 +169,9 @@
 {{ end }}
 
 <!-- 代码一键粘贴 -->
-<script type="text/javascript" src='{{ "/js/clipboard.js" | relURL }}'></script>
+<!-- <script type="text/javascript" src='{{ "/js/clipboard.js" | relURL }}'></script> -->
+{{ $securityJS := resources.Get "/js/clipboard.js" | resources.Minify | resources.Fingerprint "sha512" }}
+<script src="{{ $securityJS.RelPermalink }}" integrity="{{ $securityJS.Data.Integrity }}" crossorigin="anonymous"> </script>
 
 <!-- 目录滚动监控 -->
 <script>
