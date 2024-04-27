@@ -6,7 +6,20 @@
  * @link http://pickcho.com
  */
 /* 引入字体css */
-@import url("fonts.css");
+@font-face {
+    font-family: "FiraCode";
+    src: url("/fonts/FiraCodeRegularNerdFontComplete.woff2") format("woff2");
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: "HYShuFang_65W";
+    src: url("/fonts/HYShuFang_65W.woff2") format("woff2");
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
 
 img {
     width: auto;
