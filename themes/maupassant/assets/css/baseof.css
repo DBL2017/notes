@@ -144,7 +144,7 @@ body {
     padding: 20px 20px 0px 20px;
 }
 
-@media print, screen and (max-width: 860px) {
+@media print, screen and (max-width: 859px) {
     .container {
         zoom: 1;
     }
@@ -167,85 +167,7 @@ body {
         margin: 0;
         margin-top: 20px;
         padding: 0;
-        order: 0;
-        align-self: none;
-        /* 吸顶 */
-        position: static;
-        top: 0px;
-    }
-
-    /* .sidebar {
-		padding: 20px;
-	} */
-
-    .main-single,
-    .search-single,
-    .main-index,
-    .main-series,
-    .main-categories,
-    .main-tags,
-    .main-archive,
-    .main-about {
-        /* border: solid 1px green; */
-        flex-direction: column;
-        align-items: flex-start;
-        padding: 0;
-    }
-
-    .single-toc,
-    .search-toc,
-    .index-toc,
-    .series-toc,
-    .categories-toc,
-    .tags-toc {
-        /* border: solid 1px red; */
-        justify-content: center;
-        margin: 0;
-        padding: 0px;
-        /* padding: 20px; */
-        /*取消吸顶 */
-        position: static !important;
-    }
-
-    .single-article,
-    .search-list,
-    .index-article,
-    .series-list,
-    .categories-list,
-    .tags-list {
-        /* border: solid 1px red; */
-        width: 100%;
-        margin: 0;
-        padding: 0;
-    }
-}
-
-@media print, screen and (max-width: 1290px) {
-    .container {
-        zoom: 1.2;
-    }
-
-    .container-content {
-        /* border: solid 3px red; */
-        flex-direction: column;
-        align-items: flex-start;
-    }
-
-    .content-center {
-        width: 100%;
-
-        margin: 0px;
-        order: 1;
-        justify-content: flex-start;
-    }
-
-    .content-right {
-        width: 100%;
-        border-bottom: dotted 1px #ccc;
-        margin: 0;
-        margin-top: 20px;
-        padding: 0;
-        order: 0;
+        order: 2;
         align-self: none;
         /*取消吸顶 */
         position: static !important;
@@ -268,6 +190,7 @@ body {
         flex-direction: column;
         align-items: flex-start;
         padding: 0;
+        order: 1;
     }
 
     .single-toc,
@@ -280,14 +203,13 @@ body {
         width: 100%;
         justify-content: center;
         margin: 0;
-        padding-right: 0px;
+        padding: 0px;
         background-color: #fff;
-        top: 0px;
         border-bottom: dotted 1px #ccc;
-        /* box-shadow: 2px 2px 5px #CCC; */
-        /* border-bottom-left-radius: 5px;
-		border-bottom-right-radius: 5px; */
-        /* padding: 20px; */
+        /*取消吸顶 */
+        position: static !important;
+        /* top: 0px; */
+        order: 0;
     }
 
     .single-article,
@@ -303,19 +225,90 @@ body {
     }
 }
 
-@media print, screen and (min-width: 1920px) and (max-width: 2559px) {
-    .container {
-        zoom: 1;
-    }
-}
-
-@media print, screen and (min-width: 2560px) and (max-width: 3839px) {
+@media print, screen and (min-width:860px) and (max-width: 1289px) {
     .container {
         zoom: 1.1;
     }
+
+    .container-content {
+        /* border: solid 3px red; */
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .content-center {
+        width: 100%;
+
+        margin: 0px;
+        order: 1;
+        justify-content: flex-start;
+    }
+
+    .content-right {
+        width: 100%;
+        border-bottom: dotted 1px #ccc;
+        margin: 0;
+        margin-top: 20px;
+        padding: 0;
+        order: 2;
+        align-self: none;
+        /*取消吸顶 */
+        position: static !important;
+        /* top: 0px; */
+    }
+
+    /* .sidebar {
+		padding: 20px;
+	} */
+
+    .main-single,
+    .search-single,
+    .main-index,
+    .main-series,
+    .main-categories,
+    .main-tags,
+    .main-archive,
+    .main-about {
+        /* border: solid 1px green; */
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 0;
+        order: 1;
+    }
+
+    .single-toc,
+    .search-toc,
+    .index-toc,
+    .series-toc,
+    .categories-toc,
+    .tags-toc {
+        /* border: solid 1px red; */
+        width: 100%;
+        justify-content: center;
+        margin: 0;
+        padding: 0px;
+        background-color: #fff;
+        border-bottom: dotted 1px #ccc;
+        /*取消吸顶 */
+        position: static !important;
+        /* top: 0px; */
+        order: 0;
+    }
+
+    .single-article,
+    .search-list,
+    .index-article,
+    .series-list,
+    .categories-list,
+    .tags-list {
+        /* border: solid 1px red; */
+        width: 100%;
+        margin: 0;
+        padding: 0;
+    }
 }
 
-@media print, screen and (max-width: 1440px) {
+@media print, screen and (min-width: 1290px) and (max-width: 1440px) {
     .content-center {
         flex: 7;
     }
@@ -332,6 +325,9 @@ body {
     .tags-toc {
         flex: 3;
         /* padding: 0px 10px; */
+        /*取消吸顶 */
+        position: static !important;
+        /* top: 0px; */
     }
 
     .single-article,
@@ -341,5 +337,17 @@ body {
     .categories-list,
     .tags-list {
         flex: 8;
+    }
+}
+
+@media print, screen and (min-width: 1920px) and (max-width: 2559px) {
+    .container {
+        zoom: 1.1;
+    }
+}
+
+@media print, screen and (min-width: 2560px) and (max-width: 3839px) {
+    .container {
+        zoom: 1.2;
     }
 }

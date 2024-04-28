@@ -28,19 +28,20 @@ layouts/_default/list.html -->
             <date class="post-meta meta-date">
                 <span class="meta-category"><a href='{{ "archives/#" | relURL }}{{ .Date.Year | urlize }}'>{{ .Date.Year }}年{{ printf "%d" .Date.Month }}月{{ .Date.Day }}日</a></span>
             </date>
-            {{ with .Params.Categories }}
+            {{ with .GetTerms "categories"}}
             <div class="post-meta">
                 <span>|</span>
                 {{ range . }}
-                <span class="meta-category"><a href='{{ "categories/#" | relURL }}{{ . | urlize }}'>{{ . }}</a></span>
+                <span class="meta-category"><a href='{{ "categories/#" | relURL }}{{ .LinkTitle }}'>{{ .LinkTitle }}</a></span>
                 {{ end }}
             </div>
             {{ end }}
-            {{ with .Params.Series}}
+            <!-- GetTerms是Page提供的方法，用于获取当前页的指定分类法下的术语 -->
+            {{ with .GetTerms "series"}}
             <div class="post-meta">
                 <span>|</span>
                 {{ range . }}
-                <span class="meta-category"><a href='{{ "series/#" | relURL }}{{ . | urlize }}'>{{ . }}</a></span>
+                <span class="meta-category"><a href='{{ "series/#" | relURL }}{{ .LinkTitle }}'>{{ .LinkTitle }}</a></span>
                 {{ end }}
             </div>
             {{ end }}
