@@ -162,7 +162,7 @@ body {
     }
 
     .content-right {
-        width: 100%;
+        width: auto;
         border-bottom: dotted 1px #ccc;
         margin: 0;
         margin-top: 20px;
@@ -200,7 +200,7 @@ body {
     .categories-toc,
     .tags-toc {
         /* border: solid 1px red; */
-        width: 100%;
+        width: auto;
         justify-content: center;
         margin: 0;
         padding: 0px;
@@ -219,7 +219,7 @@ body {
     .categories-list,
     .tags-list {
         /* border: solid 1px red; */
-        width: 100%;
+        width: auto;
         margin: 0;
         padding: 0;
     }
@@ -302,7 +302,7 @@ body {
     .categories-list,
     .tags-list {
         /* border: solid 1px red; */
-        width: 100%;
+        width: auto;
         margin: 0;
         padding: 0;
     }
