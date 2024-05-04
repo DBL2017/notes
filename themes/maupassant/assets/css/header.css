@@ -20,7 +20,7 @@
     /* 容器属性 */
     order: 0;
     /* flex属性是flex-grow, flex-shrink 和 flex-basis的简写，默认值为0 1 auto。后两个属性可选。 */
-    flex: 7;
+    flex: 10;
     padding-bottom: 32px;
 
     /* 子容器布局 */
