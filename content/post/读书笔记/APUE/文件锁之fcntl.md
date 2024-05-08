@@ -14,7 +14,7 @@ series:
   - APUE
 series_weight: 1401
 description: 文件锁、fcntl、读写锁、F_SETLK、F_GETLK、F_SETLKW、F_RDLCK、F_WRLCK、F_UNLCK、死锁、TELL_WAIT、锁的继承与释放
-draft: true
+draft: false
 toc: true
 mathjax: false
 hiddenFromHomePage: false
@@ -71,7 +71,7 @@ struct flock
 };
 ```
 
-锁类型分为两种：`F_RDLCK`（共享读锁）、`F_WRLCK`（独占性写锁）
+锁类型分为三种：`F_RDLCK`（共享读锁）、`F_WRLCK`（独占性写锁）以及`F_UNLCK`（解锁）
 
 注意：
 1. 锁可以在当前文件尾端处开始或者越过尾端处开始，但不能在文件起始位置之前开始。
@@ -434,3 +434,94 @@ child: got the lock, byte: 1
 **内核检测到死锁时，会选择一个进程接收出错信息并返回**。这里选择的是父进程。
 ## 锁的继承与释放
 
+文件锁的继承与释放遵循下面三个规则：
+1. 锁与进程和文件相关联。表现在两个方面：1是**进程终止时，该进程创建的锁会全部释放**；2是**无论一个描述符何时关闭，进程在该描述符引用的文件上设置的任何一把锁都会被释放**。
+2. `fork`产生的子进程不继承父进程设置的锁（锁与进程ID相关）。
+3. 执行`exec`后，新程序可以继承原执行程序的锁。**除非对文件描述符设置执行时关闭标志**。
+
+考虑如下示例：
+```c
+// 示例1
+fd1 = open(pathname, ...);
+read_lock(fd1, ...);
+fd2 = dup(fd1);
+close(fd2);
+// 示例2
+fd1 = open(pathname, ...);
+read_lock(fd1, ...);
+fd2 = open(pathname, ...);
+close(fd2);
+```
+
+通过第1条规则可以得知，在`close(fd2)`之后，在`fd1`上设置的锁会被释放。
+
+为什么说锁与进程和文件相关（与文件描述符无关）呢，主要体现在锁的实现方式上。
+1. Linux在第一次打开某个文件时从磁盘中加载文件的`i`节点信息。
+2. 如果有进程在该文件上请求锁，那么内核会先检查是否与现有锁冲突，并根据需要创建新的锁条目。**这些锁条目保存在内核数据结构中，并与已经加载到内存中的`i`节点信息相关联**。
+
+`i`节点信息是从磁盘中加载，文件锁是在运行时由内核动态创建。
+
+### 实现方式
+
+参考以下示例
+```c
+fd1 = open(pathname, ...);
+write_lock(fd1, 0, SEEK_SET, 1); // 父进程锁定字节0
+if ((pid = fork()) > 0){
+    fd2 = dup(fd1);
+    fd3 = open(pathname, ...);
+} else if (pid == 0) {
+    read_lock(fd1, 1, SEEK_SET, 1); // 子进程锁定字节1
+}
+pause();
+```
+
+当父子进程暂停之后，文件锁在内存中的情况如下图：
+![父子进程fcntl锁机制](fcntl锁.png)
+
+具体参见源码文件linux-6.8.9中（`fs/fcntl.c, include/fs.h include/filelock.h`）。
+
+图中显示了两个`file_lock`结构，一个是由父进程调用`write_lock`设置的锁，另一个是由子进程调用`read_lock`设置的锁，每个锁中都包含了`fl_lowner_t`指针，该指针指向进程ID。
+
+在父进程中，关闭`fd1, fd2, fd3`中的任何一个都将释放由父进程设置的写锁。在关闭这3个描述符中的任意一个时，内核会从描述符关联的`i`节点开始，逐个检查`flc_posix`链表中的每项，释放由调用进程持有的所有锁。
+
+## 文件加锁
+
+下面的示例会对文件所有内容以及后续新增内容均加上写锁：
+```c
+#include <unistd.h>
+#include <fcntl.h>
+
+int lockfile(int fd)
+{
+    struct flock fl;
+    fl.l_type = F_WRLCK;
+    fl.l_start = 0;
+    fl.l_whence = SEEK_SET;
+    fl.l_len = 0;
+    return (fcntl(fd, F_SETLK, &fl));
+}
+```
+
+### 向文件末尾加锁
+
+**当对文件的一部分进行加锁时，内核会将指定的偏移量变换为文件绝对偏移量**。
+
+这是因为除了指定一个绝对文件偏移量`SEEK_SET`之外，`fcntl`函数还允许指定相对文件偏移量`SEEK_CUR`与`SEEK_END`，这两个偏移量可能会不断变化，但这种变化不应该影响锁的状态，所以内核必须独立于相对偏移量而记住锁。
+
+在一些场景中，需要相对文件长度来设置一把锁，但是在设置锁之前又不知道文件长度（调用`fstat`函数和`fcntl`设置锁之间存在窗口，文件长度可能会发生变化），此时就用到了`SEEK_END`偏移量。
+
+考虑这个例子：
+```c
+writew_lock(fd, 0, SEEK_END, 0);
+write(fd, buf, 1);
+un_lock(fd, 0, SEEK_END, 0);
+write(fd, buf, 1);
+```
+
+在这个例子中，首先对从文件末端开始的所有内容进行加锁，加完锁之后写入了1个字节。其次是解锁操作，对从文件末端开始追加的内容不在加锁，然后继续写入了1个字节。
+
+此时，在加锁和解锁这两个调用中，文件偏移量`SEEK_END`的值是不相同的（延伸了1个字节），因此最终结果是第1次写入的字节是加锁状态，第2次写入的字节没有加锁。
+
+具体效果如下图所示：
+![采用相对偏移量SEEK_END对文件末端加锁结果](相对偏移量SEEK_END文件末端加锁示例.png)
