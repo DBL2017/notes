@@ -2,10 +2,10 @@
   "accentColor": "",
   "theme": "obsidian",
   "cssTheme": "Things",
-  "textFontFamily": "FiraCode NFM",
+  "textFontFamily": "FiraCode NFM,汉仪书仿",
   "interfaceFontFamily": "FiraCode NFM",
   "monospaceFontFamily": "FiraCode NFM",
-  "baseFontSize": 15,
+  "baseFontSize": 16,
   "nativeMenus": true,
   "translucency": false
 }
