@@ -5,4 +5,5 @@ node_modules/
 resources/
 .vscode/
 # content/post/.obsidian/
-
+content/post/.obsidian/plugins/recent-files-obsidian/data.json
+content/post/.obsidian/workspace.json
