@@ -178,7 +178,7 @@ textarea {
 /* 文档 */
 .post {
     margin: 25px 15px 0px 15px;
-    border-bottom: dotted 1px #ccc;
+    border-bottom: solid 1px #eee;
 }
 
 /* 文档标题 */
