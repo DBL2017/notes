@@ -3,7 +3,7 @@
   "theme": "obsidian",
   "cssTheme": "Things",
   "textFontFamily": "FiraCode NFM,汉仪书仿",
-  "interfaceFontFamily": "FiraCode NFM",
+  "interfaceFontFamily": "FiraCode Nerd Font Mono,汉仪书仿",
   "monospaceFontFamily": "FiraCode NFM",
   "baseFontSize": 16,
   "nativeMenus": true,
