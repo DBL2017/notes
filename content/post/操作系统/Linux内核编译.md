@@ -9,8 +9,8 @@ tags:
 series: 
 series_weight: 0
 description: Linux内核6.8.9，Linux内核编译，Linux内核编译相关问题解决，基于Ubuntu23.04编译最新版Linux内核（6.8.9）.
-draft: true
-toc: false
+draft: false
+toc: true
 mathjax: false
 hiddenFromHomePage: false
 stickyHomePage: false

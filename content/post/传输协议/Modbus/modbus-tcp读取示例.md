@@ -11,8 +11,8 @@ series:
   - 传输协议
 series_weight: 0
 description: modbus modbus-tcp，线圈，寄存器，输入寄存器，输出寄存器，功能码
-draft: true
-toc: true
+draft: false
+toc: false
 mathjax: false
 hiddenFromHomePage: false
 stickyHomePage: false
