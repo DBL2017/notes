@@ -146,8 +146,6 @@
 {{ $securityJS := resources.Get "/js/totop.js" | resources.Minify | resources.Fingerprint "sha512" }}
 <script src="{{ $securityJS.RelPermalink }}" integrity="{{ $securityJS.Data.Integrity }}" crossorigin="anonymous"></script>
 
-<!-- hugo取消内部google分析支持 -->
-<!-- {{ template "_internal/google_analytics_async.html" . }} -->
 
 {{ if .Site.Params.busuanzi }}
 <script type="text/javascript" src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js" async></script>
