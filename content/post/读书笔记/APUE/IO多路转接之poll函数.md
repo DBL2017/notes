@@ -1,5 +1,5 @@
 ---
-title: IO多路转接之poll函数
+title: I/O多路转接之poll函数
 date: 2024-08-04T10:26:27+08:00
 categories:
   - 读书笔记

@@ -1,5 +1,5 @@
 ---
-title: IO多路转接之select函数
+title: I/O多路转接之select函数
 date: 2024-05-15T21:59:51+08:00
 categories:
   - 读书笔记
