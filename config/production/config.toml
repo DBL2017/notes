@@ -7,5 +7,6 @@ ignorefiles = [
 	'content/post/食谱料理',
 	'content/post/Template',
 	'content/post/.obsidian',
+	'content/post/面试',
 ]
 
