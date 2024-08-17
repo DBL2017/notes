@@ -14,5 +14,6 @@
   "foldHeading": true,
   "showInlineTitle": true,
   "livePreview": true,
-  "propertiesInDocument": "visible"
+  "propertiesInDocument": "source",
+  "spellcheck": false
 }
