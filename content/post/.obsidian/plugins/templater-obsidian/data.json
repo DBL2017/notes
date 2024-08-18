@@ -45,6 +45,10 @@
     {
       "folder": "编程语言",
       "template": "Template/编程语言.md"
+    },
+    {
+      "folder": "问题排查",
+      "template": "Template/问题排查.md"
     }
   ],
   "syntax_highlighting": true,
