@@ -26,4 +26,4 @@ enableGitInfo = true
 
 enableRobotsTXT = false
 
-ignorefiles = ['content/post/Template', 'content/post/.obsidian']
+ignorefiles = ['content/post/Template', 'content/post/.obsidian', 'content/post/面试']

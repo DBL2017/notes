@@ -2,9 +2,9 @@
   "accentColor": "",
   "theme": "obsidian",
   "cssTheme": "Things",
-  "textFontFamily": "JetBrains Mono,FiraCode Nerd Font Mono,汉仪书仿",
-  "interfaceFontFamily": "FiraCode Nerd Font Mono,汉仪书仿",
-  "monospaceFontFamily": "JetBrains Mono,FiraCode Nerd Font Mono,汉仪书仿",
+  "textFontFamily": "JetBrains Mono,FiraMono Nerd Font,汉仪书仿",
+  "interfaceFontFamily": "FiraMono Nerd Font,汉仪书仿",
+  "monospaceFontFamily": "JetBrains Mono,FiraMono Nerd Font,汉仪书仿",
   "baseFontSize": 17,
   "nativeMenus": true,
   "translucency": false
