@@ -144,6 +144,13 @@ body {
     line-height: 2;
 }
 
+.series-label{
+    display: flex; flex-direction: row; justify-content: space-between; flex-wrap:wrap; margin:0 20px;
+}
+.series-label a:hover{
+    color: #004977;
+}
+
 .index-article {
     padding: 5px 15px 15px 15px;
 }

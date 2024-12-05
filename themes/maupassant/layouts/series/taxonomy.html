@@ -11,6 +11,11 @@
         <!-- 下面这个获取方式在任何模板页都可以使用 -->
         <!-- .Site.Taxonomies.series.Alphabetical -->
          <!-- .Data.Terms.Alphabetical -->
+        <div class="series-label">
+        {{ range .Site.Taxonomies.series.ByCount}}
+            <a href="#{{ .Page.Title }}" style="order: {{ .Count }}">{{ .Page.Title }}({{ .Count }})</a>
+        {{ end }}
+        </div>
         {{ range .Site.Taxonomies.series.ByCount}}
         <div>
             <div style="border-bottom: solid 1px #EEE; padding: 10px;">
