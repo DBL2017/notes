@@ -12,9 +12,11 @@
         <!-- .Site.Taxonomies.series.Alphabetical -->
          <!-- .Data.Terms.Alphabetical -->
         <div class="series-label">
-        {{ range .Site.Taxonomies.series.ByCount}}
-            <a href="#{{ .Page.Title }}" style="order: {{ .Count }}">{{ .Page.Title }}({{ .Count }})</a>
-        {{ end }}
+            {{ range .Site.Taxonomies.series.ByCount}}
+            <div class="series-label-item" style="order: {{ .Count }};">
+                <a href="#{{ .Page.Title }}" title="{{ .Page.Title }}" >{{ .Page.Title }}({{ .Count }})</a>
+            </div>
+            {{ end }}
         </div>
         {{ range .Site.Taxonomies.series.ByCount}}
         <div>

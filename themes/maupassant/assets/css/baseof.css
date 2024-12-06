@@ -145,10 +145,33 @@ body {
 }
 
 .series-label{
-    display: flex; flex-direction: row; justify-content: space-between; flex-wrap:wrap; margin:0 20px;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    flex-wrap:wrap;
+    margin:0 20px;
+    /* border: 1px solid red; */
 }
-.series-label a:hover{
-    color: #004977;
+
+.series-label-item{
+    margin-top: 10px;
+    margin-right: 5px;
+    /* background-color: beige; */
+    border-radius: 5px;
+    padding: 1px 5px;
+}
+
+.series-label-item:hover{
+    background-color: #6e7173;
+    color: #fff;
+}
+
+.series-label-item a{
+    line-height: 1.5;
+}
+
+.series-label-item a:hover{
+    color: #fff;
 }
 
 .index-article {
