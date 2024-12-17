@@ -171,7 +171,7 @@ route [-V] [--version] [-h] [--help]
 $route add default gw 192.168.3.1
 ```
 
-详细信息请见[Linux路由基础](../Linux路由基础)
+详细信息请见[Linux路由表](Linux路由表.md)
 
 ## 配置DNS
 
