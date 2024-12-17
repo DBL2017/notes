@@ -4,7 +4,7 @@ date: 2024-12-07T15:09:26+08:00
 categories:
   - 工具使用
 tags: [拨号, PPPoE]
-series: []
+series: [网络实验]
 series_weight: 0
 description: VMWare NAT模式启用了虚拟NAT设备、虚拟DHCP服务器以及VMnet虚拟交换机，启用虚拟机的ens33网卡和宿主机VMware Network Adapter VMnet8均连接在VMnet8虚拟交换机上，两者之间通过VMnet8虚拟交换进行通信，而虚拟机通过虚拟NAT设备访问外部网络。本文在Ubuntu24.04虚拟机上搭建了PPPoE Server，Windows10虚拟机通过仅主机模式的网卡与Ubuntu24.04建立连接，然后通过拨号进行上网。
 draft: false
