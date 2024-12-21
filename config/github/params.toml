@@ -10,14 +10,14 @@ enable = false
 
 ## 配置 utteranc评论,教程参考 https://utteranc.es/
 [utteranc]
-enable = false
-repo = "your github repo" ##换成自己得
+enable = true
+repo = "DBL2017/DBL2017.github.io" ##换成自己得
 issueTerm = "pathname"
 theme = "github-light"
 
 ## 配置valine评论
 [valine]
-enable = true
+enable = false
 
 # 侧边栏广告位
 # [[ads]]
