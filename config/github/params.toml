@@ -12,7 +12,7 @@ enable = false
 [utteranc]
 enable = true
 repo = "DBL2017/DBL2017.github.io" ##换成自己得
-issueTerm = "pathname"
+issueTerm = "title"
 theme = "github-light"
 
 ## 配置valine评论
