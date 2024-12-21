@@ -955,3 +955,6 @@ img.alignright {
 .post-copyright a {
     border-bottom: 1px solid #999;
 }
+.utterances {
+    max-width: none;
+}
