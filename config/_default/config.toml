@@ -3,7 +3,7 @@
 # hugo server 这条命令会将environment设置为development
 baseURL = "http://localhost:1313"
 languageCode = "zh-CN"
-title = "生如夏花的博客"
+title = "生如夏花"
 theme = ["maupassant"]
 
 # 设置内容包含中日韩文字，确保WordCount字数统计正确
