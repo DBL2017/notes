@@ -8,7 +8,7 @@ tags:
   - session
 series: []
 series_weight: 0
-description: 本文目前主要记录了一些tmux使用的快捷键。
+description: tmux是一种终端多路复用器：它可以在一个屏幕上创建、访问和控制多个终端。本文目前主要记录了一些tmux使用的快捷键和配置
 draft: false
 toc: true
 mathjax: false
