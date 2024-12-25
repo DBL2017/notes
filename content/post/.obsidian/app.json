@@ -15,5 +15,6 @@
   "showInlineTitle": true,
   "livePreview": true,
   "propertiesInDocument": "source",
-  "spellcheck": false
+  "spellcheck": false,
+  "showRibbon": false
 }
