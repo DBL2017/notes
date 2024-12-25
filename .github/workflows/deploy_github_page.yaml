@@ -21,7 +21,7 @@ jobs:
               uses: peaceiris/actions-hugo@v2
               with:
                   hugo-version: "latest"
-                  extend: true
+                  extended: true
 
             - name: Build Web
               run: hugo --environment=github --minify
