@@ -6,6 +6,7 @@ tags: [网络工程师, 定点数, 浮点数]
 description: 定点数, 浮点数
 toc: false
 draft: false
+mathjax: true
 ---
 
 小数点位置默认固定的数成为定点数。使用阶码和尾数表示的范围更大的数成为浮点数。
