@@ -131,7 +131,7 @@ uci_load() {
 
 `LOAD_STATE=1`参数定义在`/lib/functions.sh`脚本中，`UCI_CONFIG_DIR`参数未定义。
 
-因此`DATA="$(/sbin/uci ${UCI_CONFIG_DIR:+-c $UCI_CONFIG_DIR} ${LOAD_STATE:+-P /var/state} -S -n export "$PACKAGE" 2>/dev/null)"`等价于`DATA="$(/sbin/uci -P /var/state -S -n export "$PACKAGE" 2>/dev/null)"`，`uci`的参数见[uci参数](#uci参数)
+因此`DATA="$(/sbin/uci ${UCI_CONFIG_DIR:+-c $UCI_CONFIG_DIR} ${LOAD_STATE:+-P /var/state} -S -n export "$PACKAGE" 2>/dev/null)"`等价于`DATA="$(/sbin/uci -P /var/state -S -n export "$PACKAGE" 2>/dev/null)"`，`uci`的参数见[uci参数](#uci参数)。
 
 如果传入参数为`network`，则为`DATA="$(/sbin/uci -P /var/state -S -n export "network" 2>/dev/null)"`，那么输出结果为：
 
