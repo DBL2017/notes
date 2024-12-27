@@ -57,9 +57,27 @@ tmux是一种终端多路复用器：它可以在一个屏幕上创建、访问�
 
 分屏跳转：`ctrl+b` <方向键>
 
+关闭当前pane：`ctrl+b` `x`
+
+和下一窗格交换位置：`ctrl+b` `}`
+
+和上一窗格交换位置：`ctrl+b` `{`
+
+将当前pane转为单独的window：`ctrl+b` `!`
+
+### 分屏时保持上一个pane的工作目录
+
+在`~/.tmux.conf`中添加下面两行：
+
+```init
+# 设置新的pane在当前目录中打开
+bind % split-window -h -c "#{pane_current_path}"
+bind '"' split-window -v -c "#{pane_current_path}"
+```
+
 ## tmux.conf
 
-```txt
+```init
 setw -g mode-keys vi
 
 set-option -g base-index 1 # 窗口的初始序号：默认为0
@@ -71,6 +89,10 @@ set-option -g status-keys vi
 set-option -g pane-base-index 1
 set -g pane-border-style 'fg=red'
 set -g pane-active-border-style 'fg=yellow'
+
+# 设置新的pane在当前目录中打开
+bind % split-window -h -c "#{pane_current_path}"
+bind '"' split-window -v -c "#{pane_current_path}"
 
 # | 垂直分割
 bind-key | split-window -h
