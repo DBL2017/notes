@@ -11,7 +11,7 @@ tags:
   - option_cb
   - list_cb
 series: [OpenWrt]
-series_weight: 2001
+series_weight: 2002
 description: OpenWRT在`/lib/functions.sh`中提供了一些列shell标准接口（`config_load, config_get, config_get_bool, config_cb, option_cb, list_cb, config_foreach, config_list_foreach`），以便在shell脚本中高效地读取和处理uci配置。当然这主要用于在`/etc/init.d`中写启动脚本。
 draft: false
 toc: true

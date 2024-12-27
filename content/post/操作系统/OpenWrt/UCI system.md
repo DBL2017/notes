@@ -11,10 +11,10 @@ tags:
   - option
   - libuci
 series:
-  - 嵌入式系统
-series_weight: 0
+  - OpenWrt
+series_weight: 2000
 description: 
-draft: true
+draft: false
 toc: true
 mathjax: false
 hiddenFromHomePage: false

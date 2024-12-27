@@ -12,7 +12,7 @@ tags:
   - option_cb
   - list_cb
 series: [OpenWrt]
-series_weight: 2000
+series_weight: 2001
 description: OpenWrt在`/lib/functions.sh`和`/lib/config/uci.sh`脚本中提供了操作UCI配置的校准接口，可以在Shell脚本中操作UCI配置。这样就可以在启动脚本中来根据UCI配置来进行选择启动。
 draft: false
 toc: true
