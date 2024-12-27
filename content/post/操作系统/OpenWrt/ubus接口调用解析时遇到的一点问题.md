@@ -3,6 +3,8 @@ title: "ubus接口调用解析时遇到的一点问题"
 date: 2021-08-07T22:06:38+08:00
 categories: [操作系统]
 tags: [OpenWrt, ubus, BLOBMSG_TYPE_TABLE, TABLE_TYPE_ARRAY, BLOBMSG_TYPE_INT32, BLOBMSG_TYPE_INT64]
+series: [OpenWrt]
+series_weight: 0
 draft: false
 ---
 本文主要描述在openwrt环境下，使用`blobmsg_parse`接口解析双层`BLOBMSG_TYPE_TABLE`出现的Segmentation fault问题。带解析的数据来源于`ubus call system info`返回的值。
