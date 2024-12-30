@@ -86,7 +86,7 @@ uci_load() {
 
 以miniupnpd的启动脚本为例，`/etc/init.d/miniupnpd`内容如下：
 
-```shell
+```sh
 #!/bin/sh /etc/rc.common
 # Copyright (C) 2006-2014 OpenWrt.org
 
