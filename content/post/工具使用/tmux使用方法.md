@@ -13,7 +13,7 @@ draft: false
 toc: true
 mathjax: false
 hiddenFromHomePage: false
-stickyHomePage: false
+stickyHomePage: true
 ---
 tmux是一种终端多路复用器：它可以在一个屏幕上创建、访问和控制多个终端。
 
@@ -63,7 +63,19 @@ tmux是一种终端多路复用器：它可以在一个屏幕上创建、访问�
 
 和上一窗格交换位置：`ctrl+b` `{`
 
+### 将当前pane转为单独的window再转换回去
+
 将当前pane转为单独的window：`ctrl+b` `!`
+
+window转换回pane：
+- 按 `Ctrl+b` 然后按 `:` 进入命令模式。
+- 输入 `join-pane -s <源窗口编号> -t <目标窗口编号>`，然后按回车。
+
+例如，如果你想将 window 2 转换回 pane 并加入到 window 1，可以输入：
+
+```sh
+join-pane -s 2 -t 1
+```
 
 ### 分屏时保持上一个pane的工作目录
 
@@ -75,15 +87,47 @@ bind % split-window -h -c "#{pane_current_path}"
 bind '"' split-window -v -c "#{pane_current_path}"
 ```
 
+### 创建新窗口时保持工作目录
+
+```ini
+# 创建新窗口时使用之前窗口所在的目录
+bind c new-window -c "#{pane_current_path}"
+```
+
+### 交换窗口顺序
+
+1. `ctrl+B :`进入命令行模式。
+2. `swap-window -s 1 -t 2`交换窗口位置（`swap-window -s <源窗口编号> -t <目标窗口编号>`）。
+
+### 创建新窗口插入到当前窗口之后
+
+```ini
+# Create new window after current window with Ctrl-b c
+bind c new-window -a
+# 与上面的配置合并之后为
+bind c new-window -a -c "#{pane_current_path}"
+```
+
+### 窗口关闭时重新排序
+
+```ini
+# 窗口关闭时自动排序
+set-option -g renumber-windows on
+```
+
 ## tmux.conf
 
 ```ini
 setw -g mode-keys vi
+set -g history-limit 99999
 
 set-option -g base-index 1 # 窗口的初始序号：默认为0
 set-option -g display-time 5000
 set-option -g repeat-time 1000
 set-option -g status-keys vi
+
+set-option -g mouse off
+setw -g monitor-activity off # 非当前窗口有内容更新时在状态栏通知
 
 # panes
 set-option -g pane-base-index 1
@@ -94,12 +138,14 @@ set -g pane-active-border-style 'fg=yellow'
 bind % split-window -h -c "#{pane_current_path}"
 bind '"' split-window -v -c "#{pane_current_path}"
 
-# | 垂直分割
-bind-key | split-window -h
-# - 水平分割
-bind-key - split-window -v
+# 创建新窗口时使用之前窗口所在的目录
+bind c new-window -a -c "#{pane_current_path}"
+
+# 窗口关闭时自动排序
+set-option -g renumber-windows on
 
 # statusbar
+set -g status-interval 1 # 状态栏刷新时间
 set -g status-position bottom
 set -g status-justify right
 set -g status-style 'fg=red'
@@ -119,7 +165,7 @@ setw -g window-status-format ' #I #[fg=white]#W #[fg=yellow]#F '
 
 setw -g window-status-bell-style 'fg=yellow bg=red bold'
 
-# 粘贴复制
 bind -T copy-mode-vi v send-keys -X begin-selection
 bind -T copy-mode-vi y send-keys -X copy-pipe-and-cancel "xclip -selection clipboard -i"
+
 ```
