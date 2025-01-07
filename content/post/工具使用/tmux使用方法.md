@@ -69,7 +69,7 @@ tmux是一种终端多路复用器：它可以在一个屏幕上创建、访问�
 
 在`~/.tmux.conf`中添加下面两行：
 
-```init
+```ini
 # 设置新的pane在当前目录中打开
 bind % split-window -h -c "#{pane_current_path}"
 bind '"' split-window -v -c "#{pane_current_path}"
@@ -77,7 +77,7 @@ bind '"' split-window -v -c "#{pane_current_path}"
 
 ## tmux.conf
 
-```init
+```ini
 setw -g mode-keys vi
 
 set-option -g base-index 1 # 窗口的初始序号：默认为0
