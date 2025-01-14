@@ -6,9 +6,11 @@ categories:
 tags: 
   - tmux
   - session
+  - window
+  - pane
 series: []
 series_weight: 0
-description: tmux是一种终端多路复用器：它可以在一个屏幕上创建、访问和控制多个终端。本文目前主要记录了一些tmux使用的快捷键和配置
+description: tmux是一种终端多路复用器：它可以在一个屏幕上创建、访问和控制多个终端。本文目前主要记录了一些tmux使用的快捷键和常用用法。
 draft: false
 toc: true
 mathjax: false
@@ -62,6 +64,8 @@ tmux是一种终端多路复用器：它可以在一个屏幕上创建、访问�
 和下一窗格交换位置：`ctrl+b` `}`
 
 和上一窗格交换位置：`ctrl+b` `{`
+
+最大或最小化当前pane：`ctrl+b` `z`
 
 ### 将当前pane转为单独的window再转换回去
 
