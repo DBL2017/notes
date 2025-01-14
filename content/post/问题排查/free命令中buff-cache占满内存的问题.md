@@ -43,6 +43,6 @@ sync; sudo sh -c "echo 3 > /proc/sys/vm/drop_caches"
 
 可以通过调整 `vm.vfs_cache_pressure` 参数来控制缓存的回收频率。值越大，回收频率越高：
 
-```
+```sh
 sudo sh -c "echo 200 > /proc/sys/vm/vfs_cache_pressure"
 ```
