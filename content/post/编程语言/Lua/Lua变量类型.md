@@ -6,8 +6,8 @@ categories:
 tags:
   - Lua
   - Lua变量
-series: []
-series_weight: 3
+series: [Lua]
+series_weight: 300
 description: 
 draft: false
 toc: true
@@ -192,6 +192,8 @@ Lua 5.4.4  Copyright (C) 1994-2022 Lua.org, PUC-Rio
 ### 优先级
 
 ## Strings
+
+
 
 ## Tables
 
