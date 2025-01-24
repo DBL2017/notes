@@ -49,6 +49,10 @@
     {
       "folder": "问题排查",
       "template": "Template/问题排查.md"
+    },
+    {
+      "folder": "开源文档",
+      "template": "Template/开源文档.md"
     }
   ],
   "syntax_highlighting": true,
