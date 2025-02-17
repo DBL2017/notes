@@ -11,13 +11,13 @@ tags:
   - WIN11
 series: 
 series_weight: 0
-description: 本文通过使用NFS Server工具在WIN11上搭建NMS Server，打通Linux开发环境到嵌入式板子之间的通路，优化Linux服务器与嵌入式板子之间的多次SCP拷贝操作。
+description: 本文通过使用NFS Server工具在WIN11上搭建NFS Server，打通Linux开发环境到嵌入式板子之间的通路，优化Linux服务器与嵌入式板子之间的多次SCP拷贝操作。
 draft: false
 toc: true
 mathjax: false
 hiddenFromHomePage: false
 ---
-本文通过使用NFS Server工具在WIN11上搭建NMS Server，打通Linux开发环境到嵌入式板子之间的通路，优化Linux服务器与嵌入式板子之间的多次SCP拷贝操作。
+本文通过使用NFS Server工具在WIN11上搭建NFS Server，打通Linux开发环境到嵌入式板子之间的通路，优化Linux服务器与嵌入式板子之间的多次SCP拷贝操作。
 
 Windows下的NFS Server工具来自于[Networking Software for Windows (hanewin.net)](https://www.hanewin.net/index.html)
 <!--more-->
