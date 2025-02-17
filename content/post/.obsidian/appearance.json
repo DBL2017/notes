@@ -7,5 +7,6 @@
   "monospaceFontFamily": "JetBrains Mono,FiraMono Nerd Font,汉仪书仿",
   "baseFontSize": 16,
   "nativeMenus": true,
-  "translucency": false
+  "translucency": false,
+  "showRibbon": false
 }
