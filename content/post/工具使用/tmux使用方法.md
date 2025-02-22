@@ -21,9 +21,7 @@ tmux是一种终端多路复用器：它可以在一个屏幕上创建、访问�
 
 启动tmux时，它会创建一个带有单一窗口的新会话并显示在屏幕上。 屏幕底部的状态行显示当前会话的信息，并用于输入交互式命令。
 
-本文目前主要记录了一些tmux使用的快捷键。
-
-持续更新中🛵🛵🛵
+本文目前主要记录了一些tmux使用的快捷键、常用配置以及插件使用方法。
 <!--more-->
 
 ## session
@@ -122,8 +120,75 @@ set-option -g renumber-windows on
 ## tmux.conf
 
 ```ini
+# 插件管理器
+# List of plugins
+set -g @plugin 'tmux-plugins/tpm'
+
+# Other examples:
+# set -g @plugin 'github_username/plugin_name'
+# set -g @plugin 'git@github.com:user/plugin'
+# set -g @plugin 'git@bitbucket.com:user/plugin'
+
+# Initialize TMUX plugin manager (keep this line at the very bottom of tmux.conf)
+run '~/.tmux/plugins/tpm/tpm'
+
+# 插件安装
+# 安装插件步骤(prefix+I)
+# - Add new plugin to ~/.tmux.conf with set -g @plugin '...'
+# - Press prefix + I (capital i, as in Install) to fetch the plugin.
+
+# 卸载插件步骤(prefix+U)
+# - Remove (or comment out) plugin from the list.
+# - Press prefix + alt + u (lowercase u as in uninstall) to remove the plugin.
+
+# 插件安装列表
+# tmux保存会话依赖于tmux进程，因此关机重启后会话将被清空
+# 目前有resurrect和continuum两个插件可以持久保存用户会话
+
+# 无须任何配置就能够备份tmux会话中的各种细节，包括窗口、面板的顺序、布局、工作目录，运行程序等等数据
+#   1. 保存的快捷键: <prefix + Ctrl-s>  tmux状态栏在保存开始
+#   2. 恢复的快捷键: <prefix + Ctrl-r>  tmux状态栏在恢复开始
+# 保存时，tmux会话的详细信息会以文本文件的格式保存到~/.tmux/resurrect目录，恢复时则从此处读取
+# 由于数据文件是明文的，因此你完全可以自由管理或者编辑这些会话状态文件，如果备份频繁记得定期清除历史备份
+set -g @plugin 'tmux-plugins/tmux-resurrect'
+# 自定义恢复文件，如果保存了多个会话，想要恢复指定的会话，需要将其中的last指向其
+set -g @resurrect-dir '~/.tmux/resurrect'
+# 重载vim/neovim会话
+set -g @resurrect-strategy-vim 'session'
+set -g @resurrect-strategy-nvim 'session'
+# 保存和恢复pane中的内容
+set -g @resurrect-capture-pane-contents 'on'
+
+# 持续备份tmux会话
+set -g @plugin 'tmux-plugins/tmux-continuum'
+set -g @continuum-restore 'on'
+
+# 其中copycat搜索插件支持正则表达式搜索/搜索结果高亮/预定义搜索
+# 正则格式搜索: <prefix+/>
+# 搜索结果高亮: 使用grep命令搜索且搜索不区分大小写
+# 预定义的搜索:
+#   1. 文件搜索    <prefix+ctrl-f>
+#   2. URL搜索     <prefix+ctrl-u>
+#   3. 数字搜索    <prefix+ctrl-d>
+#   4. IP地址搜索  <prefix+alt-i>
+# 当然可以使用n/N进行高亮选择进行一个个的跳转
+set -g @plugin 'tmux-plugins/tmux-copycat'
+
+# 文件目录树
+# 切换到侧栏的目录树: <prefix+Tab>
+# 光标移动到侧边栏上: <prefix+Backspace>
+set -g @plugin 'tmux-plugins/tmux-sidebar'
+
+# 日志记录插件
+set -g @plugin 'tmux-plugins/tmux-logging'
+set -g @logging-path "~/.tmux/log"
+
+# 运行安装的插件
+run '~/.tmux/plugins/tpm/bin/install_plugins'
+
+# 其他配置
 setw -g mode-keys vi
-set -g history-limit 99999
+set -g history-limit 2000
 
 set-option -g base-index 1 # 窗口的初始序号：默认为0
 set-option -g display-time 5000
@@ -138,6 +203,13 @@ set-option -g pane-base-index 1
 set -g pane-border-style 'fg=red'
 set -g pane-active-border-style 'fg=yellow'
 
+# 在上方显示pane的编号
+set -g pane-border-status bottom
+set -g pane-border-lines simple
+# set -g pane-border-format "#{pane_title} #{pane_index}"
+set -g pane-border-format "#{pane_index}"
+# set -g pane-border-format "#{?#{>:#{window_panes},1},#{pane_index},}"
+
 # 设置新的pane在当前目录中打开
 bind % split-window -h -c "#{pane_current_path}"
 bind '"' split-window -v -c "#{pane_current_path}"
@@ -147,6 +219,14 @@ bind c new-window -a -c "#{pane_current_path}"
 
 # 窗口关闭时自动排序
 set-option -g renumber-windows on
+
+# setw -g window-status-format "#[fg=blue](#I:#W#F)"
+# set -wg window-status-current-format "#[fg=red](#I:#W#F)" # 状态栏当前窗口名称格式(#I：序号，#w：窗口名称，#F：间隔符)
+# set -wg window-status-separator " " # 状态栏窗口名称之间的间隔
+#
+#
+# set -g status-left "#[fg=red]s#S:w#I.p#P#[default]"
+# set -g status-right '"#{=21:pane_title}" #(TZ=CST date +"%H:%M %d-%m-%Y") <'
 
 # statusbar
 set -g status-interval 1 # 状态栏刷新时间
@@ -161,15 +241,17 @@ set -g status-right-style 'fg=black bg=yellow'
 set -g status-right ''
 set -g status-right-length 100
 
+# 当前窗口的状态栏风格
 setw -g window-status-current-style 'fg=black bg=green'
 setw -g window-status-current-format ' #I #W #F '
 
+# 其他非当前窗口的状态栏风格
 setw -g window-status-style 'fg=red bg=black'
 setw -g window-status-format ' #I #[fg=white]#W #[fg=yellow]#F '
 
 setw -g window-status-bell-style 'fg=yellow bg=red bold'
 
+# vi模式复制内容到系统粘贴板
 bind -T copy-mode-vi v send-keys -X begin-selection
 bind -T copy-mode-vi y send-keys -X copy-pipe-and-cancel "xclip -selection clipboard -i"
-
 ```

@@ -8,7 +8,7 @@ tags:
 series: [Lua]
 series_weight: 000
 description: 学习Lua语言可以分成几个阶段，从基础语法到进阶应用，再到实际项目开发。以下是一个详细的学习框架，帮助你系统地掌握Lua语言。
-draft: true
+draft: false
 toc: true
 mathjax: false
 hiddenFromHomePage: false
