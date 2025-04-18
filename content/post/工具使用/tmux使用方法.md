@@ -10,7 +10,7 @@ tags:
   - pane
 series: []
 series_weight: 0
-description: tmux是一种终端多路复用器：它可以在一个屏幕上创建、访问和控制多个终端。本文目前主要记录了一些tmux使用的快捷键和常用用法。
+description: tmux是一种终端多路复用器：它可以在一个屏幕上创建、访问和控制多个终端。本文目前主要记录了一些tmux使用的快捷键和插件的使用，功能特点在于使用vi mode将内容复制到系统粘贴板，保存和恢复会话等。
 draft: false
 toc: true
 mathjax: false
@@ -49,6 +49,10 @@ tmux是一种终端多路复用器：它可以在一个屏幕上创建、访问�
 切换到上一个窗口：`ctrl+b` `p`
 
 选择会话选择窗口：`ctrl+b` `w`
+
+返回上次窗口：`ctrl+b` `l`
+
+修改窗口名称：`ctrl_b` `,`
 ## pane
 
 左右分屏：`ctrl+b` `%`
