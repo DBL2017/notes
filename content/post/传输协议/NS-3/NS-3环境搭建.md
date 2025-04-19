@@ -10,7 +10,7 @@ tags:
 series: [网络仿真]
 series_weight: 1
 description: 本文主要参考NS-3的官方安装指引进行编译安装NS-3.44。
-draft: true
+draft: false
 toc: true
 mathjax: false
 hiddenFromHomePage: false
