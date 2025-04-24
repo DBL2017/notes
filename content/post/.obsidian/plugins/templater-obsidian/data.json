@@ -53,6 +53,10 @@
     {
       "folder": "开源文档",
       "template": "Template/开源文档.md"
+    },
+    {
+      "folder": "英语学习",
+      "template": "Template/英语学习.md"
     }
   ],
   "syntax_highlighting": true,

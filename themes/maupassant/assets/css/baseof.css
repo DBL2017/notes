@@ -24,7 +24,7 @@ body {
 
     color: #444;
     font-size: 15px;
-    font-family: "JetBrains Mono", "FiraCode", "HYShuFang_65W", "FandolHei-Regular", system-ui;
+    font-family: "JetBrains Mono", "FiraCode", "Microsoft YaHei", "HYShuFang_65W", "FandolHei-Regular", system-ui;
     /**-webkit-font-smoothing: antialiased;**/
     -moz-osx-font-smoothing: grayscale;
 }
