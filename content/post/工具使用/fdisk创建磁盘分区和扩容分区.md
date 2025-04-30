@@ -1,5 +1,5 @@
 ---
-title: fdisk创建磁盘分区并格式化
+title: fdisk创建磁盘分区和扩容分区
 date: 2024-08-17T11:19:28+08:00
 categories:
   - 工具使用
@@ -198,7 +198,7 @@ Filesystem      Size  Used Avail Use% Mounted on
 ### 第一步：查看磁盘剩余空间
 
 使用`lsblk`命令可以查看磁盘设备剩余空间：
-```bash
+```sh
 root@ubuntu24:/# lsblk
 NAME   MAJ:MIN RM SIZE RO TYPE MOUNTPOINTS
 sda      8:0    0  50G  0 disk
@@ -212,7 +212,7 @@ sdb      8:16   0  20G  0 disk # /dev/sdb磁盘还有10G的剩余空间
 
 再次强调一点，使用`parted`扩容分区不保证数据的完整性。
 
-```bash
+```sh
 root@ubuntu24:/# parted /dev/sdb
 GNU Parted 3.6
 Using /dev/sdb
@@ -292,7 +292,7 @@ Information: You may need to update /etc/fstab.
 
 ### 第三步：查看扩容分区结果
 
-```
+```sh
 
 root@ubuntu24:/# lsblk
 NAME   MAJ:MIN RM SIZE RO TYPE MOUNTPOINTS
@@ -309,7 +309,7 @@ sdb      8:16   0  20G  0 disk
 
 使用`resize2fs`修改文件系统大小以使用分区大小。
 
-```
+```sh
 root@ubuntu24:/# e2fsck -f /dev/sdb1
 e2fsck 1.47.0 (5-Feb-2023)
 Pass 1: Checking inodes, blocks, and sizes
@@ -326,7 +326,7 @@ The filesystem on /dev/sdb1 is now 5242624 (4k) blocks long.
 
 ### 第五步：重新挂载文件系统
 
-```
+```sh
 root@ubuntu24:/# mount -t ext4 /dev/sdb1 test/
 root@ubuntu24:/# df -h
 Filesystem      Size  Used Avail Use% Mounted on
