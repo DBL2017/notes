@@ -1,3 +1,5 @@
 {
-  "things-style@@h1-size": "1.7em"
+  "things-style@@h1-size": "1.7em",
+  "things-style@@mobile-black-background": false,
+  "things-style@@default-font-color": true
 }

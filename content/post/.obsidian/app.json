@@ -1,11 +1,11 @@
 {
-  "promptDelete": false,
+  "promptDelete": true,
   "readableLineLength": false,
   "strictLineBreaks": true,
   "showFrontmatter": false,
   "showLineNumber": true,
   "useTab": false,
-  "trashOption": "none",
+  "trashOption": "local",
   "alwaysUpdateLinks": true,
   "newFileLocation": "current",
   "newLinkFormat": "shortest",
