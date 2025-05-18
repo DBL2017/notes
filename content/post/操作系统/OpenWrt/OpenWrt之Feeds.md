@@ -1,5 +1,5 @@
 ---
-title: OpenWrt Feeds
+title: OpenWrt之Feeds
 date: 2024-11-21T22:38:01+08:00
 categories:
   - 操作系统
@@ -21,7 +21,9 @@ Feeds在OpenWrt中扮演着至关重要的角色，它们允许用户根据自�
 
 ## 什么是Feed？🍤
 
-Feed是OpenWRT中的软件包集合，这些软件包可以使用一个统一的地址来获取。软件包可以分布在远程服务器、版本控制系统、本地文件系统以及其他可以通过feed方法使用单个名称（路径/URL）寻址的位置。这样用户可以不必关心软件包的存储位置，减少软件包与核心代码的耦合。
+Feed是OpenWRT中的软件包集合，这些软件包可以使用一个统一的地址来获取。
+
+软件包可以分布在远程服务器、版本控制系统、本地文件系统以及其他可以通过feed方法使用单个名称（路径/URL）寻址的位置。这样用户可以不必关心软件包的存储位置，减少软件包与核心代码的耦合。
 
 Feed更新之后存在于`feeds/<feed_name>`目录，安装之后存在于`package/feeds/<feed_name>`目录。
 
@@ -83,11 +85,34 @@ feeds脚本用于将feeds配置文件（`feeds.conf`或`feeds.conf.default`）�
 1. 通过feed源来更新feed。
 2. 安装来自feed的特定软件包。
 
+### 从feeds配置源中更新feed到本地
+
 在`./scripts/feeds update`步骤中，feeds脚本从feeds配置文件中列出的源获取feed，然后复制到feeds目录中。成功执行之后，每个feed中的软件包信息都在`feeds/<feed_name>/<package_name>`目录中，但它们尚未包含在OpenWRT构建系统中，因为它们不在`packages/`目录中。
 
-下面是packages feed包含的软件包信息：
+下面是更新完feed的结果，以及`packages`和`luci` feed（`packages`和`luci`分别为两个feed名，在上面的`feeds.default.conf`中配置）包含的软件包信息：
 
 ```bash
+blduan@ubuntu24:~/projects/open_source/openwrt/feeds$ ls -l
+# 脚本从配置文件中指定的配置更新feeds的结果
+total 32
+lrwxrwxrwx  1 blduan blduan   49 Nov 21 23:43 base -> /home/blduan/projects/open_source/openwrt/package
+drwxrwxr-x 13 blduan blduan 4096 Nov 21 23:22 luci
+lrwxrwxrwx  1 blduan blduan   21 Nov 21 23:24 luci.index -> luci.tmp/.packageinfo
+lrwxrwxrwx  1 blduan blduan   20 Nov 21 23:24 luci.targetindex -> luci.tmp/.targetinfo
+drwxrwxr-x  3 blduan blduan 4096 Nov 21 23:24 luci.tmp
+drwxrwxr-x 18 blduan blduan 4096 Nov 21 23:17 packages
+lrwxrwxrwx  1 blduan blduan   25 Nov 21 23:24 packages.index -> packages.tmp/.packageinfo
+lrwxrwxrwx  1 blduan blduan   24 Nov 21 23:24 packages.targetindex -> packages.tmp/.targetinfo
+drwxrwxr-x  3 blduan blduan 4096 Nov 21 23:24 packages.tmp
+drwxrwxr-x 32 blduan blduan 4096 Nov 21 23:22 routing
+lrwxrwxrwx  1 blduan blduan   24 Nov 21 23:24 routing.index -> routing.tmp/.packageinfo
+lrwxrwxrwx  1 blduan blduan   23 Nov 21 23:24 routing.targetindex -> routing.tmp/.targetinfo
+drwxrwxr-x  3 blduan blduan 4096 Nov 21 23:24 routing.tmp
+drwxrwxr-x  6 blduan blduan 4096 Nov 21 23:22 telephony
+lrwxrwxrwx  1 blduan blduan   26 Nov 21 23:24 telephony.index -> telephony.tmp/.packageinfo
+lrwxrwxrwx  1 blduan blduan   25 Nov 21 23:24 telephony.targetindex -> telephony.tmp/.targetinfo
+drwxrwxr-x  3 blduan blduan 4096 Nov 21 23:24 telephony.tmp
+
 blduan@ubuntu24:~/open_source/openwrt/openwrt/feeds/packages$ ls -l
 # packages feed目录
 total 108
@@ -106,25 +131,41 @@ drwxrwxr-x  31 blduan blduan  4096 Nov 19 07:34 multimedia
 drwxrwxr-x 366 blduan blduan 12288 Nov 19 07:34 net
 drwxrwxr-x  23 blduan blduan  4096 Nov 19 07:34 sound
 drwxrwxr-x 289 blduan blduan 12288 Nov 19 07:34 utils
-blduan@ubuntu24:~/open_source/openwrt/openwrt/feeds/packages$ cd utils/
-blduan@ubuntu24:~/open_source/openwrt/openwrt/feeds/packages/utils$ ls -l
-# packages feed下的软件包列表
-total 1148
-drwxrwxr-x 3 blduan blduan 4096 Nov 19 07:34 acl
-drwxrwxr-x 3 blduan blduan 4096 Nov 19 07:34 acpica-unix
-drwxrwxr-x 4 blduan blduan 4096 Nov 19 07:34 acpid
-...
-blduan@ubuntu24:~/open_source/openwrt/openwrt/feeds/packages/utils/acl$ ls -l
-# packages feed下acl软件包目录
-total 8
--rw-rw-r-- 1 blduan blduan 1931 Nov 19 07:34 Makefile
-drwxrwxr-x 2 blduan blduan 4096 Nov 19 07:34 patches
+blduan@ubuntu24:~/projects/open_source/openwrt/feeds/luci$ ls -l
+# luci feed目录
+total 80
+-rw-rw-r--   1 blduan blduan  3922 Nov 21 23:22 CONTRIBUTING.md
+-rw-rw-r--   1 blduan blduan 11356 Nov 21 23:22 LICENSE
+-rw-rw-r--   1 blduan blduan   356 Nov 21 23:22 NOTICE
+-rw-rw-r--   1 blduan blduan  1206 Nov 21 23:22 README.md
+drwxrwxr-x 104 blduan blduan  4096 Nov 21 23:22 applications                                                                                        drwxrwxr-x   3 blduan blduan  4096 Nov 21 23:22 build
+drwxrwxr-x   8 blduan blduan  4096 Nov 21 23:22 collections
+drwxrwxr-x   3 blduan blduan  4096 Nov 21 23:22 contrib
+drwxrwxr-x   4 blduan blduan  4096 Nov 21 23:22 docs
+-rw-rw-r--   1 blduan blduan   576 Nov 21 23:22 jsdoc.conf.json
+drwxrwxr-x  17 blduan blduan  4096 Nov 21 23:22 libs
+-rw-rw-r--   1 blduan blduan 11154 Nov 21 23:22 luci.mk
+drwxrwxr-x  13 blduan blduan  4096 Nov 21 23:22 modules
+-rw-rw-r--   1 blduan blduan   173 Nov 21 23:22 package.json
+drwxrwxr-x  29 blduan blduan  4096 Nov 21 23:22 protocols
+drwxrwxr-x   6 blduan blduan  4096 Nov 21 23:22 themes
 ```
 
-在`./scripts/feeds install`步骤中，feeds脚本将`update`中获取的每个feed（比如packages）中的软件包都软链接到`package/feeds/<feed_name>`文件夹（比如`package/feeds/packages`）中。成功执行之后，就可以使用软件包路径执行特定于软件包的make操作了，比如`make package/feeds/<feed_name>/<package_name>`。
+### 安装feed到openwrt文件系统中
 
-安装之后的feed，packages feed下的软件包都链接到`package/feeds/packages`目录中
+在`./scripts/feeds install`步骤中，feeds脚本首先在`package/feeds`目录下创建对应feed的目录，然后将`update`中获取的每个feed中的软件包都软链接到`package/feeds/<feed_name>`文件夹（比如将名为`packages`的feed软连接到`package/feeds/packages`）中。
+
+成功执行之后，就可以使用软件包路径执行特定于软件包的make操作了，比如`make package/feeds/<feed_name>/<package_name>`。
+
+下面给出了成功安装feed的结果，其中显示在`package/feed`中创建的目录，以及将每个`feed`下的软件包软链接到对应位置（`package/feeds/<feed_name>/<package_name>`）。
+
 ```bash
+blduan@ubuntu24:~/projects/open_source/openwrt/package/feeds$ ls -l
+total 60
+drwxrwxr-x 2 blduan blduan 12288 Nov 21 23:44 luci
+drwxrwxr-x 2 blduan blduan 36864 Nov 21 23:44 packages                                                            drwxrwxr-x 2 blduan blduan  4096 Nov 21 23:44 routing
+drwxrwxr-x 2 blduan blduan  4096 Nov 21 23:44 telephony
+
 blduan@ubuntu24:~/open_source/openwrt/openwrt/package/feeds/packages$ ls -l
 total 52
 lrwxrwxrwx 1 blduan blduan 40 Nov 20 03:37 2to3 -> ../../../feeds/packages/lang/python/2to3
@@ -133,6 +174,22 @@ lrwxrwxrwx 1 blduan blduan 40 Nov 20 03:37 aardvark-dns -> ../../../feeds/packag
 lrwxrwxrwx 1 blduan blduan 33 Nov 20 03:37 acl -> ../../../feeds/packages/utils/acl
 lrwxrwxrwx 1 blduan blduan 32 Nov 20 03:37 acme -> ../../../feeds/packages/net/acme
 ...
+
+blduan@ubuntu24:~/projects/open_source/openwrt/package/feeds/luci$ ls -l
+total 16
+lrwxrwxrwx 1 blduan blduan 43 Nov 21 23:44 csstidy -> ../../../feeds/luci/contrib/package/csstidy
+lrwxrwxrwx 1 blduan blduan 36 Nov 21 23:44 luci -> ../../../feeds/luci/collections/luci
+lrwxrwxrwx 1 blduan blduan 45 Nov 21 23:44 luci-app-acl -> ../../../feeds/luci/applications/luci-app-acl
+lrwxrwxrwx 1 blduan blduan 46 Nov 21 23:44 luci-app-acme -> ../../../feeds/luci/applications/luci-app-acme
+lrwxrwxrwx 1 blduan blduan 49 Nov 21 23:44 luci-app-adblock -> ../../../feeds/luci/applications/luci-app-adblock
+lrwxrwxrwx 1 blduan blduan 54 Nov 21 23:44 luci-app-adblock-fast -> ../../../feeds/luci/applications/luci-app-adblock-fast
+lrwxrwxrwx 1 blduan blduan 57 Nov 21 23:44 luci-app-advanced-reboot -> ../../../feeds/luci/applications/luci-app-advanced-reboot
+lrwxrwxrwx 1 blduan blduan 47 Nov 21 23:44 luci-app-alist -> ../../../feeds/luci/applications/luci-app-alist
+lrwxrwxrwx 1 blduan blduan 49 Nov 21 23:44 luci-app-apinger -> ../../../feeds/luci/applications/luci-app-apinger
+lrwxrwxrwx 1 blduan blduan 47 Nov 21 23:44 luci-app-aria2 -> ../../../feeds/luci/applications/luci-app-aria2
+lrwxrwxrwx 1 blduan blduan 60 Nov 21 23:44 luci-app-attendedsysupgrade -> ../../../feeds/luci/applications/luci-app-attendedsysupgrade
+lrwxrwxrwx 1 blduan blduan 48 Nov 21 23:44 luci-app-babeld -> ../../../feeds/luci/applications/luci-app-babeld
+
 ```
 
 ### feeds脚本🥚
@@ -176,18 +233,18 @@ Commands:
 
 可以通过`scripts/feeds`脚本来使用Feeds。其中大多数命令都需要本地可用的feed信息，因此需要先运行`update`命令。
 
-|        命令 | 说明                                                                                                           |
-| --------: | :----------------------------------------------------------------------------------------------------------- |
-|     clean | 删除本地存储的feed数据，包括feed索引和feed中所有软件包的数据（不会删除install创建的符号链接），这是通过删除feeds目录及其子目录完成的。                              |
-|   install | 安装软件包及其依赖。创建`package/feeds/$feed_name/$package_name`指向`feeds/$feed_name/$package_name`的符号链接，以便在配置过程中将软件包包含在内 |
-|      list | 从feed索引文件中读取并展示软件包列表。索引文件存储在feeds目录下，命名方式为`$feed_name.index`                                                 |
-|    search | 读取feed元数据并列出匹配的软件包                                                                                           |
-| uninstall | 将每个feed从其源位置下载到feeds目录的子目录中，子目录名称与feed名相对应。然后将feed中的软件包信息解析到索引文件中，以供list和search命令使用。                         |
-|    update | 将每个feed从其源位置下载到feeds目录的子目录中，子目录名称与feed名相对应。然后将feed中的软件包信息解析到索引文件中，以供list和search命令使用                          |
+|          命令 | 说明                                                                                                           |
+| ----------: | :----------------------------------------------------------------------------------------------------------- |
+|     `clean` | 删除本地存储的feed数据，包括feed索引和feed中所有软件包的数据（不会删除install创建的符号链接），这是通过删除feeds目录及其子目录完成的。                              |
+|   `install` | 安装软件包及其依赖。创建`package/feeds/$feed_name/$package_name`指向`feeds/$feed_name/$package_name`的符号链接，以便在配置过程中将软件包包含在内 |
+|      `list` | 从feed索引文件中读取并展示软件包列表。索引文件存储在feeds目录下，命名方式为`$feed_name.index`                                                 |
+|    `search` | 读取feed元数据并列出匹配的软件包                                                                                           |
+| `uninstall` | 将每个feed从其源位置下载到feeds目录的子目录中，子目录名称与feed名相对应。然后将feed中的软件包信息解析到索引文件中，以供list和search命令使用。                         |
+|    `update` | 将每个feed从其源位置下载到feeds目录的子目录中，子目录名称与feed名相对应。然后将feed中的软件包信息解析到索引文件中，以供list和search命令使用                          |
 
-示例，检出packages和luci两个feed：`./scripts/feeds update packages luci`。
+示例，检出`packages`和`luci`两个feed：`./scripts/feeds update packages luci`。
 
-检出软件包之后还需要进行安装，只有在安装之后，才会在配置界面中使用。
+**检出软件包之后还需要进行安装，只有在安装之后，才会在配置界面中使用**。
 
 ## 创建自定义package和feeds🌭
 
