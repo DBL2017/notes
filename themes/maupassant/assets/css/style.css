@@ -913,7 +913,7 @@ img.alignright {
     margin: 0;
     font-weight: bold;
     font-size: 26px;
-    /* font-family: "FiraCode","HYShuFang_65W", "FandolHei-Regular"; */
+    font-family: "FiraCode","HYShuFang_65W", "FandolHei-Regular";
 }
 
 .post-archive .date {

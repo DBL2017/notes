@@ -26,8 +26,8 @@
     /* border: solid 1px red; */
     min-width: 260px;
     padding: 15px 10px 5px 10px;
-    /* font-family: "FiraCode","HYShuFang_65W", "FandolHei-Regular"; */
-    font-family: "JetBrains Mono", "FiraCode", "Microsoft YaHei", "HYShuFang_65W", "FandolHei-Regular", system-ui;
+    /* font-family: "JetBrains Mono", "FiraCode", "Microsoft YaHei", "HYShuFang_65W", "FandolHei-Regular", system-ui; */
+    font-family: "FiraCode","HYShuFang_65W", "FandolHei-Regular";
     font-size: 12px;
     word-wrap: break-word;
     white-space: nowrap;
