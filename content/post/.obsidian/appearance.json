@@ -8,5 +8,5 @@
   "baseFontSize": 16,
   "nativeMenus": true,
   "translucency": false,
-  "showRibbon": false
+  "showRibbon": true
 }
