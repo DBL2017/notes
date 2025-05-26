@@ -4,7 +4,7 @@ date: 2025-05-24T19:10:19+08:00
 categories:
   - 编程语言
 tags:
-  - LaTex
+  - LaTeX
 series: [LaTeX]
 series_weight: 1
 description: 本文主要介绍了LaTeX使用中文以及中文字体的方法，主要推荐使用xelatex引擎+ctex，因为这种方式支持中文字体更加灵活。
