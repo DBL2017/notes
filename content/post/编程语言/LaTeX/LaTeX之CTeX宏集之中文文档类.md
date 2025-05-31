@@ -7,9 +7,9 @@ tags:
   - LaTeX
   - CTeX
 series: [LaTeX]
-series_weight: 3
+series_weight: 4
 description: ctex宏集提供四个中文文档类，分别是ctexart、ctexrep、ctexbook以及ctexbeamer。如果需要在三个标准文档类或beamer的基础上添加中文及版式的支持，建议使用CTeX宏集提供的四个中文文档类。在使用非标准文档类及beamer时，如果需要添加中文及版式的支持，则可以使用ctex宏包。
-draft: flase
+draft: false
 toc: true
 mathjax: false
 hiddenFromHomePage: false
