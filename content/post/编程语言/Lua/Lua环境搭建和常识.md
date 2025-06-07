@@ -6,8 +6,8 @@ categories:
 tags:
   - Lua
   - Lua环境搭建
-series: []
-series_weight: 2
+series: [Lua]
+series_weight: 200
 description: 
 draft: false
 toc: true

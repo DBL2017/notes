@@ -21,7 +21,7 @@ tmux是一种终端多路复用器：它可以在一个屏幕上创建、访问�
 
 启动tmux时，它会创建一个带有单一窗口的新会话并显示在屏幕上。 屏幕底部的状态行显示当前会话的信息，并用于输入交互式命令。
 
-本文目前主要记录了一些tmux使用的快捷键以及相关插件的使用。
+本文目前主要记录了一些tmux使用的快捷键、常用配置以及插件使用方法。
 <!--more-->
 
 ## session
@@ -123,9 +123,76 @@ set-option -g renumber-windows on
 
 ## tmux.conf
 
-增加了tmp插件使用
-
 ```ini
+# ----------------------------------------------------------------------------------------基本配置
+# 基本配置放在前面的原因在于tmux-continuum插件会修改status-right的内容以使其自定义钩子生效
+setw -g mode-keys vi
+set -g history-limit 2000
+
+# 解决tmux启动之后失色的问题
+# set -g default-terminal "screen-256color"
+
+set-option -g base-index 1 # 窗口的初始序号：默认为0
+set-option -g display-time 5000
+set-option -g repeat-time 1000
+set-option -g status-keys vi
+
+set-option -g mouse off
+setw -g monitor-activity off # 非当前窗口有内容更新时在状态栏通知
+
+# panes
+set-option -g pane-base-index 1
+set -g pane-border-style 'fg=red'
+set -g pane-active-border-style 'fg=black bg=green'
+
+# 在上方显示pane的编号
+set -g pane-border-status bottom
+set -g pane-border-lines simple
+# set -g pane-border-format "#{pane_title} #{pane_index}"
+set -g pane-border-format "#{pane_index} #{pane_current_path}"
+# set -g pane-border-format "#{?#{>:#{window_panes},1},#{pane_index},}"
+
+# 设置新的pane在当前目录中打开
+bind % split-window -h -c "#{pane_current_path}"
+bind '"' split-window -v -c "#{pane_current_path}"
+
+# 创建新窗口时使用之前窗口所在的目录
+bind c new-window -a -c "#{pane_current_path}"
+
+# 窗口关闭时自动排序
+set-option -g renumber-windows on
+
+# statusbar
+set -g status on
+set -g status-interval 1 # 状态栏刷新时间
+set -g status-position bottom
+set -g status-justify right
+set -g status-style 'fg=red'
+
+set -g status-left-style 'fg=black bg=yellow'
+set -g status-left ' #S '
+# set -g status-left-length 30
+
+set -g status-right-style 'fg=black bg=yellow'
+set -g status-right ' %H:%M:%S '
+set -g status-right-length 200
+
+# 当前窗口的状态栏风格
+setw -g window-status-current-style 'fg=black bg=green'
+setw -g window-status-current-format ' #I #W #F '
+
+# 其他非当前窗口的状态栏风格
+setw -g window-status-style 'fg=red bg=black'
+setw -g window-status-format ' #I #[fg=white]#W #[fg=yellow]#F '
+
+setw -g window-status-bell-style 'fg=yellow bg=red bold'
+
+# vi模式复制内容到系统粘贴板
+# 前提需要安装xclip sudo apt install xclip
+bind -T copy-mode-vi v send-keys -X begin-selection
+bind -T copy-mode-vi y send-keys -X copy-pipe-and-cancel "xclip -selection clipboard -i"
+
+# ----------------------------------------------------------------------------------------插件配置
 # 插件管理器
 # List of plugins
 set -g @plugin 'tmux-plugins/tpm'
@@ -168,6 +235,10 @@ set -g @resurrect-capture-pane-contents 'on'
 # 持续备份tmux会话
 set -g @plugin 'tmux-plugins/tmux-continuum'
 set -g @continuum-restore 'on'
+# 设置自动保存会话时间间隔，单位/分钟
+set -g @continuum-save-interval '30'
+# 设置tmux开机自启动
+# set -g @continuum-boot 'on'
 
 # 其中copycat搜索插件支持正则表达式搜索/搜索结果高亮/预定义搜索
 # 正则格式搜索: <prefix+/>
@@ -189,75 +260,7 @@ set -g @plugin 'tmux-plugins/tmux-sidebar'
 set -g @plugin 'tmux-plugins/tmux-logging'
 set -g @logging-path "~/.tmux/log"
 
-# 运行安装的插件
-run '~/.tmux/plugins/tpm/bin/install_plugins'
-
-# 其他配置
-setw -g mode-keys vi
-set -g history-limit 2000
-
-set-option -g base-index 1 # 窗口的初始序号：默认为0
-set-option -g display-time 5000
-set-option -g repeat-time 1000
-set-option -g status-keys vi
-
-set-option -g mouse off
-setw -g monitor-activity off # 非当前窗口有内容更新时在状态栏通知
-
-# panes
-set-option -g pane-base-index 1
-set -g pane-border-style 'fg=red'
-set -g pane-active-border-style 'fg=yellow'
-
-# 在上方显示pane的编号
-set -g pane-border-status bottom
-set -g pane-border-lines simple
-# set -g pane-border-format "#{pane_title} #{pane_index}"
-set -g pane-border-format "#{pane_index}"
-# set -g pane-border-format "#{?#{>:#{window_panes},1},#{pane_index},}"
-
-# 设置新的pane在当前目录中打开
-bind % split-window -h -c "#{pane_current_path}"
-bind '"' split-window -v -c "#{pane_current_path}"
-
-# 创建新窗口时使用之前窗口所在的目录
-bind c new-window -a -c "#{pane_current_path}"
-
-# 窗口关闭时自动排序
-set-option -g renumber-windows on
-
-# setw -g window-status-format "#[fg=blue](#I:#W#F)"
-# set -wg window-status-current-format "#[fg=red](#I:#W#F)" # 状态栏当前窗口名称格式(#I：序号，#w：窗口名称，#F：间隔符)
-# set -wg window-status-separator " " # 状态栏窗口名称之间的间隔
-#
-#
-# set -g status-left "#[fg=red]s#S:w#I.p#P#[default]"
-# set -g status-right '"#{=21:pane_title}" #(TZ=CST date +"%H:%M %d-%m-%Y") <'
-
-# statusbar
-set -g status-interval 1 # 状态栏刷新时间
-set -g status-position bottom
-set -g status-justify right
-set -g status-style 'fg=red'
-
-set -g status-left '#S'
-set -g status-left-length 10
-
-set -g status-right-style 'fg=black bg=yellow'
-set -g status-right ''
-set -g status-right-length 100
-
-# 当前窗口的状态栏风格
-setw -g window-status-current-style 'fg=black bg=green'
-setw -g window-status-current-format ' #I #W #F '
-
-# 其他非当前窗口的状态栏风格
-setw -g window-status-style 'fg=red bg=black'
-setw -g window-status-format ' #I #[fg=white]#W #[fg=yellow]#F '
-
-setw -g window-status-bell-style 'fg=yellow bg=red bold'
-
-# vi模式复制内容到系统粘贴板
-bind -T copy-mode-vi v send-keys -X begin-selection
-bind -T copy-mode-vi y send-keys -X copy-pipe-and-cancel "xclip -selection clipboard -i"
+# 运行脚本安装插件
+# 仅第一次安装运行即可
+# run '~/.tmux/plugins/tpm/bin/install_plugins'
 ```

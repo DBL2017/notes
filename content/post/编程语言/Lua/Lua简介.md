@@ -6,8 +6,8 @@ categories:
 tags:
   - Lua
   - Lua简介
-series: []
-series_weight: 1
+series: [Lua]
+series_weight: 100
 description: 
 draft: false
 toc: true

@@ -333,21 +333,21 @@ drwxr-xr-x 3 blduan blduan 4.0K Nov 29 14:35 packages
 2. 选择客户机操作系统版本。![客户机操作系统版本](客户机操作系统版本.png)
 3. 然后一直默认，直到选择现有虚拟磁盘。![选在现有虚拟磁盘](选择现有磁盘.png)![选择现有磁盘文件](选择磁盘文件.png)
 4. 安装完成。![OpenWrt安装完成](OpenWrt安装完成.png)
-5. 启动OpenWrt虚拟机。![启动OpenWrt虚拟机](启动OpenWrt虚拟机.png)
-6. 进入OpenWrt系统。![OpenWrt系统](OpenWrt系统.png)
-7. 配置和主机同网段的IP（192.168.100.129）或者使用动态IP。
-
-```shell
-# uci set network.lan.ipaddr=192.168.100.129
-# uci commit
-# /etc/init.d/network restart
-```
-![设置静态IP](设置静态IP.png)
+5. 配置两个虚拟网卡，一个采用NAT模式用于上外网，一个采用仅主机模式，用于给LAN侧设备分配IP。![](NAT网卡.png)![](仅主机模式网卡.png)
+6. 启动OpenWrt虚拟机。![启动OpenWrt虚拟机](启动OpenWrt虚拟机.png)
+7. 进入OpenWrt系统。![OpenWrt系统](OpenWrt系统.png)
+8. 查看网络设备MAC地址，可以确定`eth1`对应于步骤5中创建的NAT网卡，`eth0`对应于步骤5中创建的仅主机网卡，因此`eth1`对应的是OpenWrt的WAN口，`eth0`对应的OpenWrt的LAN口。![OpenWrt网络设备](OpenWrt网络设备.png)
+9. 配置OpenWrt的WAN口设备，通过DHCP获取IP，保证其能够上外网。![配置WAN口网络](配置WAN口网络.png)
+10. 执行命令`/etc/init.d/network restart`，查看`eth1`设备是否获取到IP，此IP来源于NAT虚拟DHCP服务器。![查看WAN口IP](查看WAN口IP.png)![外网测试](外网测试.png)
+11. 截至上一步，WAN已经配置完成，但是此时还不能访问web管理界面，因为OpenWrt不允许通过WAN访问配置页面。接下来配置LAN侧网络，其实根本不用配置，只需要确保步骤5创建的仅主机模式网卡（`eth0`）配置在网桥中即可。![](LAN侧网卡状态.png)
+12. 执行`/etc/init.d/network restart`之后，可以看到宿主机的仅主机模式网卡Vnet1和其他设备的仅主机模式网卡都得到OpenWrt上的DHCP服务器分配的LAN侧IP。![宿主机的VMnet1的IP](宿主机的VMnet1的IP.png)![LAN侧其他设备的IP](LAN侧其他设备的IP.png)
+13. 截至上一步，宿主机获取到OpenWrt的LAN侧IP之后，此时宿主机可以通过访问`192.168.1.1`访问Web配置页面，也可以通过`ssh root@192.168.1.1`远程连接。
 
 ### 访问OpenWrt
 
-1. ssh远程到openwrt系统中。![ssh远程连接到openwrt中](ssh远程连接openwrt.png)
-2. 通过Web访问OpenWrt系统。![通过Web访问OpenWrt系统](通过Web访问OpenWrt系统.png)![通过Web访问OpenWrt系统2](通过Web访问OpenWrt系统2.png)
+1. ssh远程到openwrt系统中。![SSH连接OpenWrt](SSH连接OpenWrt.png)
+2. 通过Web访问OpenWrt系统，默认没有密码。![Web访问OpenWrt配置页面](Web访问OpenWrt配置页面.png)
+3. 可以在Interface页面看到接口信息。![OpenWrt接口配置信息](OpenWrt接口配置信息.png)
 ## 参考文章🍟
 
 > [[OpenWrt Wiki] The OpenWrt source code](https://openwrt.org/docs/guide-developer/source-code/start#the_openwrt_source_code)

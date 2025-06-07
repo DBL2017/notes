@@ -2,13 +2,13 @@
   "templater-obsidian",
   "cm-editor-syntax-highlight-obsidian",
   "obsidian-paste-image-rename",
-  "table-editor-obsidian",
   "obsidian-mind-map",
   "obsidian-hider",
   "obsidian-footnotes",
   "recent-files-obsidian",
   "obsidian-style-settings",
-  "obsidian-excalidraw-plugin",
   "open-in-new-tab",
-  "obsidian-custom-attachment-location"
+  "autofit-tabs",
+  "obsidian-custom-attachment-location",
+  "table-editor-obsidian"
 ]
