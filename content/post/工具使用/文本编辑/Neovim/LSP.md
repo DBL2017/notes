@@ -33,7 +33,7 @@ LSP 是一个协议，不是具体的实现，它规定了语言服务器应当�
 
 语言服务器作为独立进程运行，同时与开发工具使用基于 JSON-RPC 的远程过程调用协议与服务器进行通信。
 
-下面是一个开发工具在运行编辑期间和语言服务器通信的示例：![aaa](../LSP/language-server-sequence.png)
+下面是一个开发工具在运行编辑期间和语言服务器通信的示例：![](language-server-sequence.png)
 
 1. **用户在开发工具中打开文档**：该工具会通知语言服务器文档已打开（`textDocument/didOpen`）。此时文件内容已被加载到开发工具的内存中，用于和语言服务器实时同步。
 2. **用户进行编辑**：该工具通知语言服务器文档更改（`textDocument/didChange`），程序语义信息由语言服务器更新。发生这种情况时，语言服务器会分析此信息，并通知开发工具（`textDocument/publishDiagnostics`）检测到的错误和警告。
@@ -89,7 +89,7 @@ LSP 是一个协议，不是具体的实现，它规定了语言服务器应当�
 
 当用户使用不同语言时，开发工具通常会为每个编程语言启动语言服务器。
 
-下面是 VSCode 启用 Java 和 Sass 服务器示例：![Java 和 Sass的示例](../LSP/lsp-java-and-sass.png)
+下面是 VSCode 启用 Java 和 Sass 服务器示例：![Java 和 Sass的示例](lsp-java-and-sass.png)
 
 ### 功能
 
