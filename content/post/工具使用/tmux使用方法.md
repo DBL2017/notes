@@ -28,6 +28,10 @@ tmux是一种终端多路复用器：它可以在一个屏幕上创建、访问�
 
 新建会话：`tmux new -s <session-nmae>`
 
+在已有会话的基础上创建新会话：`ctrl+b :new`
+
+修改已有会话名称：`ctrl+b $`
+
 查看会话：`tmux ls`
 
 进入已有会话：`tmux attach -t <session-name>`
@@ -121,6 +125,15 @@ bind c new-window -a -c "#{pane_current_path}"
 set-option -g renumber-windows on
 ```
 
+### 交换窗口位置
+
+```ini
+ # 交换当前窗口与上一个窗口的位置
+bind-key C-Left swap-window -t -1 \; select-window -t -1
+# 交换当前窗口与下一个窗口的位置
+bind-key C-Right swap-window -t +1 \; select-window -t +1
+```
+
 ## tmux.conf
 
 ```ini
@@ -191,6 +204,11 @@ setw -g window-status-bell-style 'fg=yellow bg=red bold'
 # 前提需要安装xclip sudo apt install xclip
 bind -T copy-mode-vi v send-keys -X begin-selection
 bind -T copy-mode-vi y send-keys -X copy-pipe-and-cancel "xclip -selection clipboard -i"
+
+# ----------------------------------------------------------------------------------------快捷键
+ # 交换当前窗口与上一个窗口的位置
+bind-key C-Left swap-window -t -1 \; select-window -t -1
+bind-key C-Right swap-window -t +1 \; select-window -t +1
 
 # ----------------------------------------------------------------------------------------插件配置
 # 插件管理器
