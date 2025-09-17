@@ -88,3 +88,59 @@ WantedBy=multi-user.target
 ```
 
 创建完成之后执行命令进行挂载和开机自动挂载：`systemctl start home-xxx-windows-share.mount`和`systemctl enable home-xxx-windows_share.mount`。
+
+方案二存在问题：使用`systemd`的`mount`脚本进行挂载有极大可能失败，因为其依赖于`network-online.target`和`systemd-networkd-wait-online.service`，这两个服务是检测网络配置是否完成。如果是通过DHCP配置网络，则需要完成DHCP交互并设置完IP才可以。
+
+其中网络配置如下：
+
+```ini
+# /etc/netplan/50-cloud-init.yaml
+# This file is generated from information provided by the datasource.  Changes
+# to it will not persist across an instance reboot.  To disable cloud-init's
+# network configuration capabilities, write a file
+# /etc/cloud/cloud.cfg.d/99-disable-network-config.cfg with the following:
+# network: {config: disabled}
+network:
+    ethernets:
+        internet:
+            addresses: [192.168.100.129/24]
+            dhcp4: false
+            dhcp6: true
+            # optional: true
+    version: 2
+```
+
+这里的IPv4采用的是静态IP，IPv6采用DHCPv6方式配置。之前出现挂载失败的原因是**通过DHCPv6获取IPv6地址时一直检测地址重复，配置IPv6地址失败，进而导致`systemd-networkd-wait-online.service`检测失败，然后无法挂载**。
+
+解决掉IPv6 DAD问题之后，`systemd-networkd-wait-online.service`的状态如下：
+
+```sh
+$ systemctl status systemd-networkd-wait-online.service
+● systemd-networkd-wait-online.service - Wait for Network to be Configured
+     Loaded: loaded (/usr/lib/systemd/system/systemd-networkd-wait-online.service; enabled; preset: enabled)
+    Drop-In: /run/systemd/system/systemd-networkd-wait-online.service.d
+             └─10-netplan.conf
+     Active: active (exited) since Wed 2025-09-17 08:56:47 CST; 45s ago
+       Docs: man:systemd-networkd-wait-online.service(8)
+    Process: 977 ExecStart=/lib/systemd/systemd-networkd-wait-online -i internet:degraded (code=exited, status=0/SUCCESS)
+    Process: 1109 ExecStart=/lib/systemd/systemd-networkd-wait-online --any -o routable -i internet (code=exited, status=0/SUCCESS)
+   Main PID: 1109 (code=exited, status=0/SUCCESS)
+        CPU: 20ms
+
+Sep 17 08:56:46 ubuntu24 systemd[1]: Starting systemd-networkd-wait-online.service - Wait for Network to be Configured...
+Sep 17 08:56:47 ubuntu24 systemd[1]: Finished systemd-networkd-wait-online.service - Wait for Network to be Configured.
+
+$ systemctl status home-blduan-windows_share.mount
+● home-blduan-windows_share.mount - mount samba
+     Loaded: loaded (/etc/systemd/system/home-blduan-windows_share.mount; enabled; preset: enabled)
+     Active: active (mounted) since Wed 2025-09-17 08:56:47 CST; 10min ago
+      Where: /home/blduan/windows_share
+       What: //192.168.100.1/e
+      Tasks: 0 (limit: 9379)
+     Memory: 8.0K (peak: 1.7M)
+        CPU: 9ms
+     CGroup: /system.slice/home-blduan-windows_share.mount
+
+Sep 17 08:56:47 ubuntu24 systemd[1]: Mounting home-blduan-windows_share.mount - mount samba...
+Sep 17 08:56:47 ubuntu24 systemd[1]: Mounted home-blduan-windows_share.mount - mount samba.
+```
