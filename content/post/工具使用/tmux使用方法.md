@@ -136,6 +136,18 @@ bind-key C-Right swap-window -t +1 \; select-window -t +1
 
 ## tmux.conf
 
+在启用下面配置之前需要先安装tmux插件管理器，安装方法：`git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm`。
+
+在bash上支持tmux自动补全：
+
+```bash
+$ curl -fSsL "https://raw.githubusercontent.com/imomaliev/tmux-bash-completion/master/completions/tmux" > ~/.bash.tmux-bash-completion
+$ echo 'source ~/.bash.tmux-bash-completion' >> ~/.bashrc
+$ source ~/.bashrc # load it for your current session
+```
+
+配置示例如下：
+
 ```ini
 # ----------------------------------------------------------------------------------------基本配置
 # 基本配置放在前面的原因在于tmux-continuum插件会修改status-right的内容以使其自定义钩子生效

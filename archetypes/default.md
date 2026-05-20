@@ -8,6 +8,10 @@ series_weight: 0
 description:
 draft: true
 toc: true
+mathjax: false
 hiddenFromHomePage: false
+stickyHomePage: false
 ---
 
+
+<!--more-->

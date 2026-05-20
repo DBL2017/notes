@@ -144,3 +144,27 @@ $ systemctl status home-blduan-windows_share.mount
 Sep 17 08:56:47 ubuntu24 systemd[1]: Mounting home-blduan-windows_share.mount - mount samba...
 Sep 17 08:56:47 ubuntu24 systemd[1]: Mounted home-blduan-windows_share.mount - mount samba.
 ```
+
+## 问题排查
+
+### Windows系统升级之后Ubuntu虚拟机无法连接
+
+Windows 11先是修复了24H2的系统错误之后又升级到了25H2之后，重新启动了Ubuntu24.02虚拟机发现连不上Windows 11共享的samba服务。
+
+报错信息如下：
+
+```txt
+mount: /home/blduan/windows_share: mount(2) system call failed: Operation now in progress.
+       dmesg(1) may have more information after failed mount system call.
+
+[  823.739971] CIFS: VFS: Error connecting to socket. Aborting operation.
+[  823.740007] CIFS: VFS: cifs_mount failed w/return code = -115
+```
+
+ping检测畅通，确保网络没有问题。
+
+然后检测端口，发现Windows 11升级之后445端口在域和公用网络上没有打开，因此初步确认是这个问题。
+
+在“控制面板”->“系统和安全”->“Windows Defender 防火墙“中的”入栈规则“中打开445端口的相关规则。
+
+![](防火墙中启用SMB的445端口.png)

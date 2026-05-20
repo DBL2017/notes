@@ -1,0 +1,17 @@
+{
+  "apiProvider": "kimi",
+  "apiKey": "sk-4y3VBzemSHnP1ZoERaTPf1LaA4JwWLIjlGULzUECxTKglnAZ",
+  "model": "moonshot-v1-128k",
+  "summaryLength": 150,
+  "customPrompt": "请为以下内容生成一个简洁的摘要，不超过{150}字：",
+  "availableCategories": [
+    "Blog",
+    "C++",
+    "Git",
+    "linux",
+    "开源项目",
+    "数据库",
+    "算法",
+    "计算机体系结构"
+  ]
+}
