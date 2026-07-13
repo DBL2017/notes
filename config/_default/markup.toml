@@ -19,3 +19,7 @@ tabWidth = 4
 endLevel = 4
 ordered = false
 startLevel = 2
+
+[goldmark]
+  [renderer]
+    unsafe = true
