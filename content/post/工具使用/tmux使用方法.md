@@ -15,7 +15,7 @@ draft: false
 toc: true
 mathjax: false
 hiddenFromHomePage: false
-stickyHomePage: true
+stickyHomePage: false
 ---
 tmux是一种终端多路复用器：它可以在一个屏幕上创建、访问和控制多个终端。
 
@@ -34,11 +34,11 @@ tmux是一种终端多路复用器：它可以在一个屏幕上创建、访问�
 
 查看会话：`tmux ls`
 
-进入已有会话：`tmux attach -t <session-name>`
+关联已有会话：`tmux attach -t <session-name>`
 
 切换会话：`tmux switch -t <session-name>`
 
-退出会话但不关闭session：`tmux detach`
+退出会话但不关闭session：`tmux detach` 或 `ctrl+b d`
 
 关闭会话：`exit`
 
