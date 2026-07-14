@@ -73,6 +73,19 @@ tmux是一种终端多路复用器：它可以在一个屏幕上创建、访问�
 
 最大或最小化当前pane：`ctrl+b` `z`
 
+## 常见用法
+
+### 将当前session的window转移到另一个session
+
+在tmux命令行执行：
+
+```ini
+Ctrl+b:
+move-window -t session2
+```
+
+这会将当前window从当前session中移除，并添加到session2中。
+
 ### 将当前pane转为单独的window再转换回去
 
 将当前pane转为单独的window：`ctrl+b` `!`
