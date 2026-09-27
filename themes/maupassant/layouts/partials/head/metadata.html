@@ -22,10 +22,7 @@
 
 <meta name="Keywords" content="{{ if .Keywords }}{{ .Keywords }}{{ else }}{{ .Site.Params.keywords }}{{ end }}" />
 <meta name="description" content="{{ if .Description }}{{ .Description }}{{ else }}{{ .Title }}{{ end }}" />
-{{ if .Params.author -}}
 <meta name="author" content="{{ .Site.Params.author }}" />
-{{ else }}
-<meta name="author" content="{{ .Site.Author.name }}" />
-{{- end }} {{- end }}
+{{- end }}
 
 <meta property="og:url" content="{{ .Permalink }}" />

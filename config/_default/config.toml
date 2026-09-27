@@ -2,7 +2,7 @@
 # hugo --environment staging 这条命令会将environment设置为staging
 # hugo server 这条命令会将environment设置为development
 baseURL = "http://localhost:1313"
-languageCode = "zh-CN"
+locale = "zh-CN"
 title = "生如夏花"
 theme = ["maupassant"]
 
@@ -27,3 +27,5 @@ enableGitInfo = true
 enableRobotsTXT = false
 
 ignorefiles = ['content/post/Template', 'content/post/.obsidian', 'content/post/面试']
+
+ignoreLogs = ['warning-goldmark-raw-html']
