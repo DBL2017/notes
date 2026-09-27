@@ -147,6 +147,16 @@ bind-key C-Left swap-window -t -1 \; select-window -t -1
 bind-key C-Right swap-window -t +1 \; select-window -t +1
 ```
 
+### 配置自动提示补全
+
+```sh
+sudo apt install bash-completion
+if [ -f /usr/share/bash-completion/bash_completion ]; then
+    . /usr/share/bash-completion/bash_completion
+fi
+```
+
+按`tab`可触发补全。
 ## tmux.conf
 
 在启用下面配置之前需要先安装tmux插件管理器，安装方法：`git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm`。
