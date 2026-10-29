@@ -171,37 +171,3 @@
         justify-content: center;
     }
 }
-
-@media print, screen and (max-width: 1290px) {
-    .header-main {
-        /* border: solid 1px red; */
-        flex-direction: column;
-    }
-
-    .header-site-name {
-        /* border: solid 1px red; */
-        /* 容器在父容器的布局 */
-        align-self: center;
-    }
-
-    #header-title {
-        /* border: solid 1px red; */
-        margin: auto;
-    }
-
-    .description {
-        /* border: solid 1px red; */
-        margin: 24px 0 0 0;
-        text-align: center;
-    }
-
-    .header-menu {
-        /* border: solid 1px red; */
-        /* 容器在父容器的布局 */
-        align-self: center;
-    }
-
-    #header-nav-menu {
-        justify-content: center;
-    }
-}
