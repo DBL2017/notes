@@ -12,6 +12,7 @@
             <span class="keyword"></span>
             的结果
         </h3>
+        <p class="search-message" role="status" aria-live="polite"></p>
 
         <article class="post">
             <header>
@@ -29,25 +30,16 @@
 </div>
 
 <script type="text/javascript">
-    var getUrlParameter = function getUrlParameter(sParam) {
-        var sPageURL = window.location.search.substring(1),
-            sURLVariables = sPageURL.split("&"),
-            sParameterName,
-            i;
-
-        for (i = 0; i < sURLVariables.length; i++) {
-            sParameterName = sURLVariables[i].split("=");
-
-            if (sParameterName[0] === sParam) {
-                return sParameterName[1] === undefined ? true : decodeURIComponent(sParameterName[1]);
-            }
-        }
-    };
-
     $(document).ready(function () {
-        var q = getUrlParameter("q");
+        var q = (new URLSearchParams(window.location.search).get("q") || "").trim();
         $("span.keyword").text(q);
         $("article.post").remove();
+
+        if (!q) {
+            $(".search-message").text("请输入关键词进行搜索。");
+            return;
+        }
+
         $.ajax({
             url: '{{"index.xml"|absURL}}',
             dataType: "xml",

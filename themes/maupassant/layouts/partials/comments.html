@@ -1,4 +1,4 @@
-{{ if and .IsPage (ne .Params.comment false) }}
+{{ if and .IsPage (ne .Site.Params.comment false) (ne .Params.comment false) }}
 
 <!-- discus评论系统 -->
 {{ if .Site.Params.discus.enable}}

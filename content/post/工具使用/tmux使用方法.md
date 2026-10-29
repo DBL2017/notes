@@ -46,7 +46,7 @@ tmux是一种终端多路复用器：它可以在一个屏幕上创建、访问�
 
 新建窗口：`ctrl+b` `c`
 
-删除窗口：`ctrl+b` `x`
+删除窗口：`ctrl+b` `&`
 
 切换到下一个窗口：`ctrl+b` `n`
 
@@ -73,6 +73,29 @@ tmux是一种终端多路复用器：它可以在一个屏幕上创建、访问�
 
 最大或最小化当前pane：`ctrl+b` `z`
 
+循环切换以下布局：`ctrl+b` `space`
+
+|              布局 | 说明                       |
+| -----------------:| -------------------------- |
+| `even-horizontal` | 所有`pane`水平排列         |
+|   `even-vertical` | 所有`pane`垂直排列         |
+| `main-horizontal` | 一个主`pane`在上，其余在下 |
+|   `main-vertical` | 一个主`pane`在左，其余在右 |
+|           `tiled` | 平铺网格布局               |
+```
+# 平铺
+Ctrl+b :
+select-layout tiled
+# 垂直均分
+select-layout even-vertical
+# 水平均分
+select-layout even-horizontal
+# 主窗格在左
+select-layout main-vertical
+# 主窗格在上
+select-layout main-horizontal
+```
+
 ## 常见用法
 
 ### 将当前session的window转移到另一个session
@@ -81,10 +104,11 @@ tmux是一种终端多路复用器：它可以在一个屏幕上创建、访问�
 
 ```ini
 Ctrl+b:
-move-window -t session2
+# 将当前窗口移动到session2的第999个窗口位置
+move-window -t session2:999
+# 将当前窗口插入到窗口2之后
+move-window -a -t :2
 ```
-
-这会将当前window从当前session中移除，并添加到session2中。
 
 ### 将当前pane转为单独的window再转换回去
 
