@@ -2,7 +2,7 @@ googleAd = ""   #ca-pub-xxxxxxxxxxxxxx
 busuanzi = false #启用不算子网页统计
 
 # 评论功能总开关
-comment = false # 是否开启评论功能
+comment = true # 是否开启评论功能
 
 # 是否启用discus评论功能，国内可能用不了
 [discus]
