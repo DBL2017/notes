@@ -1,0 +1,132 @@
+:root {
+    color-scheme: light;
+
+    --page-bg: #f4f6f9;
+    --surface-header: #004977;
+    --surface-header-control: rgba(0, 0, 0, 0.16);
+    --border-header-control: rgba(255, 255, 255, 0.4);
+    --surface-bg: #fff;
+    --surface-subtle: #fdfdfd;
+    --surface-muted: #f8f8f8;
+    --surface-striped: #f7f8f8;
+    --surface-highlight: #fffdd1;
+    --surface-callout: #f9f9f9;
+    --surface-comment: #fff;
+    --surface-comment-submitted: #f5f5f5;
+    --surface-button: #272727;
+    --surface-button-hover: #505050;
+    --surface-table-head: #282a36;
+    --surface-table-hover: #999;
+    --surface-copy-control: rgba(255, 255, 255, 0.8);
+    --surface-code-inline: rgba(27, 31, 35, 0.1);
+    --surface-series-hover: #6e7173;
+    --surface-icon: #000;
+    --surface-404-button: #444;
+    --surface-404-button-hover: #000;
+
+    --text-mark: #000;
+    --text-primary: #444;
+    --text-strong: #333;
+    --text-secondary: #555;
+    --text-muted: #999;
+    --text-subtle: #bbb;
+    --text-placeholder: #ccc;
+    --text-form-label: #888;
+    --text-moderation: #777;
+    --text-inverse: #fff;
+    --text-header: #eee;
+    --text-header-muted: #bbb;
+    --text-link: #0789e0;
+    --text-link-muted: #6e7173;
+    --text-link-hover: #6e7173;
+    --text-brand: #004977;
+    --text-table-head: #fff;
+    --text-table-hover: #fff;
+    --text-icon: #fff;
+    --text-textarea: #555;
+
+    --border: #ddd;
+    --border-subtle: #eee;
+    --border-strong: #ccc;
+    --border-input: #d4d4d4;
+    --border-search: #888;
+    --border-callout-link: #999;
+    --border-table-head: #909ba2;
+    --border-focus: #0474bb;
+    --border-danger: #ff1700;
+    --shadow-card: #ccc;
+    --shadow-tag: #004977;
+
+    --accent-nav: #a4a61d;
+    --accent-tag: #0089e0;
+    --accent-tag-hover: #555;
+    --accent-warm: #d26911;
+    --accent-heading-2: #a52a2a;
+    --accent-heading-3: #4169e1;
+    --accent-heading-4: #6b8e23;
+}
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+        --page-bg: #17191c;
+        --surface-bg: #202326;
+        --surface-subtle: #25292d;
+        --surface-muted: #2b3035;
+        --surface-striped: #292e33;
+        --surface-highlight: #51491f;
+        --surface-callout: #252a2f;
+        --surface-comment: #202326;
+        --surface-comment-submitted: #2b3035;
+        --surface-button: #373e45;
+        --surface-button-hover: #4a535c;
+        --surface-table-head: #282d33;
+        --surface-table-hover: #3a424a;
+        --surface-copy-control: rgba(24, 27, 30, 0.88);
+        --surface-code-inline: rgba(255, 255, 255, 0.1);
+        --surface-series-hover: #343b42;
+        --surface-icon: #343b42;
+        --surface-404-button: #343b42;
+        --surface-404-button-hover: #4a535c;
+
+        --text-mark: #fff2a6;
+        --text-primary: #e0e3e6;
+        --text-strong: #f2f4f6;
+        --text-secondary: #c1c6cb;
+        --text-muted: #a0a7af;
+        --text-subtle: #c1c6cb;
+        --text-placeholder: #a0a7af;
+        --text-form-label: #a0a7af;
+        --text-moderation: #a0a7af;
+        --text-inverse: #fff;
+        --text-header: #f2f4f6;
+        --text-header-muted: #d0d5da;
+        --text-link: #78bdff;
+        --text-link-muted: #bac3cc;
+        --text-link-hover: #a6d5ff;
+        --text-brand: #8bcfff;
+        --text-table-head: #edf0f2;
+        --text-table-hover: #f2f4f6;
+        --text-icon: #f2f4f6;
+        --text-textarea: #e0e3e6;
+
+        --border: #3b4249;
+        --border-subtle: #30363d;
+        --border-strong: #505860;
+        --border-input: #4a535c;
+        --border-search: #59636d;
+        --border-callout-link: #68717a;
+        --border-table-head: #515a63;
+        --border-focus: #78bdff;
+        --border-danger: #ff7777;
+        --shadow-card: rgba(0, 0, 0, 0.35);
+        --shadow-tag: rgba(0, 0, 0, 0.45);
+
+        --accent-nav: #89922b;
+        --accent-tag: #187bb8;
+        --accent-tag-hover: #3b5263;
+        --accent-warm: #ffb078;
+        --accent-heading-2: #ff9999;
+        --accent-heading-3: #91b9ff;
+        --accent-heading-4: #a7d98b;
+    }
+}

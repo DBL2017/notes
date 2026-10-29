@@ -163,7 +163,20 @@
 {{ if .Page.Store.Get "hasMermaid" }}
 <script type="module">
     import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.esm.min.mjs';
-    mermaid.initialize({ startOnLoad: true });
+    const diagrams = Array.from(document.querySelectorAll('.mermaid'));
+    diagrams.forEach((diagram) => {
+        diagram.dataset.source = diagram.textContent;
+    });
+    const renderMermaid = async () => {
+        mermaid.initialize({ startOnLoad: false, theme: document.documentElement.dataset.theme === 'dark' ? 'dark' : 'default' });
+        diagrams.forEach((diagram) => {
+            diagram.removeAttribute('data-processed');
+            diagram.textContent = diagram.dataset.source;
+        });
+        await mermaid.run({ nodes: diagrams });
+    };
+    renderMermaid();
+    window.addEventListener('themechange', renderMermaid);
 </script>
 {{ end }}
 
@@ -182,3 +195,6 @@
 
 <!-- 代码高亮 -->
 <script>hljs.highlightAll();</script>
+
+{{ $themeJS := resources.Get "/js/theme.js" | resources.Minify | resources.Fingerprint "sha512" }}
+<script src="{{ $themeJS.RelPermalink }}" integrity="{{ $themeJS.Data.Integrity }}" crossorigin="anonymous"></script>

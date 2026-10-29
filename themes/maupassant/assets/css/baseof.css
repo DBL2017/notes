@@ -16,13 +16,13 @@
 
 html,
 body {
-    background-color: #f4f6f9;
+    background-color: var(--page-bg);
 
     margin: 0;
     width: 100%;
     height: 100%;
 
-    color: #444;
+    color: var(--text-primary);
     font-size: 15px;
     /* font-family: "JetBrains Mono", "FiraCode", "Microsoft YaHei", "HYShuFang_65W", "FandolHei-Regular", system-ui; */
     font-family: "JetBrains Mono", "FiraCode", "HYShuFang_65W", "FandolHei-Regular", system-ui;
@@ -54,9 +54,9 @@ body {
 }
 
 #footer {
-    border-top: dotted 1px #ccc;
+    border-top: dotted 1px var(--border-strong);
     padding: 0.8em 0 1.2em;
-    color: #999;
+    color: var(--text-muted);
     text-align: center;
 }
 
@@ -70,8 +70,8 @@ body {
 }
 
 .content-right {
-    border-left: dotted 1px #ddd;
-    border-top: dotted 1px #ddd;
+    border-left: dotted 1px var(--border);
+    border-top: dotted 1px var(--border);
     border-radius: 5px;
     /* border: solid 2px red; */
     margin-top: 20px;
@@ -137,9 +137,9 @@ body {
     margin-bottom: 20px;
     padding: 20px 15px 5px 15px;
 
-    background-color: #fff;
+    background-color: var(--surface-bg);
     border-radius: 5px;
-    box-shadow: 2px 2px 5px #ccc;
+    box-shadow: 2px 2px 5px var(--shadow-card);
 
     font-size: 15px;
     line-height: 2;
@@ -163,8 +163,8 @@ body {
 }
 
 .series-label-item:hover{
-    background-color: #6e7173;
-    color: #fff;
+    background-color: var(--surface-series-hover);
+    color: var(--text-inverse);
 }
 
 .series-label-item a{
@@ -172,7 +172,7 @@ body {
 }
 
 .series-label-item a:hover{
-    color: #fff;
+    color: var(--text-inverse);
 }
 
 .index-article {
@@ -203,7 +203,7 @@ body {
 
     .content-right {
         width: auto;
-        border-bottom: dotted 1px #ccc;
+        border-bottom: dotted 1px var(--border-strong);
         margin: 0;
         margin-top: 20px;
         padding: 0;
@@ -245,8 +245,8 @@ body {
         justify-content: center;
         margin: 0;
         padding: 0px;
-        background-color: #fff;
-        border-bottom: dotted 1px #ccc;
+        background-color: var(--surface-bg);
+        border-bottom: dotted 1px var(--border-strong);
         /*取消吸顶 */
         position: static !important;
         /* top: 0px; */
@@ -292,7 +292,7 @@ body {
 
     .content-right {
         width: 100%;
-        border-bottom: dotted 1px #ccc;
+        border-bottom: dotted 1px var(--border-strong);
         margin: 0;
         margin-top: 20px;
         padding: 0;
@@ -333,8 +333,8 @@ body {
         justify-content: center;
         margin: 0;
         padding: 0px;
-        background-color: #fff;
-        border-bottom: dotted 1px #ccc;
+        background-color: var(--surface-bg);
+        border-bottom: dotted 1px var(--border-strong);
         /*取消吸顶 */
         position: static !important;
         /* top: 0px; */

@@ -39,7 +39,7 @@
 
 .post-toc .post-toc-title {
     /* border: solid 1px green; */
-    border-bottom: solid 1px #ccc;
+    border-bottom: solid 1px var(--border-strong);
     width: 100%;
     margin: 0 auto;
     font-size: 20px;
@@ -103,10 +103,10 @@
 #TableOfContents li > a:hover,
 #TableOfContents li > a:focus {
     /* padding-left: 19px; */
-    color: #004977;
+    color: var(--text-brand);
     text-decoration: none;
     background-color: transparent;
-    /* border-left: 1px solid #004977; */
+    /* border-left: 1px solid var(--text-brand); */
 }
 
 #TableOfContents li.active > a,
@@ -114,7 +114,7 @@
 #TableOfContents li.active > a:focus {
     /* padding-left: 19px; */
     font-weight: bold;
-    color: #004977;
+    color: var(--text-brand);
     background-color: transparent;
 }
 @media print, screen and (max-width: 1440px) {

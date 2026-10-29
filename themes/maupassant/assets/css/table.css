@@ -17,8 +17,9 @@ table tr th {
     word-wrap: break-word; /* 长单词/URL换行 */
     font-weight: bold;
     padding: 5px 10px;
-    border-bottom: 2px solid #909ba2;
-    background-color: #F0F0F0;
+    border-bottom: 2px solid var(--border-table-head);
+    background-color: var(--surface-table-head);
+    color: var(--text-table-head);
 }
 
 table td {
@@ -27,29 +28,29 @@ table td {
 }
 
 table tr:nth-child(2n) {
-    background: #f7f8f8;
+    background: var(--surface-striped);
 }
 
 table tr {
     border: 0;
-    border-top: 1px solid #CCC;
-    background-color: white;
+    border-top: 1px solid var(--border);
+    background-color: var(--surface-bg);
 }
 
 table tr th,
 table tr td {
     font-size: 1em;
-    border: 1px solid #CCC;
+    border: 1px solid var(--border);
     padding: 0.5em 1em;
     text-align: left;
 }
 
 table tbody tr:hover {
-    background-color: #999;
-    color: #fff;
+    background-color: var(--surface-table-hover);
+    color: var(--text-table-hover);
 }
 table tr th{
-    background-color: #282a36;
+    background-color: var(--surface-table-head);
     text-align: center;
-    color: #FFF;
+    color: var(--text-table-head);
 }

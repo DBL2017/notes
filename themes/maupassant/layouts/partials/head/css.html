@@ -3,7 +3,16 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fancybox/3.5.7/jquery.fancybox.min.css" integrity="sha512-H9jrZiiopUdsLpg94A333EfumgUBpO9MdbxStdeITo+KEIMaNfHNvwyjjDJb+ERPaRS6DpyRlKbvPUasNItRyw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 {{ end }}
 <!-- 代码高亮 -->
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/default.min.css">
+<link id="highlight-light-theme" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/default.min.css" media="(prefers-color-scheme: light)">
+<link id="highlight-dark-theme" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/github-dark.min.css" media="(prefers-color-scheme: dark)">
+<script>
+  (() => {
+    const theme = document.documentElement.dataset.theme;
+    if (theme !== "light" && theme !== "dark") return;
+    document.getElementById("highlight-light-theme").media = theme === "light" ? "all" : "not all";
+    document.getElementById("highlight-dark-theme").media = theme === "dark" ? "all" : "not all";
+  })();
+</script>
 
 <!-- custom css -->
 {{ range .Site.Params.customCSS }}

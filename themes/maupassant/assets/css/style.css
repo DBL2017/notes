@@ -38,7 +38,7 @@ img {
 
 a,
 button.submit {
-    color: #6e7173;
+    color: var(--text-link-muted);
     text-decoration: none;
     -webkit-transition: all 0.1s ease-in;
     -moz-transition: all 0.1s ease-in;
@@ -48,12 +48,13 @@ button.submit {
 
 a:hover,
 a:active {
-    color: #6e7173;
+    color: var(--text-link-hover);
 }
 
 mark {
     padding: 3px 3px 3px 5px;
-    background: #fffdd1;
+    background: var(--surface-highlight);
+    color: var(--text-mark);
 }
 
 pre,
@@ -65,7 +66,7 @@ code {
 
 pre {
     overflow: auto;
-    border: 1px solid #ddd;
+    border: 1px solid var(--border);
     display: block;
 }
 
@@ -84,7 +85,7 @@ blockquote {
     box-sizing: border-box;
     margin: 2.5em 0;
     padding: 0 0 0 50px;
-    color: #555;
+    color: var(--text-secondary);
     border-left: none;
 }
 
@@ -94,7 +95,7 @@ blockquote::before {
     font-family: times;
     font-style: normal;
     font-size: 48px;
-    color: #444;
+    color: var(--text-primary);
     font-weight: bold;
     line-height: 30px;
     margin-left: -50px;
@@ -112,7 +113,7 @@ input[type="url"],
 input[type="password"],
 textarea {
     padding: 6px;
-    border: 1px solid #ddd;
+    border: 1px solid var(--border);
     width: 100%;
     -webkit-box-sizing: border-box;
     -moz-box-sizing: border-box;
@@ -121,7 +122,7 @@ textarea {
 }
 
 input::placeholder {
-    color: #ccc;
+    color: var(--text-placeholder);
 }
 
 button,
@@ -138,8 +139,8 @@ textarea {
 
 .post-content a,
 .comment-content a {
-    color: #0789e0;
-    border-bottom: 1px solid #ddd;
+    color: var(--text-link);
+    border-bottom: 1px solid var(--border);
 }
 
 .post-meta a:hover,
@@ -159,7 +160,7 @@ textarea {
     /* border: solid 1px red; */
     position: relative;
     overflow: hidden;
-    border: 2px solid #888;
+    border: 2px solid var(--border-search);
     border-radius: 5px;
 }
 
@@ -179,20 +180,20 @@ textarea {
     padding: 10px 0;
     width: auto;
     height: 48px;
-    color: #444;
+    color: var(--text-primary);
     background: none;
 }
 
 /* 文档 */
 .post {
     margin: 25px 15px 0px 15px;
-    border-bottom: solid 1px #eee;
+    border-bottom: solid 1px var(--border-subtle);
 }
 
 /* 文档标题 */
 .post-title {
     margin: 0;
-    color: #555;
+    color: var(--text-secondary);
     text-align: left;
     /**font:bold 25px/1.1 "ff-tisa-web-pro", Cambria, "Times New Roman", Georgia, Times, sans-serif;**/
     font-size: 1.8em;
@@ -201,14 +202,14 @@ textarea {
 
 .post-title a,
 .keyword {
-    color: #555;
+    color: var(--text-secondary);
 }
 
 /* 标签 */
 .post-meta {
     padding: 0;
     margin: 9px 0 0;
-    color: #999;
+    color: var(--text-muted);
     text-align: left;
     display: inline-block;
 }
@@ -218,7 +219,7 @@ textarea {
 }
 
 .meta-category a:hover {
-    color: #333;
+    color: var(--text-strong);
     text-decoration: none;
 }
 
@@ -245,8 +246,8 @@ textarea {
 .meta-tags ul a {
     margin-left: 24px;
     padding: 0 10px 0 14px;
-    background: #0089e0;
-    color: #fff;
+    background: var(--accent-tag);
+    color: var(--text-inverse);
     text-decoration: none;
     border-radius: 2px;
 }
@@ -259,7 +260,7 @@ textarea {
     left: -7px;
     width: 0;
     height: 0;
-    border-color: transparent #0089e0 transparent transparent;
+    border-color: transparent var(--accent-tag) transparent transparent;
     border-style: solid;
     border-width: 12px 12px 12px 0;
     transition: all 0.1s ease-in;
@@ -274,59 +275,59 @@ textarea {
     width: 4px;
     height: 4px;
     border-radius: 2px;
-    background: #fff;
-    box-shadow: -1px -1px 2px #004977;
+    background: var(--surface-bg);
+    box-shadow: -1px -1px 2px var(--shadow-tag);
 }
 
 .meta-tags ul a:hover {
-    background: #555;
+    background: var(--accent-tag-hover);
 }
 
 .meta-tags ul a:hover:before {
-    border-color: transparent #555 transparent transparent;
+    border-color: transparent var(--accent-tag-hover) transparent transparent;
 }
 
 /* 渲染文档内容 */
 .post-content {
     font-size: 1em;
     line-height: 1.7;
-    color: #444;
+    color: var(--text-primary);
     padding-top: 27px;
 }
 
 .post-content h2 {
-    color: #a52a2a;
+    color: var(--accent-heading-2);
 }
 
 .post-content h3 {
-    color: #4169e1;
+    color: var(--accent-heading-3);
 }
 
 .post-content h4 {
-    color: #6b8e23;
+    color: var(--accent-heading-4);
 }
 
 .post-content h5 .post-content h6 {
-    color: #d26911;
+    color: var(--accent-warm);
 }
 
 .post-content h2 > a {
-    color: #a52a2a;
+    color: var(--accent-heading-2);
     border: none;
 }
 
 .post-content h3 > a {
-    color: #4169e1;
+    color: var(--accent-heading-3);
     border: none;
 }
 
 .post-content h4 > a {
-    color: #6b8e23;
+    color: var(--accent-heading-4);
     border: none;
 }
 
 .post-content h5 > a .post-content h6 > a {
-    color: #d26911;
+    color: var(--accent-warm);
     border: none;
 }
 
@@ -339,7 +340,7 @@ textarea {
 .post-content h3,
 .post-content h2 {
     margin: 1.4em 0 1.1em;
-    border-bottom: 1px solid #eee;
+    border-bottom: 1px solid var(--border-subtle);
     overflow: hidden;
 }
 
@@ -356,7 +357,7 @@ textarea {
     padding: 0.2em 0.4em;
     margin: 0;
     font-size: 85%;
-    background-color: rgba(27, 31, 35, 0.1);
+    background-color: var(--surface-code-inline);
     border-radius: 3px;
 }
 
@@ -386,13 +387,13 @@ textarea {
     padding: 0.2em 0.4em;
     margin: 0;
     font-size: 85%;
-    background-color: rgba(27, 31, 35, 0.1);
+    background-color: var(--surface-code-inline);
     border-radius: 3px;
 }
 
 .archive-title {
     /* padding-top:20px; */
-    color: #999;
+    color: var(--text-muted);
     font-size: 1em;
 }
 
@@ -427,18 +428,18 @@ textarea {
     height: 25px;
     line-height: 25px;
     padding: 5px 15px;
-    border: 1px solid #ddd;
+    border: 1px solid var(--border);
     border-radius: 3px;
 }
 
 .page-navigator a:hover {
-    background: #f8f8f8;
-    border-bottom-color: #d26911;
+    background: var(--surface-muted);
+    border-bottom-color: var(--accent-warm);
 }
 
 .page-navigator .current a {
-    background: #f8f8f8;
-    border-bottom-color: #d26911;
+    background: var(--surface-muted);
+    border-bottom-color: var(--accent-warm);
 }
 
 /* 评论框 */
@@ -455,11 +456,11 @@ textarea {
 
 .comment-list li {
     padding: 22px 0 12px;
-    border-top: 1px solid #ddd;
+    border-top: 1px solid var(--border);
 }
 
 .comment-list li.comment-level-even {
-    background: #fff;
+    background: var(--surface-comment);
 }
 
 .comment-list li .comment-index {
@@ -473,20 +474,20 @@ textarea {
 }
 
 .comment-meta a {
-    color: #999;
+    color: var(--text-muted);
     font-size: 0.92857em;
 }
 
 .comment-author {
     display: block;
     margin-bottom: 3px;
-    color: #444;
+    color: var(--text-primary);
 }
 
 .comment-author .avatar {
     float: left;
     margin: 1px 10px 0 0;
-    border: 1px solid #ddd;
+    border: 1px solid var(--border);
     padding: 1px;
 }
 
@@ -500,12 +501,12 @@ textarea {
     font-style: normal;
     float: right;
     margin-top: -20px;
-    color: #777;
+    color: var(--text-moderation);
 }
 
 .comment-list .respond {
     margin: 15px 0;
-    border-top: 1px solid #ddd;
+    border-top: 1px solid var(--border);
 }
 
 .comment-body .respond {
@@ -527,7 +528,7 @@ textarea {
 
 #comment-form label {
     display: block;
-    color: #888;
+    color: var(--text-form-label);
     position: absolute;
     margin: 10px 7px;
 }
@@ -535,10 +536,10 @@ textarea {
 #comment-form input {
     padding: 8px 6px;
     height: 36px;
-    border: solid 1px #d4d4d4;
-    background: #fdfdfd;
+    border: solid 1px var(--border-input);
+    background: var(--surface-subtle);
     padding-left: 45px;
-    color: #555;
+    color: var(--text-primary);
 }
 
 button {
@@ -546,19 +547,19 @@ button {
 }
 
 button.submit {
-    border: 1px solid #272727;
+    border: 1px solid var(--surface-button);
     display: block;
     line-height: 32px;
     width: 100%;
     outline: none;
-    color: #fff;
-    background: #272727;
+    color: var(--text-inverse);
+    background: var(--surface-button);
     height: 38px;
 }
 
 button.submit:hover {
-    background: #505050;
-    border-color: #505050;
+    background: var(--surface-button-hover);
+    border-color: var(--surface-button-hover);
 }
 
 textarea.textarea {
@@ -570,10 +571,10 @@ textarea.textarea {
     overflow: auto;
     margin: 0;
     line-height: 1.8;
-    color: #222;
+    color: var(--text-textarea);
     font-size: 14px;
-    background: #fdfdfd !important;
-    color: #555;
+    background: var(--surface-subtle) !important;
+    color: var(--text-textarea);
 }
 
 .widget {
@@ -581,11 +582,11 @@ textarea.textarea {
 }
 
 .widget-title {
-    color: #6e7173;
+    color: var(--text-link-muted);
     line-height: 2.7;
     margin-top: 0;
     font-size: 16px;
-    border-bottom: 1px solid #ddd;
+    border-bottom: 1px solid var(--border);
     display: block;
 }
 
@@ -636,7 +637,7 @@ textarea.textarea {
 }
 
 .post-content a img {
-    background: #fff;
+    background: var(--surface-bg);
     position: relative;
     bottom: -4px;
 }
@@ -645,7 +646,7 @@ textarea.textarea {
 .comment-content hr {
     margin: 2.1em auto;
     width: 200px;
-    border: 1px solid #ccc;
+    border: 1px solid var(--border-strong);
     border-width: 1px 0 0 0;
     position: relative;
 }
@@ -682,7 +683,7 @@ img.alignright {
 .al_mon_list {
     margin-left: 90px;
     margin-top: -2.2em;
-    border-left: 1px solid #ddd;
+    border-left: 1px solid var(--border);
 }
 
 .al_mon_list li {
@@ -702,7 +703,7 @@ img.alignright {
     height: 100%;
     width: 100%;
     /*background:#fff url(img/404.jpg) no-repeat center top;*/
-    background: #fff;
+    background: var(--surface-bg);
     background-size: cover;
     margin: 4em 0 6em 0;
 }
@@ -742,12 +743,12 @@ img.alignright {
     margin-top: 13px;
     display: inline-block;
     padding: 14px 27px 14px 29px;
-    color: #fff;
+    color: var(--text-inverse);
     white-space: nowrap;
     border-radius: 10px;
     text-align: center;
     cursor: pointer;
-    background: #444;
+    background: var(--surface-404-button);
     font-weight: 500;
     line-height: 14px;
     letter-spacing: 1px;
@@ -760,8 +761,8 @@ img.alignright {
 }
 
 .index404:hover {
-    background-color: #000;
-    color: #fff;
+    background-color: var(--surface-404-button-hover);
+    color: var(--text-inverse);
 }
 
 .icon-about {
@@ -771,8 +772,8 @@ img.alignright {
 .icon-about a {
     font-size: 20px;
     margin: 5px;
-    color: #fff;
-    background-color: #000;
+    color: var(--text-icon);
+    background-color: var(--surface-icon);
     border-radius: 100%;
     padding: 6px;
 }
@@ -855,17 +856,17 @@ img.alignright {
 }
 
 #post-donation-button {
-    border: 1px solid #272727;
+    border: 1px solid var(--surface-button);
     line-height: 100%;
     outline: none;
-    background: #fff;
+    background: var(--surface-bg);
     padding: 0.6em 1em;
     margin: 1px;
 }
 
 #post-donation-button:hover {
-    border: 2px solid #0474bb;
-    color: #0474bb;
+    border: 2px solid var(--border-focus);
+    color: var(--border-focus);
     margin: 0;
 }
 
@@ -889,8 +890,8 @@ img.alignright {
 
 /** Comment extra **/
 #comment-submitted {
-    border-top: 1px solid #ddd;
-    background: rgba(245, 245, 245, 1);
+    border-top: 1px solid var(--border);
+    background: var(--surface-comment-submitted);
     padding-bottom: 1px;
     text-align: center;
     display: none;
@@ -930,30 +931,30 @@ img.alignright {
 .readmore a {
     font-size: 14px;
     line-height: 1.7;
-    color: #444;
+    color: var(--text-primary);
     /* margin: -10px 0; */
     padding: 5px 10px;
-    border: 1px solid #ddd;
+    border: 1px solid var(--border);
     border-radius: 5px;
     float: right;
 }
 
 .readmore a:hover {
-    background: #f8f8f8;
-    border-bottom-color: #d26911;
+    background: var(--surface-muted);
+    border-bottom-color: var(--accent-warm);
 }
 
 /* 版权声明 */
 .post-copyright {
     margin: 2em 0 0;
     padding: 0.5em 1em;
-    border-left: 3px solid #ff1700;
-    background-color: #f9f9f9;
+    border-left: 3px solid var(--border-danger);
+    background-color: var(--surface-callout);
     list-style: none;
 }
 
 .post-copyright a {
-    border-bottom: 1px solid #999;
+    border-bottom: 1px solid var(--border-callout-link);
 }
 .utterances {
     max-width: none;
