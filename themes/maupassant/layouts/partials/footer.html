@@ -26,8 +26,7 @@
 
 {{ if .IsPage }}
 <!-- graphviz -->
-{{- if and (or .Params.graphviz.enable (and .Site.Params.graphviz.enable (ne .Params.graphviz.enable false))) (or
-.IsPage .IsHome) -}}
+{{- if and (.Page.Store.Get "hasGraphviz") (or .Params.graphviz.enable (and .Site.Params.graphviz.enable (ne .Params.graphviz.enable false))) -}}
 <script type="text/javascript" src="//cdnjs.cloudflare.com/ajax/libs/viz.js/1.7.1/viz.js"></script>
 <script type="text/javascript">
     (function () {
@@ -54,8 +53,7 @@
 {{- end -}}
 
 <!-- flowchart -->
-{{- if and (or .Params.flowchartDiagrams.enable (and .Site.Params.flowchartDiagrams.enable (ne
-.Params.flowchartDiagrams.enable false))) (or .IsPage .IsHome) -}}
+{{- if and (.Page.Store.Get "hasFlowchart") (or .Params.flowchartDiagrams.enable (and .Site.Params.flowchartDiagrams.enable (ne .Params.flowchartDiagrams.enable false))) -}}
 <script src="//cdnjs.cloudflare.com/ajax/libs/raphael/2.2.8/raphael.min.js" crossorigin="anonymous"></script>
 <script src="//cdnjs.cloudflare.com/ajax/libs/flowchart/1.12.2/flowchart.min.js" crossorigin="anonymous"></script>
 <script>
@@ -85,8 +83,7 @@
 
 <!-- sequence必须要在flow加载之后，否则sequence渲染不成功，原因待分析 -->
 <!-- js-sequence-diagrams -->
-{{- if and (or .Params.sequenceDiagrams.enable (and .Site.Params.sequenceDiagrams.enable (ne
-.Params.sequenceDiagrams.enable false))) (or .IsPage .IsHome) -}}
+{{- if and (.Page.Store.Get "hasSequence") (or .Params.sequenceDiagrams.enable (and .Site.Params.sequenceDiagrams.enable (ne .Params.sequenceDiagrams.enable false))) -}}
 <script src="//cdnjs.cloudflare.com/ajax/libs/snap.svg/0.5.1/snap.svg-min.js" crossorigin="anonymous"></script>
 <script src="//cdnjs.cloudflare.com/ajax/libs/underscore.js/1.9.1/underscore-min.js" crossorigin="anonymous"></script>
 <script src="//cdnjs.cloudflare.com/ajax/libs/js-sequence-diagrams/1.0.6/sequence-diagram-min.js"
@@ -182,19 +179,31 @@
 
 <!-- 代码一键粘贴 -->
 <!-- <script type="text/javascript" src='{{ "/js/clipboard.js" | relURL }}'></script> -->
+{{ if .Page.Store.Get "hasCode" }}
 {{ $securityJS := resources.Get "/js/clipboard.js" | resources.Minify | resources.Fingerprint "sha512" }}
 <script src="{{ $securityJS.RelPermalink }}" integrity="{{ $securityJS.Data.Integrity }}" crossorigin="anonymous"> </script>
+{{ end }}
 
 <!-- 目录滚动监控 -->
+{{ if .Page.Store.Get "hasToc" }}
+{{ $securityJS := resources.Get "/js/gumshoe.min.js" | resources.Minify | resources.Fingerprint "sha512" }}
+<script src="{{ $securityJS.RelPermalink }}" integrity="{{ $securityJS.Data.Integrity }}" crossorigin="anonymous"></script>
 <script>
 	var spy = new Gumshoe('#TableOfContents a', {
 	    nested: true,
 	    nestedClass: 'active'
     });
 </script>
+{{ end }}
 
 <!-- 代码高亮 -->
+{{ if .Page.Store.Get "hasCode" }}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/vim.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/latex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/dos.min.js"></script>
 <script>hljs.highlightAll();</script>
+{{ end }}
 
 {{ $themeJS := resources.Get "/js/theme.js" | resources.Minify | resources.Fingerprint "sha512" }}
 <script src="{{ $themeJS.RelPermalink }}" integrity="{{ $themeJS.Data.Integrity }}" crossorigin="anonymous"></script>

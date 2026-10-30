@@ -1,4 +1,5 @@
 {{ if or .Params.toc (and .Site.Params.toc (ne .Params.toc false)) -}}
+{{ .Page.Store.Set "hasToc" true }}
 <div class="post-toc">
     <h2 class="post-toc-title"><a href="#">目录</a></h2>
     <div class="post-toc-content">

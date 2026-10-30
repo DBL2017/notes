@@ -1,0 +1,10 @@
+{{- .Page.Store.Set "hasCode" true -}}
+{{- if strings.HasPrefix .Type "viz-" -}}
+{{- .Page.Store.Set "hasGraphviz" true -}}
+{{- else if in (slice "flowchart" "flow") .Type -}}
+{{- .Page.Store.Set "hasFlowchart" true -}}
+{{- else if eq .Type "sequence" -}}
+{{- .Page.Store.Set "hasSequence" true -}}
+{{- end -}}
+{{- $result := transform.HighlightCodeBlock . -}}
+{{- $result.Wrapped -}}
