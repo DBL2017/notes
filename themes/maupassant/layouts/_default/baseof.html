@@ -5,14 +5,13 @@
 	<script>
 		(() => {
 			const themeKey = "maupassant-theme-mode";
-			let mode = "system";
+			let mode = "light";
 			try {
 				const savedMode = localStorage.getItem(themeKey);
-				if (["system", "light", "dark"].includes(savedMode)) mode = savedMode;
+				if (["light", "dark"].includes(savedMode)) mode = savedMode;
 			} catch (error) {}
-			const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
 			document.documentElement.dataset.themeMode = mode;
-			document.documentElement.dataset.theme = mode === "system" ? (prefersDark ? "dark" : "light") : mode;
+			document.documentElement.dataset.theme = mode;
 		})();
 	</script>
 	{{block "head" .}}
