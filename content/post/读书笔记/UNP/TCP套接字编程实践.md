@@ -392,12 +392,14 @@ $ ps  -ao pid,ppid,tty,stat,args,wchan
 信号是告知某个进程发生了某个事件的通知，也称为软件中断。
 
 信号可以：
+
 1. 由一个进程发送给另一个进程。
 2. 由内核发送给某个进程。
 
 每个信号都有一个与之关联的处置，可以通过`sigaction`函数来设置一个信号的处置。
 
 有3种信号处置的选择：
+
 1. 设置一个函数，当特定信号发生时该函数就被调用。函数称为信号处理函数，这种行为称为捕获信号。`SIGKILL`和`SIGSTOP`不能被捕获。
 2. 设置信号处置为`SIG_IGN`，用于忽略某个信号。其中`SIGKILL`和`SIGSTOP`不能被忽略。
 3. 设置信号处置为`SIG_DFL`，使用信号的默认处置。个别信号的默认处置是忽略，例如`SIGCHLD`和`SIGURG`。
@@ -409,29 +411,30 @@ $ ps  -ao pid,ppid,tty,stat,args,wchan
 typedef void (*sighandler_t)(int);
 struct sigaction
 {
-	void	 (*sa_handler)(int);
-	void	 (*sa_sigaction)(int, siginfo_t *, void *);
-	sigset_t sa_mask;
-	int	 sa_flags;
-	void	 (*sa_restorer)(void);
+    void (*sa_handler)(int);
+    void (*sa_sigaction)(int, siginfo_t *, void *);
+    sigset_t sa_mask;
+    int sa_flags;
+    void (*sa_restorer)(void);
 };
-int	     sigaction(int signum, const struct sigaction *act, struct sigaction *oldact);
+int sigaction(int signum, const struct sigaction *act, struct sigaction *oldact);
 sighandler_t signal(int signum, sighandler_t handler);
 ```
 
-| 成员             | 含义和作用                                                                                                            |
+| 成员 | 含义和作用 |
 | -------------- | ---------------------------------------------------------------------------------------------------------------- |
-| `sa_handler`   | 简单处理函数，形式为 `void handler(int signum)`。也可设为 `SIG_DFL`（默认处理）或 `SIG_IGN`（忽略信号）。                                     |
+| `sa_handler` | 简单处理函数，形式为 `void handler(int signum)`。也可设为 `SIG_DFL`（默认处理）或 `SIG_IGN`（忽略信号）。 |
 | `sa_sigaction` | 扩展处理函数，形式为 `void handler(int signum, siginfo_t *info, void *ucontext)`，可获取信号来源等额外信息。通常只有设置 `SA_SIGINFO` 标志后才使用它。 |
-| `sa_mask`      | 信号处理函数运行期间额外屏蔽的信号集合。处理函数执行时，触发它的信号通常也会自动屏蔽；处理结束后恢复。                                                              |
-| `sa_flags`     | 配置处理行为的标志，例如 `SA_SIGINFO` 使用扩展处理函数，`SA_RESTART` 尽量让被信号中断的系统调用自动重启。                                               |
-| `sa_restorer`  | 某些系统或 ABI 内部使用的恢复函数指针，属于实现细节；应用程序通常不应设置或直接使用。                                                                    |
+| `sa_mask` | 信号处理函数运行期间额外屏蔽的信号集合。处理函数执行时，触发它的信号通常也会自动屏蔽；处理结束后恢复。 |
+| `sa_flags` | 配置处理行为的标志，例如 `SA_SIGINFO` 使用扩展处理函数，`SA_RESTART` 尽量让被信号中断的系统调用自动重启。 |
+| `sa_restorer` | 某些系统或 ABI 内部使用的恢复函数指针，属于实现细节；应用程序通常不应设置或直接使用。 |
 
 `sa_handler` 和 `sa_sigaction` 是**两种互斥的处理函数形式**，不是同时生效的两个回调。典型用法是设定 `sa_flags`，然后按所选形式赋值。
 
 ### POSIX信号语义
 
 POSIX信号处理规则：
+
 1. 一旦安装了信号处理函数，它便一直安装着。
 2. 在一个信号处理函数运行期间，正被递交的信号是阻塞的。并且，安装处理函数时在传递给`sigaction`函数的`sa_mask`信号集中指定的任何额外信号也被阻塞。如果`sa_mask`设置为空集，则意味着除了被捕获的信号，没有额外信号被阻塞。
 3. 如果一个信号在被阻塞期间产生了一次或多次，那么该信号被解阻塞之后通常只递交一次，也就是说UNIX信号默认是不排队的。
@@ -707,6 +710,7 @@ int main(int argc, char* argv[])
 ```
 
 这个服务器版本解决了3个问题：
+
 1. 当`fork`子进程时，捕获`SIGCHLD`信号。
 2. 当捕获信号时，处理了可能被中断的系统调用
 3. `SIGCHLD`的信号处理函数必须正确编写，使用`waitpid`可以避免留下僵死子进程。
@@ -726,6 +730,7 @@ int main(int argc, char* argv[])
 针对于这种情形，POSIX指出`accept`函数返回-1的同时，`errno`必须是`ECONNABORTED`（“software caused error”，软件引起的连接中止）。
 
 这种情形的验证条件如下：
+
 1. 启动服务器，调用`socket`、`bind`、`listen`，然后在调用`accept`之前休眠一段时间。
 2. 服务器休眠期间，启动客户端，调用`socket`、`connect`，并在`connect`返回之后，设置`SO_LINGER`套接字以产生这个`RST`。
 3. `SO_LINGER`套接字的作用是控制`close()`的行为，决定关闭套接字时未发送数据的处理方式。
