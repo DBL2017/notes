@@ -14,6 +14,12 @@ series:
   - APUE
 series_weight: 25
 description: 本文探索多线程环境下调用fork创建子进程的方式，以及在父进程与子进程之间的数据共享方式。
+topics:
+    - fork
+    - 多线程进程
+    - 子进程创建
+    - 父子进程状态
+    - pthread_atfork
 draft: false
 toc: true
 mathjax: false

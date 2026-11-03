@@ -14,6 +14,12 @@ series:
   - APUE
 series_weight: 1401
 description: 文件锁、fcntl、读写锁、F_SETLK、F_GETLK、F_SETLKW、F_RDLCK、F_WRLCK、F_UNLCK、死锁、TELL_WAIT、锁的继承与释放
+topics:
+    - fcntl
+    - 记录锁
+    - 文件锁
+    - 进程同步
+    - 死锁
 draft: false
 toc: true
 mathjax: false

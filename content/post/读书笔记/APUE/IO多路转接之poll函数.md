@@ -12,6 +12,12 @@ series:
   - APUE
 series_weight: 1404
 description: poll函数是另一种支持I/O多路复用的技术。其和select的区别在于selec是基于事件类型来划分文件描述符，而poll则是针对每个文件描述来指定关注的事件。同时poll函数支持更多的事件类型，以及文件描述符数量仅受系统性能限制。因此poll可以看作是select的一大进步。
+topics:
+    - poll
+    - I/O多路复用
+    - 文件描述符
+    - I/O事件
+    - Unix系统编程
 draft: false
 toc: true
 mathjax: false
