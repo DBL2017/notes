@@ -1,0 +1,23 @@
+{{- $records := slice -}}
+{{- $byPath := dict -}}
+{{- $tagCounts := newScratch -}}
+{{- $excluded := partial "related/terms.html" (dict "values" .Params.relatedrecommendations.excludedterms "name" "relatedRecommendations.excludedTerms") -}}
+{{- range where .RegularPages "Section" "post" -}}
+    {{- if and (not .Draft) (le .PublishDate now) (or .ExpiryDate.IsZero (gt .ExpiryDate now)) -}}
+        {{- $page := . -}}
+        {{- $record := dict "page" . "order" (printf "%s|%s" (lower .Title) .RelPermalink) -}}
+        {{- range $field := slice "topics" "keywords" "series" "tags" -}}
+            {{- $terms := partial "related/terms.html" (dict "values" (index $page.Params $field) "name" (printf "%s: %s" $page.File.Path $field)) -}}
+            {{- if ne $field "topics" -}}
+                {{- $terms = complement $excluded $terms -}}
+            {{- end -}}
+            {{- $record = merge $record (dict $field $terms) -}}
+        {{- end -}}
+        {{- range $record.tags -}}
+            {{- $tagCounts.Set . (add 1 ($tagCounts.Get . | default 0)) -}}
+        {{- end -}}
+        {{- $records = $records | append $record -}}
+        {{- $byPath = merge $byPath (dict .RelPermalink $record) -}}
+    {{- end -}}
+{{- end -}}
+{{- return (dict "records" (sort $records "order") "byPath" $byPath "tagCounts" $tagCounts.Values) -}}

@@ -1,0 +1,22 @@
+{{- $terms := slice -}}
+{{- $values := .values -}}
+{{- if ne $values nil -}}
+    {{- if reflect.IsSlice $values -}}
+        {{- range $values -}}
+            {{- if eq (printf "%T" .) "string" -}}
+                {{- with lower (strings.TrimSpace .) -}}
+                    {{- $terms = $terms | append . -}}
+                {{- end -}}
+            {{- else -}}
+                {{- errorf "Related recommendations: %s must contain only strings" $.name -}}
+            {{- end -}}
+        {{- end -}}
+    {{- else if eq (printf "%T" $values) "string" -}}
+        {{- with lower (strings.TrimSpace $values) -}}
+            {{- $terms = $terms | append . -}}
+        {{- end -}}
+    {{- else -}}
+        {{- errorf "Related recommendations: %s must be a string or a list of strings" .name -}}
+    {{- end -}}
+{{- end -}}
+{{- return (uniq $terms) -}}

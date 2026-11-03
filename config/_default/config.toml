@@ -29,3 +29,16 @@ enableRobotsTXT = false
 ignorefiles = ['content/post/Template', 'content/post/.obsidian', 'content/post/面试']
 
 ignoreLogs = ['warning-goldmark-raw-html']
+
+[related]
+includeNewer = true
+threshold = 80
+toLower = true
+
+[[related.indices]]
+name = "keywords"
+weight = 100
+
+[[related.indices]]
+name = "tags"
+weight = 80

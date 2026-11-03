@@ -20,6 +20,16 @@ customCSS = [
     "style.css"
 ]
 
+[relatedRecommendations]
+enabled = true
+excludedTerms = [
+    "默认", "传输协议", "工具使用", "操作系统", "读书笔记", "编程语言",
+    "数字安全", "数据结构和算法", "数据结构", "食谱料理", "问题排查",
+    "问题列表", "个人随笔", "网络工程师", "网络实验", "网络仿真",
+    "Linux", "Unix", "Ubuntu", "Windows", "Linux命令",
+    "filter", "raw", "input", "output", "主题", "订阅", "认证"
+]
+
 ## 备案信息
 beian = "广电总局"
 
