@@ -11,6 +11,7 @@ tags:
   - 进程通信
 series: [UNP]
 series_weight: 4000
+topics: [TCP, 套接字编程, 客户端服务器, socket API, 并发服务器]
 description: "本文介绍了TCP套接字编程的基本概念和函数，包括socket、connect、bind、listen、accept等函数的使用方法和参数。socket函数用于创建套接字，connect函数用于建立TCP连接，bind函数用于将本地地址与套接字关联，listen函数将套接字转换为被动监听状态，accept函数用于接受连接请求。文章还讨论了fork和exec函数用于创建新进程和替换进程映像，以及close函数用于关闭套接字和终止TCP连接。最后，提供了一个并发服务器的示例代码，展示了如何使用这些函数处理客户端连接。"
 draft: false
 toc: true

@@ -7,6 +7,7 @@ tags:
   - NVIM
 series: 
 series_weight: 0
+topics: [Neovim, Windows, XDG_CONFIG_HOME, 配置文件, 环境变量]
 description: windows下配置neovim，包括默认配置路径init.lua或init.vim，以及插件安装位置等。
 draft: false
 toc: true

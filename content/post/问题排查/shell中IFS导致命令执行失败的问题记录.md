@@ -11,6 +11,7 @@ tags:
 series:
   - 问题列表
 series_weight: 0
+topics: [Shell, IFS, 字段分割, 环境变量, 故障排查]
 description: IFS（Internal Field Separator）是shell中的一个特殊**环境变量**，用于定义字段分隔符，决定了shell在进行单次分割时如何将输入行为拆分为多个字段。排查修改IFS之后导致for循环中执行fw_s_add命令执行失败的问题，原因在于IFS影响到fw_s_add函数内部。
 draft: false
 toc: true

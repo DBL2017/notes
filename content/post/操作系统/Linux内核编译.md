@@ -8,6 +8,7 @@ tags:
   - 内核编译
 series: 
 series_weight: 0
+topics: [Linux内核, 内核编译, Ubuntu, menuconfig, GCC]
 description: Linux内核6.8.9，Linux内核编译，Linux内核编译相关问题解决，基于Ubuntu23.04编译最新版Linux内核（6.8.9）.
 draft: false
 toc: true

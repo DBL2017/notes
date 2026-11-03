@@ -8,6 +8,7 @@ tags:
   - documentclass
 series: [LaTeX]
 series_weight: 3
+topics: [LaTeX, documentclass, 文档类, 排版, 文档结构]
 description: 本文主要介绍了documentclass命令中使用的几个默认文档类，包括article、report以及book。
 draft: false
 toc: true

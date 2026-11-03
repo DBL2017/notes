@@ -5,6 +5,7 @@ categories: [问题排查]
 tags: [Ubuntu24, free]
 series: [问题列表]
 series_weight: 0
+topics: [Linux内存, buff/cache, Page Cache, Buffer Cache, 内存管理]
 description: free命令中buff/cache占满导致虚拟机运行卡顿，通过手动清理缓存或设置缓存清理频率来解决这个问题。
 draft: false
 toc: true

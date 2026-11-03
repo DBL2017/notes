@@ -8,6 +8,7 @@ tags:
   - GLibc
 series: []
 series_weight: 0
+topics: [glibc, Linux, 源码编译, GCC, 编译问题]
 description: Ubuntu24.04-x86_64 gcc-13.2.0 glibc-2.40编译错误记录，
 draft: false
 toc: false

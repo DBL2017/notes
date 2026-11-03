@@ -8,6 +8,7 @@ tags:
   - 防火墙
 series: []
 series_weight: 0
+topics: [iptables, Linux防火墙, 自定义链, 网络过滤, TCP/IP]
 description: iptables中包含默认链、规则，同时也可以创建自定义链，用来对规则进行分类。本文介绍了如何创建、删除自定义链、规则等。
 draft: false
 toc: true

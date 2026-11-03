@@ -3,6 +3,7 @@ title: "变量作用域、存储类型以及extern关键字"
 date: 2021-08-17T22:22:18+08:00
 categories: [编程语言]
 tags: [C语言,作用域,extern]
+topics: [C语言, 变量作用域, 存储类型, extern, 声明与定义]
 description:
 draft: false
 ---

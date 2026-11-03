@@ -8,6 +8,7 @@ tags:
 series:
   - Make
 series_weight: 5
+topics: [GNU Make, Recipe, Shell, Makefile, 构建工具]
 description: 
 draft: false
 toc: true

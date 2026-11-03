@@ -12,6 +12,7 @@ tags:
   - attribute
 series: [内核数据结构]
 series_weight: 0
+topics: [Linux内核, container_of, offsetof, C语言, 数据结构]
 description: container_of宏用于**根据结构体某个成员的地址来获取结构体自身的地址**，获得结构体自身地址之后可以访问该结构其他字段。offsetof宏可以获取结构体中成员相对于结构体的偏移量。pragma pack预定义指令用于限制结构体成员的最大对齐数，结构体的对齐数取决于结构体成员的最大对齐数，结构体成员的对齐数取决于其自身大小和编译器设置的参数。__attribute__((packed))和__attribute__((aligned(n)))仅用于GCC
 draft: false
 toc: true

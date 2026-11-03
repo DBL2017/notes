@@ -3,6 +3,7 @@ title: "vim 使用指南"
 date: 2021-08-06T11:57:50+08:00
 categories: [工具使用]
 tags: [Tool, vim, 编辑器]
+topics: [Vim, 快捷键, 插件管理, Vimscript, 文本编辑]
 description: 
 draft: false
 ---

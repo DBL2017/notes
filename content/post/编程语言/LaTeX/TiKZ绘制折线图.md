@@ -10,6 +10,7 @@ tags:
   - 绘图
 series: [LaTeX, TiKZ]
 series_weight: 5
+topics: [TikZ, LaTeX, PGF, 折线图, 矢量绘图]
 description: "本文介绍了TiKZ宏包在LaTeX中的强大矢量绘图功能，包括基础绘图、高级图形绘制和专业领域支持。提供了一个折线图绘制模板，包括LaTeX代码和数据文件示例。还介绍了Make自动化编译配置，包括编译LaTeX文件和将PDF转换为SVG格式。最后展示了绘制的折线图结果。"
 draft: false
 toc: true

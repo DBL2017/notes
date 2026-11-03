@@ -5,6 +5,7 @@ categories: [传输协议]
 tags: [传输协议, MQTT, KeepAlive, 保活, PINGREQ, PINGRESP, 保持活动时间]
 series: [MQTT]
 series_weight: 8
+topics: [MQTT, KeepAlive, PINGREQ, PINGRESP, 连接管理]
 description:
 draft: false
 toc: true

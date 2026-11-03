@@ -8,6 +8,7 @@ tags:
 series:
   - Make
 series_weight: 3
+topics: [GNU Make, Makefile, 显式规则, 隐含规则, 变量]
 description: 编写Makefile
 draft: false
 toc: true

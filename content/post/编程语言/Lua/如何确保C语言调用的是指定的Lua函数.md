@@ -9,6 +9,7 @@ tags:
   - C调用Lua
 series: [Lua]
 series_weight: 0
+topics: [Lua, C语言, Lua C API, lua_pcall, 栈]
 description: 在一个Lua脚本中，存在两个函数分别是`mainFunction`和`callbackFunction`，其中`callbackFunction`作为参数传递给`mainFunction`，那么在C语言中如何确保`lua_pcall`调用的是`mainFunction`而非`callbackFunction`呢？**调用函数的位置是从栈顶开始，经过指定的参数（第2个参数指定参数个数），然后会找到调用函数位置**
 draft: false
 toc: true

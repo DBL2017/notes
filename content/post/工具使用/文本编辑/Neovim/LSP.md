@@ -3,6 +3,7 @@ title: "LSP"
 date: 2022-11-18T23:30:45+08:00
 categories: [工具使用]
 tags: [NVIM, LSP]
+topics: [Neovim, LSP, 语言服务器, 代码补全, nvim-lspconfig]
 description:
 draft: false
 toc: true

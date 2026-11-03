@@ -7,6 +7,7 @@ tags:
   - OpenWrt
 series: [OpenWrt]
 series_weight: 0000
+topics: [OpenWrt, 固件编译, Feeds, VMware, 路由器]
 description: 本文描述了OpenWrt源码下载、编译过程以及产物，并在VMWare上运行配置IP，并远程连接到OpenWrt系统中。
 draft: false
 toc: true

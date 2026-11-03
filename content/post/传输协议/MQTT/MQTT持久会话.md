@@ -5,6 +5,7 @@ categories: [传输协议]
 tags: [传输协议, MQTT, 会话存在标志, SessionPresent, QoS1, QoS2, 会话状态, 会话信息]
 series: [MQTT]
 series_weight: 6
+topics: [MQTT, 持久会话, 客户端ID, 订阅状态, 消息可靠性]
 description:
 draft: false
 toc: true

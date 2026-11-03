@@ -8,6 +8,7 @@ tags:
   - Lua变量
 series: [Lua]
 series_weight: 300
+topics: [Lua, 动态类型, 数据类型, 变量, 脚本语言]
 description: 
 draft: false
 toc: true

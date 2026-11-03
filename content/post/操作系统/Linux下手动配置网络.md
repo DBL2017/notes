@@ -23,6 +23,7 @@ tags:
 series:
   - 嵌入式系统
 series_weight: 0
+topics: [Linux网络, IP地址, 静态路由, DNS, 网络配置]
 description: 
 draft: false
 toc: true

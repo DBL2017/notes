@@ -8,6 +8,7 @@ tags:
   - Lua环境搭建
 series: [Lua]
 series_weight: 200
+topics: [Lua, 开发环境, 解释器, 交互模式, 脚本运行]
 description: 
 draft: false
 toc: true

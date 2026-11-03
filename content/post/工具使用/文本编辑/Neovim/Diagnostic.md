@@ -10,6 +10,7 @@ tags:
   - Diagnostic
 series: []
 series_weight: 0
+topics: [Neovim, 诊断系统, LSP, Lua API, 编辑器配置]
 description: "本文介绍了Neovim的诊断系统，它提供了一个统一框架来管理来自不同工具的代码问题反馈。诊断系统可以扩展错误处理功能，如quickfix list。诊断信息由诊断提供者产生，需要创建命名空间、设置配置参数、生成诊断信息，并通过API将诊断信息设置到当前buffer。诊断信息包含严重程度、位置、消息等字段。Nvim提供的API分为两类：一类作用于诊断生产者，一类作用于诊断消费者。诊断处理器负责渲染诊断信息，可通过`vim.diagnostic.show()`函数显示给用户。内置处理器包括virtual_text、virtual_lines、signs和underline。自定义处理器可以通过添加到`vim.diagnostic.handlers`表来实现。常用接口包括`vim.diagnostic.config()`、`vim.diagnostic.get()`和`vim.diagnostic.open_float()`，用于配置诊断信息显示、获取诊断信息和在浮动窗口中渲染诊断信息。"
 draft: false
 toc: true

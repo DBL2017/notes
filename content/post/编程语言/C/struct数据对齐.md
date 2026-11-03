@@ -7,6 +7,7 @@ tags:
   - C语言
 series: 
 series_weight: 0
+topics: [C语言, 结构体, 内存对齐, GCC, packed属性]
 description: 结构体对齐，__attribute__((packed))，struct
 draft: false
 toc: true

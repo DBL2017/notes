@@ -15,6 +15,7 @@ tags:
   - 认证
 series: 
 series_weight: 0
+topics: [OpenSSL, RSA, X.509, CA证书, 证书链]
 description: 使用openssl工具以及RSA加密算法生成证书链，其中包含根证书CA、服务器证书server.crt以及客户端证书client.crt。
 draft: false
 toc: true

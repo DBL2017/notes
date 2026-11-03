@@ -5,6 +5,7 @@ categories: [工具使用]
 tags: [Linux命令, uptime, 负载]
 series: [Linux命令]
 series_weight: 0
+topics: [Linux, uptime, 系统负载, 进程, 系统监控]
 description:
 draft: false
 toc: true

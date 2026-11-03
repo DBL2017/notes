@@ -5,6 +5,7 @@ categories: [传输协议]
 tags: [传输协议, MQTT, MQTT主题, 主题, Topic, $SYS, 通配符]
 series: [MQTT]
 series_weight: 4
+topics: [MQTT, 主题过滤, 发布订阅, 通配符, 物联网]
 description:
 draft: false
 toc: true

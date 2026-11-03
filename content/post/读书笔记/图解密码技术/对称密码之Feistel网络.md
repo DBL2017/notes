@@ -5,6 +5,7 @@ categories: [读书笔记]
 tags: [图解密码技术, 密码, 密码学, 密码技术, DES, Feistel, 对称密码]
 series: [图解密码技术]
 series_weight: 2
+topics: [Feistel网络, DES, 对称密码, 轮函数, 分组密码]
 description:
 draft: false
 toc: true

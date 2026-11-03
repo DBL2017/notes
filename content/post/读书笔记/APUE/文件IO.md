@@ -9,12 +9,7 @@ tags:
   - 文件IO
   - Unix环境高级编程
 description: Unix环境下的非缓冲IO
-topics:
-    - 文件I/O
-    - 文件描述符
-    - 非缓冲I/O
-    - read和write
-    - 文件偏移量
+topics: [APUE, 文件I/O, 文件描述符, 系统调用, POSIX]
 draft: false
 toc: true
 series:

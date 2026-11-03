@@ -8,6 +8,7 @@ tags:
   - Feeds
 series: [OpenWrt]
 series_weight: 1000
+topics: [OpenWrt, Feeds, 软件包管理, 软件源, 固件定制]
 description: Feed是OpenWRT中的软件包集合，这些软件包可以使用一个统一的地址来获取。软件包可以分布在远程服务器、版本控制系统、本地文件系统以及其他可以通过feed方法使用单个名称（路径/URL）寻址的位置。这样用户可以不必关心软件包的存储位置，减少软件包与核心代码的耦合。
 draft: false
 toc: true

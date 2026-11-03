@@ -3,6 +3,7 @@ title: "树的基本概念"
 date: 2023-02-02T23:25:15+08:00
 categories: [数据结构和算法]
 tags: [ADT, LeetCode, 数据结构, Tree]
+topics: [树, 树形结构, 根节点, 子树, 数据结构]
 description: 树的定义以及相关概念
 draft: false
 toc: true

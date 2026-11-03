@@ -12,12 +12,7 @@ tags:
 series: [APUE]
 series_weight: 1701
 description: UNIX域套接字主要用于进程间通信IPC，创建UNIX域套接字的方法有两种，分别是socket函数和socketpair函数。UNIX域套接字分为匿名和命名套接字，匿名套接字仅用于具有亲缘关系的进程之间，命名套接字需要和其特定地址绑定，绑定后会系统会创建一个文件，其他进程通过该文件建立连接。
-topics:
-    - UNIX域套接字
-    - 进程间通信
-    - socketpair
-    - 命名套接字
-    - 本地通信
+topics: [APUE, UNIX域套接字, 进程间通信, socket, 文件描述符]
 draft: false
 toc: true
 mathjax: false

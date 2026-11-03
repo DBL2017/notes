@@ -3,6 +3,7 @@ title: "定点数和浮点数"
 date: 2021-09-08T09:54:40+08:00
 categories: [网络工程师]
 tags: [网络工程师, 定点数, 浮点数]
+topics: [定点数, 浮点数, 数值表示, 补码, 计算机组成]
 description: 定点数, 浮点数
 toc: false
 draft: false

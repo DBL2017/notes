@@ -10,6 +10,7 @@ tags:
 series:
   - 问题列表
 series_weight: 0
+topics: [Ubuntu, APT, ESM Apps, 软件包管理, 系统配置]
 description: 
 draft: false
 toc: true

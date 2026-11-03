@@ -11,6 +11,7 @@ tags:
   - WIN11
 series: 
 series_weight: 0
+topics: [NFS, Windows, Linux, 嵌入式开发, 网络文件系统]
 description: 本文通过使用NFS Server工具在WIN11上搭建NFS Server，打通Linux开发环境到嵌入式板子之间的通路，优化Linux服务器与嵌入式板子之间的多次SCP拷贝操作。
 draft: false
 toc: true

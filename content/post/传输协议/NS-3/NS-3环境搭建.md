@@ -9,6 +9,7 @@ tags:
   - NS-3
 series: [网络仿真]
 series_weight: 1
+topics: [NS-3, 网络仿真, C++, 源码编译, 网络实验]
 description: 本文主要参考NS-3的官方安装指引进行编译安装NS-3.44。
 draft: false
 toc: true

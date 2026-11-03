@@ -10,6 +10,7 @@ tags:
 series:
   - 传输协议
 series_weight: 0
+topics: [Modbus TCP, Modbus, C语言, libmodbus, 工业通信]
 description: modbus modbus-tcp，线圈，寄存器，输入寄存器，输出寄存器，功能码
 draft: false
 toc: false

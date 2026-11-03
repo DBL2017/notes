@@ -12,6 +12,7 @@ tags:
 series: 
   - 问题列表
 series_weight: 0
+topics: [Ubuntu, systemd, systemd-networkd, Netplan, 启动优化]
 description: 解决systemd-networkd-wait-online.service导致Ubuntu24.04启动时间过长（超过2min）的问题，问题原因在于systemd-networkd-wait-online.service会在启动时默认检测网络设备，然而此时的网络设备还未连接。
 draft: false
 toc: true

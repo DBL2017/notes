@@ -5,6 +5,7 @@ categories: [问题排查]
 tags: [Docker]
 series: [问题列表]
 series_weight: 0
+topics: [Docker, Linux, systemd, daemon.json, 故障排查]
 description: docker命令无法连接到后台进程：Cannot connect to the Docker daemon at unix:///var/run/docker.sock. Is the docker daemon running? docker配置`/etc/config/daemon.json`中`disable-legacy-registry`导致docker无法启动。
 draft: false
 toc: true

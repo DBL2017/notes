@@ -6,6 +6,7 @@ categories:
 tags: [Samba, 文件共享, 虚拟机]
 series: []
 series_weight: 0
+topics: [Samba, SMB, Windows, Ubuntu, 文件共享]
 description: 本文和网上描述不同的一点主要在于，samba服务器搭建在Windows 10系统上，而非Ubuntu中。通过Ubuntu中配置在/etc/fstab中自动挂载命令或通过systemd脚本，将Windows中的共享文件夹开机自动挂载到Ubuntu系统中，从而实现文件共享。
 draft: false
 toc: true

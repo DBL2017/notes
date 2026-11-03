@@ -14,12 +14,7 @@ series:
   - APUE
 series_weight: 1402
 description: flock锁对dup、open、fork等情况的处理，flock锁的继承与实现，flock锁内核实现解析，所有文件描述符关闭时会自动解除flock锁
-topics:
-    - flock
-    - 文件锁
-    - 文件表项
-    - 锁继承
-    - 进程同步
+topics: [APUE, flock, 文件锁, 文件表项, 进程同步]
 draft: false
 toc: true
 mathjax: false

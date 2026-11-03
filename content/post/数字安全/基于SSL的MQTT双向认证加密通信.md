@@ -14,6 +14,7 @@ tags:
   - 双向通信验证
 series: 
 series_weight: 0
+topics: [MQTT, TLS, 双向认证, Mosquitto, 数字证书]
 description: 
 draft: false
 toc: true

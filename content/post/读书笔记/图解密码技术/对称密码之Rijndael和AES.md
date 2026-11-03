@@ -5,6 +5,7 @@ categories: [读书笔记]
 tags: [图解密码技术, 密码, 密码学, 密码技术, AES, 对称密码]
 series: [图解密码技术]
 series_weight: 3
+topics: [AES, Rijndael, 对称密码, 分组密码, 密码标准]
 description:
 draft: false
 toc: true

@@ -10,6 +10,7 @@ tags:
   - wildcard
 series: [Make]
 series_weight: 6
+topics: [GNU Make, Makefile函数, wildcard, patsubst, 构建工具]
 description: 本文主要记录一些Makefile中使用过的相关函数和常规用法。
 draft: false
 toc: true

@@ -9,6 +9,7 @@ tags:
   - 磁盘分区
 series: []
 series_weight: 0
+topics: [Linux, 磁盘分区, 文件系统, fdisk, 存储管理]
 description: 使用fdisk、parted、e2fsck、resize2fs、mkfs等工具在命令行创建或修改磁盘分区。
 draft: false
 toc: true

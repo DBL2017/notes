@@ -13,6 +13,7 @@ tags:
 series:
   - OpenWrt
 series_weight: 2000
+topics: [OpenWrt, UCI, 统一配置接口, 系统配置, 软件包]
 description: 
 draft: false
 toc: true

@@ -3,6 +3,7 @@ title: "浮点数"
 date: 2021-09-07T20:31:29+08:00
 categories: [网络工程师]
 tags: [网络工程师, 浮点数]
+topics: [浮点数, 二进制小数, IEEE 754, 数值表示, 计算机组成]
 description: 浮点数
 draft: false
 ---

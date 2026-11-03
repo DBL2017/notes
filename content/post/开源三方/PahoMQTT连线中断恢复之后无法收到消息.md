@@ -5,6 +5,7 @@ categories: [开源三方]
 tags: [MQTT, topic, Paho, 连线中断, 订阅, cleansession, automaticReconnect, 会话, 自动重连]
 series: []
 series_weight: 0
+topics: [Paho MQTT, MQTT, 持久会话, 自动重连, 消息订阅]
 description:
 draft: false
 toc: true

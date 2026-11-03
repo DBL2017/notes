@@ -8,6 +8,7 @@ tags:
   - Lua简介
 series: [Lua]
 series_weight: 100
+topics: [Lua, 脚本语言, 嵌入式开发, 虚拟机, 垃圾回收]
 description: 
 draft: false
 toc: true

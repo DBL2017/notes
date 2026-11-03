@@ -3,6 +3,7 @@ title: "线性表"
 date: 2022-11-13T15:39:56+08:00
 categories: [数据结构和算法]
 tags: [线性表, 数据结构, ADT]
+topics: [线性表, 顺序表, 链表, 数据结构, 基本操作]
 description:
 draft: false
 toc: true

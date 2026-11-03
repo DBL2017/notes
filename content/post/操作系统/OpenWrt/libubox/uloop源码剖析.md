@@ -9,6 +9,7 @@ tags:
   - uloop
 series: [OpenWrt]
 series_weight: 4000
+topics: [OpenWrt, libubox, uloop, 事件循环, epoll]
 description: uloop是OpenWrt基础库libubox的核心模块，提供事件驱动功能。其主体框架由uloop_init、uloop_run_timeout和uloop_done三个函数构成，分别完成初始化、事件处理循环和清理工作。uloop支持五大核心功能：文件描述符监控基于epoll实现，通过epoll_wait处理就绪事件；定时器事件在循环中检测超时；子进程管理响应SIGCHLD信号；信号处理通过管道实现；间隔定时器依赖文件描述符机制。
 draft: false
 toc: true

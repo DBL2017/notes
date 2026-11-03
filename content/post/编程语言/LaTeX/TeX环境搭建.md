@@ -5,6 +5,7 @@ categories: [编程语言]
 tags: [LaTeX, 环境搭建, TeX, pdf2svg, TiKZ]
 series: [LaTeX]
 series_weight: 0
+topics: [TeX Live, LaTeX, VSCode, Neovim, 编译环境]
 description: 本文主要介绍了TexLive的安装，以及在VSCode和neovim上配置Latex的编译方式。同时支持将TiKZ绘制的图片转为svg格式。
 draft: false
 toc: true

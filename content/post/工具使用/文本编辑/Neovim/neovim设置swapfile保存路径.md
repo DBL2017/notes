@@ -8,6 +8,7 @@ tags:
   - swapfile
 series: 
 series_weight: 0
+topics: [Neovim, swapfile, Lua, 临时文件, 编辑器配置]
 description: neovim设置缓存文件路径，nvim设置swapfile设置路径
 draft: false
 toc: true

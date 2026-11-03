@@ -12,6 +12,7 @@ tags:
 series:
   - 传输协议
 series_weight: 0
+topics: [DHCPv6, IPv6, 前缀委派, 网络配置, Dibbler]
 description: dibbler-server支持IPv6地址分配、前缀委派等，本文总结了在前缀委派时需要的配置和可能出现的错误。
 draft: false
 toc: true

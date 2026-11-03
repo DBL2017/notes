@@ -5,6 +5,7 @@ categories: [工具使用]
 tags: [NVIM]
 series: []
 series_weight: 0
+topics: [Neovim, Vim, 快捷键, 编辑器配置, 文本编辑]
 description: 本文总结记录一些neovim的使用技巧。包括根据上下文判断是否扩展tab（expandtab）、在已修改的文件位置之间跳转、将选中的字符作为文件名在新标签页打开。
 draft: false
 toc: true

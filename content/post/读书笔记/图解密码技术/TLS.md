@@ -5,6 +5,7 @@ categories: [读书笔记]
 tags: [图解密码技术, SSL, TLS, SSL/TLS, 主密钥, Diffie-Hellman, TLS握手, GCM, 伪随机函数, PRF, Handshake]
 series: [图解密码技术]
 series_weight: 14
+topics: [SSL/TLS, 加密通信, 密码套件, 公钥密码, 对称密码]
 description:
 draft: false
 toc: true

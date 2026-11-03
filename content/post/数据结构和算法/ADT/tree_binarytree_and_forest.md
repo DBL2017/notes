@@ -3,6 +3,7 @@ title: "树、二叉树、森林"
 date: 2023-02-27T23:08:38+08:00
 categories: [数据结构和算法]
 tags: [ADT,树,森林,二叉树]
+topics: [树, 森林, 二叉树, 存储结构, 回溯法]
 description: 树的存储结构，树、二叉树和森林的转换
 draft: false
 toc: true

@@ -3,6 +3,7 @@ title: "网络工程师（二）|数据通信基础"
 date: 2021-09-26T23:12:52+08:00
 categories: [网络工程师]
 tags: [网络工程师, 数据通信, 信道]
+topics: [数据通信, 信道, 模拟通信, 数字通信, 信号传输]
 description:
 draft: false
 ---

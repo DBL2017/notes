@@ -10,6 +10,7 @@ tags:
 series:
   - TCP
 series_weight: 0
+topics: [TCP, MSS, MTU, IP分片, 隧道网络]
 description: 调整TCP参数MSS字段，来设置在TCP层分片而非IP层。当TCP负载大小不超过TCP的MSS字段值但其加上TCP头、IP头之后超过链路层MTU时，就会触发IP层分片。正常TCP的MSS字段值为MTU-IPv4头-TCP头=1500-20-20=1460字节或MTU-IPv6头-TCP头=1500-40-20=1440字节。当时当遇到IPIP协议（例如IPv4 over IPv6），此时TCP的MSS字段如果仍旧为1460或1440字节时，就会触发IP层分片，此时应设置为MTU-IPv6头-IPv4头-TCP头=1500-40-20-20=1420字节。
 draft: false
 toc: true

@@ -18,6 +18,7 @@ tags:
   - POSTROUTING
 series: []
 series_weight: 0
+topics: [iptables, Linux防火墙, 网络层, NAT, 数据包过滤]
 description: 在iptables中，"4表5链"是指filter 表、nat 表、mangle 表、raw 表，以及 INPUT、OUTPUT、FORWARD、PREROUTING、POSTROUTING 链，它们共同作用于数据包的过滤和处理。如果数据包在二层（数据链路层）进行转发，例如通过网桥（bridge）或交换机进行转发，这些数据包不会经过 iptables 的这些链。在iptables规则中，`target`（目标）指定了当数据包匹配规则时应执行的动作。`target`可以是**内置的动作**，也可以是**用户自定义的链**。
 draft: false
 toc: true

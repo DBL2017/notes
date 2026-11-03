@@ -8,6 +8,7 @@ tags:
 series:
   - Make
 series_weight: 2
+topics: [GNU Make, Makefile, 目标文件, 依赖关系, 编译链接]
 description: Makefile简介
 draft: false
 toc: true

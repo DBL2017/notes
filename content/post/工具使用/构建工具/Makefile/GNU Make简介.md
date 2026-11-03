@@ -8,6 +8,7 @@ tags:
 series:
   - Make
 series_weight: 1
+topics: [GNU Make, Makefile, 自动化构建, 依赖管理, 编译工具]
 description: "GNU Make是一个可以自动运行shell命令并帮助执行重复任务的程序。它通常用于将文件转换成其他形式，例如将源代码文件编译成程序或库。\r\r它通过跟踪先决条件和执行命令层次结构来生成目标来实现这一点。"
 draft: false
 toc: false

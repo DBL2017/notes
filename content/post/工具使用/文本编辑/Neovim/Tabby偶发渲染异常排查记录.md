@@ -9,6 +9,7 @@ tags:
   - highlight
 series: []
 series_weight: 0
+topics: [Neovim, Tabby, 高亮组, 启动时序, 插件排查]
 description: Tabby 颜色异常的根因并非 Tokyonight 覆盖了高亮，而是 Tabby 在 VimEnter 阶段与 ColorScheme 存在启动时序竞争，导致偶发错过 ColorScheme 事件而未正确刷新动态高亮组（TabbyHL_xxx），将 Tabby 延迟到 VeryLazy 加载后即可彻底规避该问题。
 draft: false
 toc: true

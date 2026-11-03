@@ -5,6 +5,7 @@ categories: [传输协议]
 tags: [传输协议, MQTT, 保留消息, RetainMessage, 保留标志]
 series: [MQTT]
 series_weight: 7
+topics: [MQTT, 保留消息, 发布订阅, 消息代理, 主题]
 description:
 draft: false
 toc: true

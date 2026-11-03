@@ -8,6 +8,7 @@ tags:
 series:
   - Make
 series_weight: 4
+topics: [GNU Make, Makefile规则, target, prerequisites, recipe]
 description: 编写规则
 draft: false
 toc: true

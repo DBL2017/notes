@@ -15,6 +15,7 @@ tags:
   - CA
 series: 
 series_weight: 0
+topics: [OpenSSL, SM2, 国密算法, X.509, 证书链]
 description: 使用openssl工具并采用国密SM2算法生成证书链，包括根证书CA、二级CA、三级CA、服务端证书server.crt以及客户端证书client.crt。
 draft: false
 toc: true

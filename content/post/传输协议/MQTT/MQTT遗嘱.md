@@ -5,6 +5,7 @@ categories: [传输协议]
 tags: [传输协议, MQTT, 保留消息, 遗嘱, 遗嘱消息, 设备状态]
 series: [MQTT]
 series_weight: 8
+topics: [MQTT, 遗嘱消息, LWT, 异常断线, 客户端状态]
 description:
 draft: false
 toc: true

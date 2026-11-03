@@ -5,6 +5,7 @@ categories: [传输协议]
 tags: [传输协议, MQTT, MQTT客户端, MQTT代理, MQTT连接, CONNECT, CONNACK, CleanSession, WillMessage]
 series: [MQTT]
 series_weight: 2
+topics: [MQTT, 客户端, Broker, TCP/IP, 连接建立]
 description:
 draft: false
 toc: true

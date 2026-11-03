@@ -5,6 +5,7 @@ categories: [读书笔记]
 tags: [CSAPP, IEEE754, 浮点数]
 series: [CSAPP]
 series_weight: 2
+topics: [CSAPP, IEEE 754, 浮点数, 二进制小数, 数值表示]
 description: IEEE754定义的浮点数的详细介绍，以及自己的一些理解
 mathjax: true
 toc: true

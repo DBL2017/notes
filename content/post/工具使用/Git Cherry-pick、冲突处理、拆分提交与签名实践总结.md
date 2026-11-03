@@ -11,6 +11,7 @@ tags:
   - Signed-off-by
 series: []
 series_weight: 0
+topics: [Git, Cherry-pick, 冲突处理, 提交管理, 版本控制]
 description: 本文整理了关于批量 `cherry-pick`、冲突处理、提交拆分、签名补充以及代码历史追踪的常用操作。
 draft: false
 toc: true

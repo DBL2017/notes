@@ -3,6 +3,7 @@ title: "二叉树"
 date: 2023-02-05T21:55:24+08:00
 categories: [数据结构和算法]
 tags: [ADT, 数据结构, LeetCode, 二叉树, 遍历二叉树, 线索二叉树, 最优二叉树, 赫夫曼树]
+topics: [二叉树, 数据结构, 树遍历, 抽象数据类型, 算法]
 description:
 draft: false
 toc: true

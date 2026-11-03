@@ -10,6 +10,7 @@ tags:
   - pane
 series: []
 series_weight: 0
+topics: [tmux, 终端复用, 会话管理, 快捷键, Linux工具]
 description: tmux是一种终端多路复用器：它可以在一个屏幕上创建、访问和控制多个终端。本文目前主要记录了一些tmux使用的快捷键和插件的使用，功能特点在于使用vi mode将内容复制到系统粘贴板，保存和恢复会话等。
 draft: false
 toc: true

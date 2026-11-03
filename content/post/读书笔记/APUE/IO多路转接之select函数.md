@@ -9,12 +9,7 @@ series:
   - APUE
 series_weight: 1403
 description: I/O多路转接主要用于一个进程中同时操作多个文件进行I/O，Linux提供了三个函数分别是select、poll以及epoll。本文主要探索了select函数的用法，以及返回值。比较有意思的一点是，select函数会修改传入的参数的值，不止时传入的超时参数timeout，还包括传入的文件描述符集。而修改之后的文件描述符集和函数返回值两者一起被用来判断是否有文件描述符准备好。
-topics:
-    - select
-    - I/O多路复用
-    - 文件描述符集
-    - I/O就绪
-    - Unix系统编程
+topics: [APUE, select, I/O多路复用, 阻塞I/O, 文件描述符]
 draft: false
 toc: true
 mathjax: false

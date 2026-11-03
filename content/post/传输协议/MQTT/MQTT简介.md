@@ -5,6 +5,7 @@ categories: [传输协议]
 tags: [传输协议, MQTT, MQTT3.1.1, MQTT5, 消息模型, 主题, 订阅, QoS, 持久会话]
 series: [MQTT]
 series_weight: 0
+topics: [MQTT, 物联网, 发布订阅, 消息协议, 轻量协议]
 description:
 draft: false
 toc: true

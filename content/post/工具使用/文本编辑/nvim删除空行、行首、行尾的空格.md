@@ -7,6 +7,7 @@ tags:
   - NVIM
 series: 
 series_weight: 0
+topics: [Vim, Neovim, 空白字符, 正则表达式, 文本编辑]
 description: vim、nvim删除空行、删除行首空格、删除行尾空格。
 draft: false
 toc: true

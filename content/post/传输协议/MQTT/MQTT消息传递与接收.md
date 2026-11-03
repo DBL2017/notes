@@ -5,6 +5,7 @@ categories: [传输协议]
 tags: [传输协议, MQTT, MQTT客户端, MQTT代理, MQTT连接, PUBLISH, SUBSCRIBE, SUBACK, UNSUBSCRIBE, UNSUBACK]
 series: [MQTT]
 series_weight: 3
+topics: [MQTT, PUBLISH, SUBSCRIBE, 报文, 消息传递]
 description:
 draft: false
 toc: true

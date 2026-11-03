@@ -13,12 +13,7 @@ series:
   - APUE
 series_weight: 1400
 description: 系统调用、低速系统调用、非阻塞IO、O_NONBLOCK、fcntl
-topics:
-    - 非阻塞I/O
-    - O_NONBLOCK
-    - fcntl
-    - 低速系统调用
-    - EAGAIN
+topics: [APUE, 非阻塞I/O, 文件描述符, fcntl, I/O多路复用]
 draft: false
 toc: true
 mathjax: false

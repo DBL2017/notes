@@ -8,6 +8,7 @@ tags:
 series:
   - 问题列表
 series_weight: 0
+topics: [Ubuntu, 网络接口命名, udev, GRUB, Netplan]
 description: 本文记录了通过修改/etc/default/grub和70-persistent-net.rules来修改单个或多个网卡名称。
 draft: false
 toc: true

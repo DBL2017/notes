@@ -3,6 +3,7 @@ title: "vim 配置文件"
 date: 2022-02-23T15:33:17+08:00
 categories: [工具使用]
 tags: [vim配置, Tool]
+topics: [Vim, Vimscript, Vundle, 编辑器配置, 插件]
 description:
 draft: false
 toc: false

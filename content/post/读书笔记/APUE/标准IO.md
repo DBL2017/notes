@@ -10,12 +10,7 @@ tags:
   - 标准IO
   - Unix环境高级编程
 description: 标准IO是以流为基本对象的。
-topics:
-    - 标准I/O
-    - 流和FILE对象
-    - I/O缓冲
-    - 流定向
-    - 文件操作
+topics: [APUE, 标准I/O, stdio, 缓冲I/O, FILE]
 draft: false
 toc: true
 series:

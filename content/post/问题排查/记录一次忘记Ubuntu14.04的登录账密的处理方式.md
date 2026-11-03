@@ -11,6 +11,7 @@ tags:
 series:
   - 问题列表
 series_weight: 0
+topics: [Ubuntu, GRUB, Recovery Mode, 密码重置, 虚拟机]
 description: 本文主要记录如何通过GRUB中的Ubuntu Advanced中的recovery mode来重置密码。
 draft: false
 toc: true

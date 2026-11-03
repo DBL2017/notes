@@ -10,6 +10,7 @@ tags:
   - 快捷方式
 series: []
 series_weight: 0
+topics: [Windows Terminal, Windows, 终端配置, 注册表, 效率工具]
 description: "本文介绍了如何配置Windows Terminal以提高使用效率。首先，通过修改注册表，将Windows Terminal添加到右键菜单，并支持定位到当前目录以及以管理员身份打开。其次，提供了一个详细的配置备份示例，包括字体设置、下拉列表等。用户需将示例中的路径和图标替换为个人环境中的相应值。通过这些配置，可以提升Windows Terminal的便捷性和个性化。"
 draft: false
 toc: true

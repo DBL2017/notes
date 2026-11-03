@@ -14,6 +14,7 @@ tags:
 series:
   - MQTT
 series_weight: 5
+topics: [MQTT, QoS, 消息传递, PUBLISH, 消息确认]
 
 description: MQTT的消息服务质量QoS，包含QoS0，QoS1以及QoS2，设计报文有PUBLISH、PUBACK、PUBREC、PUBCOMP等。解释了为什么QoS2会保证消息不重复并确保一次。
 

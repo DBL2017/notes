@@ -9,6 +9,7 @@ tags:
   - PKCS
 series: 
 series_weight: 0
+topics: [PKCS#7, 数据填充, AES, 分组密码, 密码学]
 description: 本文主要介绍与实现AES加密算法中的数据填充规则PKCS#5和PKCS#7
 draft: false
 toc: true

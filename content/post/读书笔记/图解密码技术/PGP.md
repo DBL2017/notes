@@ -5,6 +5,7 @@ categories: [读书笔记]
 tags: [图解密码技术, PGP, OpenGPG, GnuPG, GnuPGv2, gpg2, 密钥对, 信任网, 信任级别, 消息压缩, 数字签名, 加解密, 混合密码系统]
 series: [图解密码技术]
 series_weight: 13
+topics: [PGP, GnuPG, 公钥密码, 数字签名, 信任模型]
 description:
 draft: false
 toc: true

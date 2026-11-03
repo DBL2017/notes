@@ -11,6 +11,7 @@ tags:
 series:
   - 嵌入式系统
 series_weight: 0
+topics: [DNS, Linux, resolv.conf, 域名解析, 网络配置]
 description: "本文介绍了Linux中用于域名解析的配置文件/etc/resolv.conf。该文件包含nameserver、search、sortlist和options四个部分，分别用于指定DNS服务器IP、搜索域列表、IP地址优先顺序和DNS查询机制调整。nameserver按顺序查询DNS，search将域名与搜索域结合形成FQDN，sortlist确定多个IP地址的优先顺序，options包含timeout、ndots、attempt和rotate等参数，用于调整DNS查询的超时时间、完全限定域名条件、轮询次数和负载均衡。配置时应将最可靠的DNS放在顶部，以减少解析延迟。"
 draft: false
 toc: true

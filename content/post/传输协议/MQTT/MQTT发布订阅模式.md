@@ -5,6 +5,7 @@ categories: [传输协议]
 tags: [传输协议, MQTT, Pub/Sub, 发布/订阅, 主题, 订阅]
 series: [MQTT]
 series_weight: 1
+topics: [MQTT, 发布订阅, 消息代理, QoS, 分布式通信]
 description:
 draft: false
 toc: true

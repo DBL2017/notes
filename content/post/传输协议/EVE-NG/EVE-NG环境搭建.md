@@ -8,6 +8,7 @@ tags:
 series:
   - 网络实验
 series_weight: 0
+topics: [EVE-NG, 网络仿真, 虚拟实验室, 网络设备, 网络学习]
 description: EVE-NG （Emulated Virtual Environment - Next Generation）是一款基于B/S架构的多厂商网络仿真平台，主要用于构建虚拟化网络实验环境。
 draft: false
 toc: true

@@ -10,6 +10,7 @@ tags:
   - VMware
 series: []
 series_weight: 0
+topics: [VMware, 桥接网络, 无线网卡, Ubuntu, 虚拟机网络]
 description: Ubuntu24.04虚拟机上使用桥接模式，桥接虚拟机网卡到Win11无线网卡上，然后通过WiFi进行上网。
 draft: false
 toc: true

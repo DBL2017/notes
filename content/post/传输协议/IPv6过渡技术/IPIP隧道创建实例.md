@@ -11,6 +11,7 @@ tags:
 series:
   - IPv6过渡技术
 series_weight: 0
+topics: [IPIP隧道, IPv6, IPv4, 隧道技术, Linux网络]
 description: 本实例中通过在两台通过VMWare NAT DHCP连通的虚拟机之间创建ipip6隧道实现通信。
 draft: false
 toc: true
