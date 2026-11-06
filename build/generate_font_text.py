@@ -42,12 +42,18 @@ def main():
     text_file_count = 0
     for input_file in input_files:
         try:
-            text = input_file.read_text(encoding="utf-8")
+            file_characters = set()
+            with input_file.open(encoding="utf-8-sig") as source:
+                while True:
+                    chunk = source.read(64 * 1024)
+                    if not chunk:
+                        break
+                    file_characters.update(chunk)
         except UnicodeDecodeError:
             print(f"Skipping non-UTF-8 file: {input_file}")
             continue
 
-        characters.update(text)
+        characters.update(file_characters)
         text_file_count += 1
 
     if text_file_count == 0:

@@ -8,7 +8,7 @@
 /* 引入字体css */
 @font-face {
     font-family: "FiraCode";
-    src: url("/fonts/FiraCodeRegularNerdFontComplete.woff2") format("woff2");
+    src: url("/fonts/FiraCodeRegularNerdFontComplete.subset.woff2") format("woff2");
     font-weight: normal;
     font-style: normal;
     font-display: swap;
@@ -23,7 +23,7 @@
 
 @font-face {
     font-family: "JetBrains Mono";
-    src: url("/fonts/JetBrainsMono-Regular.woff2") format("woff2");
+    src: url("/fonts/JetBrainsMono-Regular.subset.woff2") format("woff2");
     font-weight: normal;
     font-style: normal;
     font-display: swap;
