@@ -734,6 +734,9 @@ int main(int argc, char* argv[])
 1. 启动服务器，调用`socket`、`bind`、`listen`，然后在调用`accept`之前休眠一段时间。
 2. 服务器休眠期间，启动客户端，调用`socket`、`connect`，并在`connect`返回之后，设置`SO_LINGER`套接字以产生这个`RST`。
 3. `SO_LINGER`套接字的作用是控制`close()`的行为，决定关闭套接字时未发送数据的处理方式。
+4. 服务器所在系统的内核选择把这个已复位的待接受连接从完成队列移除，并将 `ECONNABORTED` 返回给 `accept()`。（这一点在Ubuntu24.04上未复现，`accept`成功返回，但是在后续`read`阶段报错`str_echo: read error: Connection reset by peer
+`）
+
 
 `SO_LINGER`选项通过`struct linger`结构体配置，如下所示：
 
@@ -748,9 +751,58 @@ struct linger {
 
 | `l_onoff` | `l_linger` | `close()`的行为                                                               |
 | :-------: | :--------: | :------------------------------------------------------------------------- |
-|     0     |    任意    | 默认行为：立即返回，内核在后台继续发送未完成数据，然后正常进行四次挥手                                        |
-|    非0    |     0      | 强制立即关闭（`RST`）：丢弃发送缓冲区所有数据，直接发送`RST`报文终止连接，不进行四次挥手                          |
-|    非0    |     >0     | 逗留关闭：`close()`阻塞等待，直到未发送数据全部达到对端并收到`ACT`或者超过`l_inger`设置的超时时间（超时后转为`RST`关闭） |
+|     0     |     任意     | 默认行为：立即返回，内核在后台继续发送未完成数据，然后正常进行四次挥手                                        |
+|    非0     |     0      | 强制立即关闭（`RST`）：丢弃发送缓冲区所有数据，直接发送`RST`报文终止连接，不进行四次挥手                          |
+|    非0     |     >0     | 逗留关闭：`close()`阻塞等待，直到未发送数据全部达到对端并收到`ACT`或者超过`l_inger`设置的超时时间（超时后转为`RST`关闭） |
+
+`SO_LINGER`设置示例如下：
+
+```c
+int main(int argc, char** argv)
+{
+    int                sockfd;
+    struct sockaddr_in servaddr;
+
+    if (argc != 2)
+    {
+        perror("usage: tcpcli <IPaddresses>");
+        exit(-1);
+    }
+
+    sockfd = socket(AF_INET, SOCK_STREAM, 0);
+    if (sockfd < 0)
+    {
+        perror("socket error");
+        exit(-1);
+    }
+
+    bzero(&servaddr, sizeof(servaddr));
+
+    servaddr.sin_family = AF_INET;
+    servaddr.sin_port   = htons(SERV_PORT);
+    if (inet_pton(AF_INET, argv[1], &servaddr.sin_addr) <= 0)
+    {
+        perror("inet_pton error");
+        exit(-1);
+    }
+
+    if (connect(sockfd, (struct sockaddr*)&servaddr, sizeof(servaddr)) < 0)
+    {
+        perror("connect error");
+        exit(-1);
+    }
+
+    struct linger ling;
+    // 强制立即关闭连接，发送RST，丢弃缓冲区的内容
+    ling.l_onoff  = 1;
+    ling.l_linger = 0;
+    setsockopt(sockfd, SOL_SOCKET, SO_LINGER, &ling, sizeof(ling));
+
+    close(sockfd);
+
+    exit(0);
+}
+```
 
 ### 服务器进程终止
 
