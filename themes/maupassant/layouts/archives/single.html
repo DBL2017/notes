@@ -16,12 +16,11 @@
             </h2>
         </div>
         {{ range $k, $v := $pagebyyear }}
-        <div {{ if eq $k $pagebyyearlen }} style="display: flex; flex-direction:row; border-bottom: none;" {{ else }}
-            style="display: flex; flex-direction:row; border-bottom: solid 1px #EEE;" {{end}}>
-            <div style="padding: 20px 10px; flex: 2;">
+        <div class="archive-year-row{{ if eq $k $pagebyyearlen }} archive-year-row-last{{ end }}">
+            <div class="archive-year">
                 <h2 id="{{ .Key }}"><a href="#{{ .Key }}">{{ .Key }}</a>({{ printf "%.2d" .Len }})</h2>
             </div>
-            <div style="flex:14;">
+            <div class="archive-posts">
                 <ul class="listing">
                     {{ range .Pages }}
                     <li>

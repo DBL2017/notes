@@ -921,6 +921,35 @@ img.alignright {
     padding-right: 0.7em;
 }
 
+.archive-year-row {
+    display: flex;
+    flex-direction: row;
+    border-bottom: solid 1px #EEE;
+}
+
+.archive-year-row-last {
+    border-bottom: none;
+}
+
+.archive-year {
+    padding: 20px 10px;
+    flex: 2;
+}
+
+.archive-posts {
+    flex: 14;
+}
+
+@media print, screen and (max-width: 859px) {
+    .archive-year-row {
+        flex-direction: column;
+    }
+
+    .archive-year {
+        padding-bottom: 0;
+    }
+}
+
 /* for archive page ends*/
 
 /* read more*/
