@@ -12,7 +12,7 @@ tags:
 topics: [WSL, Ubuntu26, Copilot, NVM, Nodejs, npm, PYENV]
 series: []
 series_weight: 0
-description: 本文是一份在 Windows 系统上通过 WSL 2 搭建 Ubuntu 26.04 开发环境的完整操作指南，涵盖 Windows 端 WSL 命令、发行版安装、宿主机文件互访，以及软件源、终端语言、Node.js（NVM）、Copilot、Docker、pyenv Python 3.12 等环境配置与验证方法。
+description: 本文是一份在 Windows 系统上通过 WSL 2 搭建 Ubuntu 26.04 开发环境的完整操作指南，涵盖 Windows 端 WSL 命令、Ubuntu 26.04 安装导入导出、宿主机文件互访，以及软件源、终端语言、Node.js（NVM）、Copilot、Docker、pyenv Python 3.12 等环境配置与验证方法。
 draft: false
 toc: true
 mathjax: false
@@ -53,7 +53,7 @@ WSL 2 使用 Windows 虚拟化平台。较新的 VMware Workstation 通常可与
 
 #### 旧电脑：导出发行版
 
-```powershell
+```sh
 wsl --list --verbose
 wsl --shutdown
 wsl --export Ubuntu-26.04 E:\Ubuntu-26.04.tar
@@ -65,14 +65,14 @@ wsl --export Ubuntu-26.04 E:\Ubuntu-26.04.tar
 
 先确保 WSL 已安装并更新，然后运行：
 
-```powershell
+```sh
 wsl --update
 wsl --import Ubuntu-26.04 D:\WSL\Ubuntu-26.04 E:\Ubuntu-26.04.tar --version 2
 ```
 
 第一个路径是安装位置，第二个路径是复制过来的归档文件。导入后启动：
 
-```powershell
+```sh
 wsl -d Ubuntu-26.04
 ```
 
@@ -85,7 +85,7 @@ default=你的用户名
 
 然后在 PowerShell 中重启该发行版：
 
-```powershell
+```sh
 wsl --terminate Ubuntu-26.04
 wsl -d Ubuntu-26.04
 ```
@@ -96,7 +96,7 @@ wsl -d Ubuntu-26.04
 
 在管理员身份运行的 PowerShell 或命令提示符中执行：
 
-```powershell
+```sh
 wsl --list --online
 mkdir D:\APP\WSL\Ubuntu26.04
 wsl --set-default-version 2
@@ -105,7 +105,7 @@ wsl --install --distribution Ubuntu-26.04 --location "D:\APP\WSL\Ubuntu26.04"
 
 按提示重启电脑。首次启动 Ubuntu：
 
-```powershell
+```sh
 wsl -d Ubuntu-26.04
 ```
 
@@ -176,7 +176,7 @@ sudo update-locale LANG=en_US.UTF-8
 
 退出 WSL 后，在 Windows PowerShell 中重启发行版：
 
-```powershell
+```sh
 wsl --terminate Ubuntu-26.04
 wsl -d Ubuntu-26.04
 ```
