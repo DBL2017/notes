@@ -20,7 +20,7 @@ hiddenFromHomePage: false
 stickyHomePage: false
 ---
 
-本文是一份在 Windows 系统上通过 WSL 2 搭建 Ubuntu 26.04 开发环境的完整操作指南，涵盖 Windows 端 WSL 命令、发行版安装、宿主机文件互访，以及软件源、终端语言、Node.js（NVM）、Copilot、Docker、pyenv Python 3.12 等环境配置与验证方法。
+本文是一份在 Windows 系统上通过 WSL 2 搭建 Ubuntu 26.04 开发环境的完整操作指南，涵盖 Windows 端 WSL 命令、Ubuntu 26.04 安装导入导出、宿主机文件互访，以及软件源、终端语言、Node.js（NVM）、Copilot、Docker、pyenv Python 3.12 等环境配置与验证方法。
 <!--more-->
 
 ## WSL的使用方法
