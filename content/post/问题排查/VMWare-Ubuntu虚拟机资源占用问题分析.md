@@ -127,10 +127,12 @@ Minimum memoryswap limit should be larger than memory limit
 
 #### 正确配置
 
+```sh
 docker update \  
     --memory 8g \  
     --memory-swap 8g \  
     ubuntu14.04_be400v1
+```
 
 执行成功。
 
