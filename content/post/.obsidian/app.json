@@ -1,4 +1,8 @@
 {
   "readableLineLength": false,
-  "showLineNumber": true
+  "showLineNumber": true,
+  "alwaysUpdateLinks": true,
+  "useMarkdownLinks": true,
+  "attachmentFolderPath": "./",
+  "promptDelete": false
 }
