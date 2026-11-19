@@ -129,6 +129,22 @@ cd /mnt/d/blduan/Desktop
 
 建议通过 `\\wsl.localhost\...` 访问 Linux 文件，不要直接用 Windows 工具修改 WSL 的 `ext4.vhdx` 虚拟磁盘。
 
+### 移除PATH环境变量中的Windows内容
+
+在`/etc/wsl.conf`中添加如下配置
+
+```conf
+[interop]
+appendWindowsPath=false
+```
+
+然后使用如下命令重启
+
+```sh
+wsl --terminate Ubuntu-26.04
+wsl -d Ubuntu-26.04
+```
+
 ## Ubuntu26.04的环境设置
 
 ### 软件源设置
