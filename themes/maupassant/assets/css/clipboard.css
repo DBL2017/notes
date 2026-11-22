@@ -4,7 +4,7 @@
 }
 
 .copy-code-button {
-    color: var(--text-inverse);
+    color: var(--text-primary);
     background-color: var(--surface-copy-control);
     border: none;
     border-radius: 6px;
@@ -20,7 +20,7 @@
 }
 
 .copy-code-button > svg {
-    fill: var(--text-inverse);
+    fill: var(--text-primary);
 }
 
 .copy-code-button:hover,

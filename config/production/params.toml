@@ -13,7 +13,6 @@ enable = false
 enable = false
 repo = "your github repo" ##换成自己得
 issueTerm = "pathname"
-theme = "github-light"
 
 ## 配置valine评论
 [valine]

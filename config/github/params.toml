@@ -13,7 +13,6 @@ enable = false
 enable = true
 repo = "DBL2017/DBL2017.github.io" ##换成自己得
 issueTerm = "title"
-theme = "github-light"
 
 ## 配置valine评论
 [valine]

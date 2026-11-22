@@ -7,12 +7,44 @@
 
 <!-- utteranc -->
 {{ if .Site.Params.utteranc.enable }}
-<div class="post bg-white">
-    <script src="https://utteranc.es/client.js" repo="{{ .Site.Params.utteranc.repo }}"
-        issue-term="{{ .Site.Params.utteranc.issueTerm }}" theme="{{ .Site.Params.utteranc.theme }}"
-        crossorigin="anonymous" async>
-        </script>
+<div class="post bg-white" id="utterances-comments"
+    data-repo="{{ .Site.Params.utteranc.repo }}"
+    data-issue-term="{{ .Site.Params.utteranc.issueTerm }}">
 </div>
+<script>
+    (() => {
+        const comments = document.getElementById("utterances-comments");
+        const getTheme = () =>
+            document.documentElement.dataset.theme === "dark" ? "github-dark" : "github-light";
+        const updateTheme = () => {
+            const frame = comments.querySelector("iframe.utterances-frame");
+            if (frame && frame.contentWindow) {
+                frame.contentWindow.postMessage(
+                    { type: "set-theme", theme: getTheme() },
+                    "https://utteranc.es"
+                );
+            }
+        };
+        const observer = new MutationObserver(() => {
+            const frame = comments.querySelector("iframe.utterances-frame");
+            if (!frame) return;
+            frame.addEventListener("load", updateTheme, { once: true });
+            updateTheme();
+            observer.disconnect();
+        });
+        observer.observe(comments, { childList: true, subtree: true });
+        window.addEventListener("themechange", updateTheme);
+
+        const script = document.createElement("script");
+        script.src = "https://utteranc.es/client.js";
+        script.setAttribute("repo", comments.dataset.repo);
+        script.setAttribute("issue-term", comments.dataset.issueTerm);
+        script.setAttribute("theme", getTheme());
+        script.crossOrigin = "anonymous";
+        script.async = true;
+        comments.appendChild(script);
+    })();
+</script>
 {{ end }}
 {{ if .Site.Params.valine.enable }}
 <div class="post bg-white">
