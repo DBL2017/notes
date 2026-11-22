@@ -30,11 +30,11 @@ mathjax: false
 hiddenFromHomePage: false
 stickyHomePage: false
 ---
-本文以 TCP Echo 客户端与服务器为例，系统讲解套接字编程中的启动、连接、正常终止、异常终止及异常恢复过程。
+本文以`TCP Echo`客户端与服务器为例，系统讲解套接字编程中的启动、连接、正常终止、异常终止及异常恢复过程。
 
-内容涵盖三路握手、四次挥手、TIME_WAIT、SIGCHLD 与僵死进程、wait/waitpid 的差异，以及 EINTR、ECONNABORTED、EPIPE、ETIMEDOUT 和 ECONNRESET 等错误处理。
+内容涵盖三路握手、四次挥手、`TIME_WAIT`、`SIGCHLD` 与僵死进程、`wait/waitpid` 的差异，以及 `EINTR`、`ECONNABORTED`、`EPIPE`、`ETIMEDOUT` 和 `ECONNRESET` 等错误处理。
 
-同时分析服务器终止、RST、SIGPIPE、主机崩溃或重启等网络边界条件，并说明 select、SO_KEEPALIVE、SO_LINGER 等机制的作用。通过实际命令、进程状态和代码示例，文章总结了可靠多进程服务器与客户端应具备的信号处理、系统调用重试和套接字异常处理能力。
+同时分析服务器终止、`RST`、`SIGPIPE`、主机崩溃或重启等网络边界条件，并说明 `select`、`SO_KEEPALIVE`、`SO_LINGER` 等机制的作用。通过实际命令、进程状态和代码示例，文章总结了可靠多进程服务器与客户端应具备的信号处理、系统调用重试和套接字异常处理能力。
 <!--more-->
 
 ## 服务器正常启动和关闭
