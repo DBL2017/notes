@@ -4,5 +4,10 @@
   "alwaysUpdateLinks": true,
   "useMarkdownLinks": true,
   "attachmentFolderPath": "./",
-  "promptDelete": false
+  "promptDelete": false,
+  "settingsPopoutWindow": true,
+  "strictLineBreaks": true,
+  "propertiesInDocument": "source",
+  "useTab": false,
+  "vimMode": false
 }

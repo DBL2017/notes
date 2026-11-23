@@ -91,6 +91,28 @@
       ],
       "env": [],
       "enabled": false
+    },
+    "bob-acp": {
+      "id": "bob-acp",
+      "displayName": "IBM Bob",
+      "apiKeySecretId": "",
+      "command": "bob",
+      "args": [
+        "acp"
+      ],
+      "env": [],
+      "enabled": true
+    },
+    "antigravity-cli": {
+      "id": "antigravity-cli",
+      "displayName": "Antigravity CLI",
+      "apiKeySecretId": "",
+      "command": "agy",
+      "args": [
+        "acp"
+      ],
+      "env": [],
+      "enabled": true
     }
   },
   "customAgents": [
@@ -134,7 +156,7 @@
   },
   "windowsWslMode": false,
   "sendMessageShortcut": "enter",
-  "chatViewLocation": "right-tab",
+  "chatViewLocation": "right-split",
   "displaySettings": {
     "autoCollapseDiffs": false,
     "diffCollapseThreshold": 10,
@@ -145,6 +167,46 @@
   },
   "savedSessions": [
     {
+      "sessionId": "03a69f2a-9ea2-4b23-9963-03daf3211665",
+      "agentId": "copilot_acp",
+      "cwd": "E:\\notes\\content\\post",
+      "title": "wsl ubuntu26.04中的PATH环境变量中存在Windows下的系统PATH，其中有...",
+      "createdAt": "2026-11-19T01:40:39.726Z",
+      "updatedAt": "2026-11-19T01:40:39.729Z"
+    },
+    {
+      "sessionId": "f145573b-efb4-45d4-bf2b-9a5560cc20d4",
+      "agentId": "copilot_acp",
+      "cwd": "E:\\notes\\content\\post",
+      "title": "这个文档中会通过openwrt给仅主机网卡分配IP，此时会给宿主机上的VM NAT1网卡分配IP吗",
+      "createdAt": "2026-11-19T03:18:01.601Z",
+      "updatedAt": "2026-11-19T03:46:18.991Z"
+    },
+    {
+      "sessionId": "1d81dff9-81d1-46b0-a22d-116c23959e10",
+      "agentId": "copilot_acp",
+      "cwd": "E:\\notes\\content\\post",
+      "title": "在github上添加了SSH Key，但是还是无法下载自己的private仓库，报错信息如下:...",
+      "createdAt": "2026-11-18T01:06:07.166Z",
+      "updatedAt": "2026-11-19T07:01:22.795Z"
+    },
+    {
+      "sessionId": "1c2f2624-b1f1-430c-a880-381518fe515a",
+      "agentId": "copilot_acp",
+      "cwd": "E:\\notes\\content\\post",
+      "title": "我在WSL Ubuntu26.04中使用tmux，发现当切换到另一个tmux window时原...",
+      "createdAt": "2026-11-17T12:35:43.224Z",
+      "updatedAt": "2026-11-17T12:37:05.009Z"
+    },
+    {
+      "sessionId": "190528e3-0df1-466a-846c-a1aa267d4c47",
+      "agentId": "copilot_acp",
+      "cwd": "E:\\notes\\content\\post",
+      "title": "hello",
+      "createdAt": "2026-11-16T08:21:17.436Z",
+      "updatedAt": "2026-11-17T12:15:16.875Z"
+    },
+    {
       "sessionId": "4d170f4f-021e-4646-ab19-137049a72671",
       "agentId": "copilot_acp",
       "cwd": "D:\\blduan\\Desktop\\notes_master\\content\\post",
@@ -153,9 +215,16 @@
       "updatedAt": "2026-11-13T15:26:05.293Z"
     }
   ],
-  "lastUsedModels": {},
+  "lastUsedModels": {
+    "copilot_acp": "gpt-6-luna"
+  },
   "lastUsedModes": {},
-  "lastUsedConfigOptions": {},
+  "lastUsedConfigOptions": {
+    "copilot_acp": {
+      "reasoning_effort": "max",
+      "allow_all": "on"
+    }
+  },
   "sessionHistoryFilters": {
     "currentVaultOnly": true,
     "hideNonLocal": false
