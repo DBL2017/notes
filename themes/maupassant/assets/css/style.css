@@ -29,6 +29,15 @@
     font-display: swap;
 }
 
+@font-face {
+    font-family: "LXGWWenKaiMono-Medium";
+    src: url("/fonts/LXGWWenKaiMono-Medium.subset.ttf") format("truetype");
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+
 img {
     width: auto;
     height: auto;
@@ -59,7 +68,7 @@ mark {
 
 pre,
 code {
-    font-family: FiraCode, "Courier New", monospace;
+    font-family: "JetBrains Mono", "FiraCode", "Courier New", "LXGWWenKaiMono-Medium", "HYShuFang_65W", monospace;
     border-radius: 5px;
     font-size: 13px;
 }
@@ -196,6 +205,7 @@ textarea {
     color: var(--text-secondary);
     text-align: left;
     /**font:bold 25px/1.1 "ff-tisa-web-pro", Cambria, "Times New Roman", Georgia, Times, sans-serif;**/
+    font-family: "JetBrains Mono", "FiraCode", "HYShuFang_65W", "LXGWWenKaiMono-Medium";
     font-size: 1.8em;
     font-weight: bold;
 }
@@ -296,18 +306,22 @@ textarea {
 }
 
 .post-content h2 {
+    font-family: "JetBrains Mono", "FiraCode", "HYShuFang_65W", "LXGWWenKaiMono-Medium";
     color: var(--accent-heading-2);
 }
 
 .post-content h3 {
+    font-family: "JetBrains Mono", "FiraCode", "HYShuFang_65W", "LXGWWenKaiMono-Medium";
     color: var(--accent-heading-3);
 }
 
 .post-content h4 {
+    font-family: "JetBrains Mono", "FiraCode", "HYShuFang_65W", "LXGWWenKaiMono-Medium";
     color: var(--accent-heading-4);
 }
 
 .post-content h5 .post-content h6 {
+    font-family: "JetBrains Mono", "FiraCode", "HYShuFang_65W", "LXGWWenKaiMono-Medium";
     color: var(--accent-warm);
 }
 
