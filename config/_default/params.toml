@@ -7,7 +7,7 @@ fancybox = true                                                 # 图片点击�
 echart = false                                                  # 是否支持统计图
 
 # 全局开关，你也可以在每一篇内容的 front matter 中针对单篇内容关闭或开启某些功能
-toc = true # 是否开启目录
+toc = true # 目录开关；文章中的 toc 可以使用 false、true 或 2-6 指定显示到的标题级别
 customCSS = [
     "theme.css",
     "badge.css",

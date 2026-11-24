@@ -1,9 +1,33 @@
-{{ if or .Params.toc (and .Site.Params.toc (ne .Params.toc false)) -}}
-{{ .Page.Store.Set "hasToc" true }}
+{{- $tocEnabled := false -}}
+{{- $tocDepth := 6 -}}
+{{- if isset .Params "toc" -}}
+    {{- $tocValue := printf "%v" .Params.toc -}}
+    {{- if eq $tocValue "false" -}}
+        {{- $tocEnabled = false -}}
+    {{- else -}}
+        {{- $tocEnabled = true -}}
+        {{- if eq $tocValue "2" -}}
+            {{- $tocDepth = 2 -}}
+        {{- else if eq $tocValue "3" -}}
+            {{- $tocDepth = 3 -}}
+        {{- else if eq $tocValue "4" -}}
+            {{- $tocDepth = 4 -}}
+        {{- else if eq $tocValue "5" -}}
+            {{- $tocDepth = 5 -}}
+        {{- else -}}
+            {{- $tocDepth = 6 -}}
+        {{- end -}}
+    {{- end -}}
+{{- else if .Site.Params.toc -}}
+    {{- $tocEnabled = true -}}
+{{- end -}}
+
+{{- if $tocEnabled -}}
+{{- .Page.Store.Set "hasToc" true -}}
 <div class="post-toc">
     <h2 class="post-toc-title"><a href="#">目录</a></h2>
     <div class="post-toc-content">
-        {{.TableOfContents}}
+        {{- .Fragments.ToHTML 2 $tocDepth false -}}
     </div>
 </div>
 {{- end }}

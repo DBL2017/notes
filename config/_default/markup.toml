@@ -16,7 +16,7 @@ tabWidth = 4
 
 # 配置目录层级
 [tableOfContents]
-endLevel = 4
+endLevel = 6
 ordered = false
 startLevel = 2
 
