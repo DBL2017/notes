@@ -18,14 +18,14 @@ stickyHomePage: true
 
 ## 快捷键
 
-| 快捷键  | 说明                                              |
+| 快捷键 | 说明 |
 | :--: | ----------------------------------------------- |
-| `[[` | 跳到光标**前面**的一个函数开始位置。如果光标在函数内部，则跳到当前**函数开始位置**。  |
-| `][` | 跳到光标**后面**的一个函数结尾位置。如果光标在函数内部，则跳到当前**函数结尾位置**。  |
+| `[[` | 跳到光标**前面**的一个函数开始位置。如果光标在函数内部，则跳到当前**函数开始位置**。 |
+| `][` | 跳到光标**后面**的一个函数结尾位置。如果光标在函数内部，则跳到当前**函数结尾位置**。 |
 | `]]` | 跳到光标**后面**的一个函数开始位置。如果光标在函数内部，则跳到**下一个函数开始位置**。 |
 | `[]` | 跳到光标**前面**的一个函数结尾位置。如果光标在函数内部，则跳到**上一个函数结尾位置**。 |
-| `[{` | 跳到光标**前面**的代码体开始位置。如果光标在大括号内部，则跳到当前大括号开始位置。     |
-| `]}` | 跳到光标**后面**的代码体结束位置。如果光标在大括号内部，则跳到当前大括号结束位置。     |
+| `[{` | 跳到光标**前面**的代码体开始位置。如果光标在大括号内部，则跳到当前大括号开始位置。 |
+| `]}` | 跳到光标**后面**的代码体结束位置。如果光标在大括号内部，则跳到当前大括号结束位置。 |
 
 ## 根据上下文判断是否扩展tab
 
@@ -34,33 +34,33 @@ stickyHomePage: true
 ```lua
 local autocmd = vim.api.nvim_create_autocmd
 autocmd("InsertEnter", {
-	pattern = "*",
-	callback = function()
-		local line_num = vim.fn.line(".")
-		-- 行数不能超出文件起始和终止位置
-		local start_line = math.max(1, line_num - 10)
-		local end_line = math.min(vim.fn.line("$"), line_num + 10)
-		local tab_count = 0
-		local space_count = 0
+    pattern = "*",
+    callback = function()
+        local line_num = vim.fn.line(".")
+        -- 行数不能超出文件起始和终止位置
+        local start_line = math.max(1, line_num - 10)
+        local end_line = math.min(vim.fn.line("$"), line_num + 10)
+        local tab_count = 0
+        local space_count = 0
 
-		for i = start_line, end_line do
-			if i ~= line_num then
-				local line = vim.fn.getline(i)
-				if line:match("^\t") then
-					tab_count = tab_count + 1
-				elseif line:match("^ ") then
-					space_count = space_count + 1
-				end
-			end
-		end
+        for i = start_line, end_line do
+            if i ~= line_num then
+                local line = vim.fn.getline(i)
+                if line:match("^\t") then
+                    tab_count = tab_count + 1
+                elseif line:match("^ ") then
+                    space_count = space_count + 1
+                end
+            end
+        end
 
-		print("tab_count:"..tostring(tab_count).."space_count:"..tostring(space_count))
-		if tab_count > space_count then
-			vim.bo.expandtab = false
-		else
-			vim.bo.expandtab = true
-		end
-	end,
+        print("tab_count:" .. tostring(tab_count) .. "space_count:" .. tostring(space_count))
+        if tab_count > space_count then
+            vim.bo.expandtab = false
+        else
+            vim.bo.expandtab = true
+        end
+    end,
 })
 ```
 
@@ -74,40 +74,40 @@ autocmd("InsertEnter", {
 
 ```lua
 use({
-	"lewis6991/gitsigns.nvim",
-	config = function()
-		require("gitsigns").setup({
-			current_line_blame = true,
-			on_attach = function(bufnr)
-				local gs = package.loaded.gitsigns
-				local function map(mode, l, r, opts)
-					opts = opts or {}
-					opts.buffer = bufnr
-					vim.keymap.set(mode, l, r, opts)
-				end
-				-- Navigation
-				map("n", "]c", function()
-					if vim.wo.diff then
-						return "]c"
-					end
-					vim.schedule(function()
-						gs.next_hunk()
-					end)
-					return "<Ignore>"
-				end, { expr = true })
+    "lewis6991/gitsigns.nvim",
+    config = function()
+        require("gitsigns").setup({
+            current_line_blame = true,
+            on_attach = function(bufnr)
+                local gs = package.loaded.gitsigns
+                local function map(mode, l, r, opts)
+                    opts = opts or {}
+                    opts.buffer = bufnr
+                    vim.keymap.set(mode, l, r, opts)
+                end
+                -- Navigation
+                map("n", "]c", function()
+                    if vim.wo.diff then
+                        return "]c"
+                    end
+                    vim.schedule(function()
+                        gs.next_hunk()
+                    end)
+                    return "<Ignore>"
+                end, { expr = true })
 
-				map("n", "[c", function()
-					if vim.wo.diff then
-						return "[c"
-					end
-					vim.schedule(function()
-						gs.prev_hunk()
-					end)
-					return "<Ignore>"
-				end, { expr = true })
-			end,
-		})
-	end,
+                map("n", "[c", function()
+                    if vim.wo.diff then
+                        return "[c"
+                    end
+                    vim.schedule(function()
+                        gs.prev_hunk()
+                    end)
+                    return "<Ignore>"
+                end, { expr = true })
+            end,
+        })
+    end,
 })
 ```
 
@@ -121,27 +121,27 @@ use({
 ```lua
 -- 将单行内选中的字符串当作文件打开
 local function get_visual_selection()
-	-- 获取当前选中的文本
-	local start_pos = vim.fn.getpos("'<")
-	local end_pos = vim.fn.getpos("'>")
-	local line = vim.fn.getline(start_pos[2])
-	if start_pos[2] ~= end_pos[2] then
-		vim.notify("Selection spans multiple lines, please select within a single line.")
-		return nil
-	end
-	return string.sub(line, start_pos[3], end_pos[3])
+    -- 获取当前选中的文本
+    local start_pos = vim.fn.getpos("'<")
+    local end_pos = vim.fn.getpos("'>")
+    local line = vim.fn.getline(start_pos[2])
+    if start_pos[2] ~= end_pos[2] then
+        vim.notify("Selection spans multiple lines, please select within a single line.")
+        return nil
+    end
+    return string.sub(line, start_pos[3], end_pos[3])
 end
 function open_selected_file()
-	local file = get_visual_selection() ~= nil and get_visual_selection() or ""
-	vim.cmd("tabnew " .. file)
+    local file = get_visual_selection() ~= nil and get_visual_selection() or ""
+    vim.cmd("tabnew " .. file)
 
-	-- 检查文件是否存在并可读
-	-- if vim.fn.filereadable(file) == 1 then
-	-- 	vim.cmd("vnew " .. file)
-	-- 	vim.cmd("tabnew " .. file)
-	-- else
-	-- 	vim.notify("File not found: " .. file)
-	-- end
+    -- 检查文件是否存在并可读
+    -- if vim.fn.filereadable(file) == 1 then
+    --  vim.cmd("vnew " .. file)
+    --  vim.cmd("tabnew " .. file)
+    -- else
+    --  vim.notify("File not found: " .. file)
+    -- end
 end
 -- 将函数映射到快捷键 <leader>gf
 map("v", "<leader>of", ":lua open_selected_file() <CR>", { noremap = true, silent = true })
