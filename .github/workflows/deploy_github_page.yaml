@@ -1,90 +1,86 @@
 name: deploy_github_page
-
 on:
-    push:
-    # workflow_dispatch:
-    # schedule:
-    #     # Runs everyday at 8:00 AM
-    #     - cron: "0 0 * * *"
-
+  push:
+  # workflow_dispatch:
+  # schedule:
+  #     # Runs everyday at 8:00 AM
+  #     - cron: "0 0 * * *"
 jobs:
-    build:
-        runs-on: ubuntu-latest
-        steps:
-            - name: Checkout
-              uses: actions/checkout@v2
-              with:
-                  submodules: true
-                  fetch-depth: 0
-
-            - name: Setup Hugo
-              uses: peaceiris/actions-hugo@v2
-              with:
-                  hugo-version: "latest"
-                  extended: true
-
-            - name: Setup Python
-              uses: actions/setup-python@v5
-              with:
-                  python-version: "3.x"
-
-            - name: Install font subset dependencies
-              run: python -m pip install fonttools brotli
-
-            - name: Build Web
-              run: hugo --environment=github --minify
-
-            - name: Generate and subset font
-              run: |
-                  python build/generate_font_text.py \
-                    --input-dir public \
-                    --output font_text.txt
-                  pyftsubset themes/maupassant/static/fonts/HYShuFang_65W.woff2 \
-                    --output-file=public/fonts/HYShuFang_65W.subset.woff2 \
-                    --flavor=woff2 \
-                    --text-file=font_text.txt \
-                    --layout-features="*" \
-                    --notdef-glyph \
-                    --notdef-outline \
-                    --recommended-glyphs
-                  python build/generate_font_text.py \
-                    --input-dir public \
-                    --output font_text.txt
-                  pyftsubset themes/maupassant/static/fonts/FiraCodeRegularNerdFontComplete.woff2 \
-                    --output-file=public/fonts/FiraCodeRegularNerdFontComplete.subset.woff2 \
-                    --flavor=woff2 \
-                    --text-file=font_text.txt \
-                    --layout-features="*" \
-                    --notdef-glyph \
-                    --notdef-outline \
-                    --recommended-glyphs
-                  python build/generate_font_text.py \
-                    --input-dir public \
-                    --output font_text.txt
-                  pyftsubset themes/maupassant/static/fonts/JetBrainsMono-Regular.woff2 \
-                    --output-file=public/fonts/JetBrainsMono-Regular.subset.woff2 \
-                    --flavor=woff2 \
-                    --text-file=font_text.txt \
-                    --layout-features="*" \
-                    --notdef-glyph \
-                    --notdef-outline \
-                    --recommended-glyphs
-                  python build/generate_font_text.py \
-                    --input-dir public \
-                    --output font_text.txt
-                  pyftsubset themes/maupassant/static/fonts/LXGWWenKaiMono-Medium.ttf \
-                    --output-file=public/fonts/LXGWWenKaiMono-Medium.subset.ttf \
-                    --text-file=font_text.txt \
-                    --layout-features="*" \
-                    --notdef-glyph \
-                    --notdef-outline \
-                    --recommended-glyphs
-
-            - name: Deploy Web
-              uses: peaceiris/actions-gh-pages@v3
-              with:
-                  PERSONAL_TOKEN: ${{ secrets.PERSONAL_TOKEN }}
-                  EXTERNAL_REPOSITORY: DBL2017/DBL2017.github.io
-                  PUBLISH_BRANCH: main
-                  PUBLISH_DIR: ./public
-                  commit_message: ${{ github.event.head_commit.message }}
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      # - `actions/checkout`：使用 GitHub 官方的仓库检出 Action
+      # - `@v2`：使用该 Action 的 v2 版本
+      # - `with`：传递给 Action 的参数
+      # - `run`：直接执行系统命令，与 `uses` 不同
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          submodules: true
+          fetch-depth: 0
+      - name: Setup Hugo
+        uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: "latest"
+          extended: true
+      - name: Setup Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.x"
+      - name: Install font subset dependencies
+        run: python -m pip install fonttools brotli
+      - name: Build Web
+        run: hugo --environment=github --minify
+      - name: Generate and subset font
+        run: |
+          python build/generate_font_text.py \
+            --input-dir public \
+            --output font_text.txt
+          pyftsubset themes/maupassant/static/fonts/HYShuFang_65W.woff2 \
+            --output-file=public/fonts/HYShuFang_65W.subset.woff2 \
+            --flavor=woff2 \
+            --text-file=font_text.txt \
+            --layout-features="*" \
+            --notdef-glyph \
+            --notdef-outline \
+            --recommended-glyphs
+          python build/generate_font_text.py \
+            --input-dir public \
+            --output font_text.txt
+          pyftsubset themes/maupassant/static/fonts/FiraCodeRegularNerdFontComplete.woff2 \
+            --output-file=public/fonts/FiraCodeRegularNerdFontComplete.subset.woff2 \
+            --flavor=woff2 \
+            --text-file=font_text.txt \
+            --layout-features="*" \
+            --notdef-glyph \
+            --notdef-outline \
+            --recommended-glyphs
+          python build/generate_font_text.py \
+            --input-dir public \
+            --output font_text.txt
+          pyftsubset themes/maupassant/static/fonts/JetBrainsMono-Regular.woff2 \
+            --output-file=public/fonts/JetBrainsMono-Regular.subset.woff2 \
+            --flavor=woff2 \
+            --text-file=font_text.txt \
+            --layout-features="*" \
+            --notdef-glyph \
+            --notdef-outline \
+            --recommended-glyphs
+          python build/generate_font_text.py \
+            --input-dir public \
+            --output font_text.txt
+          pyftsubset themes/maupassant/static/fonts/LXGWWenKaiMono-Medium.ttf \
+            --output-file=public/fonts/LXGWWenKaiMono-Medium.subset.ttf \
+            --text-file=font_text.txt \
+            --layout-features="*" \
+            --notdef-glyph \
+            --notdef-outline \
+            --recommended-glyphs
+      - name: Deploy Web
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          PERSONAL_TOKEN: ${{ secrets.PERSONAL_TOKEN }}
+          EXTERNAL_REPOSITORY: DBL2017/DBL2017.github.io
+          PUBLISH_BRANCH: main
+          PUBLISH_DIR: ./public
+          commit_message: ${{ github.event.head_commit.message }}
