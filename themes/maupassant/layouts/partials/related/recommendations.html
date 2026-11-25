@@ -1,0 +1,39 @@
+{{- /* 文章页和搜索索引共用此计算，确保两处推荐结果使用相同规则。 */ -}}
+{{- $site := .site -}}
+{{- $page := .page -}}
+{{- $related := slice -}}
+{{- if $site.Params.relatedrecommendations.enabled -}}
+    {{- $data := partialCached "related/data.html" $site $site.Language.Lang -}}
+    {{- with index $data.byPath $page.RelPermalink -}}
+        {{- $current := . -}}
+        {{- $seen := slice $current.page.RelPermalink -}}
+        {{- $ranked := slice -}}
+        {{- range $data.records -}}
+            {{- if not (in $seen .page.RelPermalink) -}}
+                {{- $topics := intersect $current.topics .topics -}}
+                {{- $keywords := intersect $current.keywords .keywords -}}
+                {{- $series := intersect $current.series .series -}}
+                {{- $tags := intersect $current.tags .tags -}}
+                {{- if or (len $topics) (len $keywords) (len $series) (len $tags) -}}
+                    {{- /* 主题、关键词、系列分别计 120/100/80 分；每个共同标签加 80 除以该标签覆盖的文章数。 */ -}}
+                    {{- $score := float (add (mul 120 (len $topics)) (mul 100 (len $keywords)) (mul 80 (len $series))) -}}
+                    {{- range $tags -}}
+                        {{- $score = add $score (div 80.0 (index $data.tagCounts .)) -}}
+                    {{- end -}}
+                    {{- $ranked = $ranked | append (dict "page" .page "score" $score) -}}
+                {{- end -}}
+            {{- end -}}
+        {{- end -}}
+        {{- $rankedRelated := slice -}}
+        {{- range sort $ranked "score" "desc" -}}
+            {{- if not (in $seen .page.RelPermalink) -}}
+                {{- $rankedRelated = $rankedRelated | append .page -}}
+                {{- $seen = $seen | append .page.RelPermalink -}}
+            {{- end -}}
+        {{- end -}}
+        {{- $related = first 5 $rankedRelated -}}
+    {{- end -}}
+{{- else -}}
+    {{- $related = first 5 ($site.RegularPages.Related $page) -}}
+{{- end -}}
+{{- return $related -}}

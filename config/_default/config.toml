@@ -42,3 +42,17 @@ weight = 100
 [[related.indices]]
 name = "tags"
 weight = 80
+
+# outputFormats是原生支持配置，Related是自定义输出格式
+[outputFormats.Related]
+# 自定义 Related 输出格式：搜索框需要按匹配文章查询相关文章，但浏览器不能运行 Hugo 模板。
+# 构建时由 layouts/index.related.json 预先计算并输出每篇文章对应的关联文章，供搜索脚本读取。
+mediaType = "application/json" # 将输出标记为 JSON，便于浏览器按 JSON 解析。
+baseName = "related"           # 输出文件名为 related.json。
+isPlainText = true             # 将内容作为纯文本格式输出，适用于 JSON。
+notAlternative = true          # 不将该格式列为 HTML 页面的替代格式。
+
+[outputs]
+# 在首页构建任务中同时生成普通网页、RSS 和 Related 格式。
+# Related 在此处引用上面定义的自定义格式；配合 index.related.json 模板生成根目录下的 related.json。
+home = ["HTML", "RSS", "Related"]

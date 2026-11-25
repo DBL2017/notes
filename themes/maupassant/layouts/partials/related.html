@@ -1,37 +1,7 @@
 {{ $related := slice }}
 {{ if and .IsPage (eq .Section "post") }}
-    {{ if .Site.Params.relatedrecommendations.enabled }}
-        {{ $data := partialCached "related/data.html" .Site .Site.Language.Lang }}
-        {{ with index $data.byPath .RelPermalink }}
-            {{ $current := . }}
-            {{ $seen := slice $current.page.RelPermalink }}
-            {{ $ranked := slice }}
-            {{ range $data.records }}
-                {{ if not (in $seen .page.RelPermalink) }}
-                    {{ $topics := intersect $current.topics .topics }}
-                    {{ $keywords := intersect $current.keywords .keywords }}
-                    {{ $series := intersect $current.series .series }}
-                    {{ $tags := intersect $current.tags .tags }}
-                    {{ if or (len $topics) (len $keywords) (len $series) (len $tags) }}
-                        {{ $score := float (add (mul 120 (len $topics)) (mul 100 (len $keywords)) (mul 80 (len $series))) }}
-                        {{ range $tags }}
-                            {{ $score = add $score (div 80.0 (index $data.tagCounts .)) }}
-                        {{ end }}
-                        {{ $ranked = $ranked | append (dict "page" .page "score" $score) }}
-                    {{ end }}
-                {{ end }}
-            {{ end }}
-            {{ range sort $ranked "score" "desc" }}
-                {{ if not (in $seen .page.RelPermalink) }}
-                    {{ $related = $related | append .page }}
-                    {{ $seen = $seen | append .page.RelPermalink }}
-                {{ end }}
-            {{ end }}
-            {{ $related = first 5 $related }}
-        {{ end }}
-    {{ else }}
-        {{ $related = .Site.RegularPages.Related . | first 5 }}
-    {{ end }}
+    {{/* 文章页与搜索索引共用同一套关联计算，确保推荐排序一致。 */}}
+    {{ $related = partial "related/recommendations.html" (dict "site" .Site "page" .) }}
 {{ end }}
 {{ with $related }}
 <div class="post-archive">

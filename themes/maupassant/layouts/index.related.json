@@ -1,0 +1,13 @@
+{{- /* 生成搜索框使用的静态关联索引；每篇文章记录其 URL、标题和按关联得分排序的文章 URL。 */ -}}
+{{- $data := partialCached "related/data.html" .Site .Site.Language.Lang -}}
+{{- $articles := slice -}}
+{{- range $data.records -}}
+    {{- $page := .page -}}
+    {{- $related := partial "related/recommendations.html" (dict "site" $.Site "page" $page) -}}
+    {{- $urls := slice -}}
+    {{- range $related -}}
+        {{- $urls = $urls | append .Permalink -}}
+    {{- end -}}
+    {{- $articles = $articles | append (dict "url" $page.Permalink "title" $page.Title "related" $urls) -}}
+{{- end -}}
+{{- jsonify (dict "articles" $articles) -}}

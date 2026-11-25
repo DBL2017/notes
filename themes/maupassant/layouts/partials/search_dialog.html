@@ -1,8 +1,10 @@
+{{/* 搜索框用 RSS 索引匹配标题，再用 JSON 索引查询预先计算的相关文章。 */}}
 <dialog
     class="search-dialog"
     id="search-dialog"
     aria-label="搜索"
     data-index-url='{{ "index.xml" | absURL }}'
+    data-related-url='{{ "related.json" | absURL }}'
 >
     <div class="search-dialog__content">
         <form

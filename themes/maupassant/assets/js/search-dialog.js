@@ -23,6 +23,8 @@
     let ignoreSidebarFocus = false;
     let articles = null;
     let articlesRequest = null;
+    let relatedArticles = null;
+    let relatedArticlesRequest = null;
     let suggestionUpdate = 0;
     const maxSuggestions = 6;
 
@@ -94,6 +96,58 @@
         return articlesRequest;
     }
 
+    async function loadRelatedArticles() {
+        if (relatedArticles) return relatedArticles;
+        if (!relatedArticlesRequest) {
+            // 按文章绝对 URL 建立索引；构建阶段生成的关联数据只需加载一次。
+            relatedArticlesRequest = fetch(dialog.dataset.relatedUrl)
+                .then((response) => {
+                    if (!response.ok)
+                        throw new Error(
+                            `Related article request failed: ${response.status}`,
+                        );
+                    return response.json();
+                })
+                .then((data) => {
+                    if (!Array.isArray(data.articles))
+                        throw new Error("Related article index is invalid");
+
+                    relatedArticles = new Map();
+                    data.articles.forEach((article) => {
+                        if (
+                            typeof article.title !== "string" ||
+                            !article.title.trim() ||
+                            typeof article.url !== "string" ||
+                            !Array.isArray(article.related)
+                        )
+                            return;
+
+                        try {
+                            const url = new URL(
+                                article.url,
+                                window.location.href,
+                            );
+                            if (!["http:", "https:"].includes(url.protocol))
+                                return;
+                            relatedArticles.set(url.href, {
+                                title: article.title,
+                                related: article.related,
+                            });
+                        } catch {
+                            return;
+                        }
+                    });
+
+                    return relatedArticles;
+                })
+                .catch((error) => {
+                    relatedArticlesRequest = null;
+                    throw error;
+                });
+        }
+        return relatedArticlesRequest;
+    }
+
     async function updateSuggestions() {
         const updateId = ++suggestionUpdate;
         const query = input.value.trim().toLocaleLowerCase();
@@ -121,26 +175,66 @@
 
         if (updateId !== suggestionUpdate) return;
 
-        const matches = (
-            query
-                ? availableArticles
-                      .filter((article) =>
-                          article.title.toLocaleLowerCase().includes(query),
-                      )
-                      .sort((a, b) => {
-                          const aStartsWithQuery = a.title
-                              .toLocaleLowerCase()
-                              .startsWith(query);
-                          const bStartsWithQuery = b.title
-                              .toLocaleLowerCase()
-                              .startsWith(query);
-                          return (
-                              Number(bStartsWithQuery) -
-                                  Number(aStartsWithQuery) || b.date - a.date
-                          );
-                      })
-                : availableArticles
-        ).slice(0, maxSuggestions);
+        const titleMatches = availableArticles
+            .filter((article) =>
+                article.title.toLocaleLowerCase().includes(query),
+            )
+            .sort((a, b) => {
+                const aStartsWithQuery = a.title
+                    .toLocaleLowerCase()
+                    .startsWith(query);
+                const bStartsWithQuery = b.title
+                    .toLocaleLowerCase()
+                    .startsWith(query);
+                return (
+                    Number(bStartsWithQuery) - Number(aStartsWithQuery) ||
+                    b.date - a.date
+                );
+            });
+
+        let matches = titleMatches.slice(0, maxSuggestions);
+        let relatedLoadFailed = false;
+        if (titleMatches.length > 0) {
+            try {
+                const relatedIndex = await loadRelatedArticles();
+                if (updateId !== suggestionUpdate) return;
+
+                // 使用标题匹配排名第一的文章作为关联起点；没有关联项时保留标题匹配结果。
+                const seedRecommendations = relatedIndex.get(
+                    titleMatches[0].href,
+                );
+                if (seedRecommendations?.related.length) {
+                    const seen = new Set([titleMatches[0].href]);
+                    const recommendations = seedRecommendations.related
+                        .map((url) => {
+                            try {
+                                return new URL(url, titleMatches[0].href).href;
+                            } catch {
+                                return "";
+                            }
+                        })
+                        .filter((url) => {
+                            if (!url || seen.has(url) || !relatedIndex.has(url))
+                                return false;
+                            seen.add(url);
+                            return true;
+                        })
+                        .map((url) => ({
+                            title: relatedIndex.get(url).title,
+                            href: url,
+                        }));
+                    if (recommendations.length)
+                        matches = [titleMatches[0], ...recommendations].slice(
+                            0,
+                            maxSuggestions,
+                        );
+                }
+            } catch (error) {
+                if (updateId !== suggestionUpdate) return;
+                console.error("无法加载相关文章建议：", error);
+                relatedLoadFailed = true;
+            }
+        }
 
         if (matches.length === 0) {
             setSuggestionStatus(
@@ -164,7 +258,11 @@
         suggestions.append(fragment);
         suggestions.hidden = false;
         input.setAttribute("aria-expanded", "true");
-        setSuggestionStatus("");
+        setSuggestionStatus(
+            relatedLoadFailed
+                ? "相关文章建议暂时无法加载，显示标题匹配结果。"
+                : "",
+        );
     }
 
     function openDialog(initialQuery = "") {
