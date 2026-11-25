@@ -33,21 +33,36 @@ stickyHomePage: false
 最后，文档针对下游 Fork 仓库与上游仓库发生冲突或 Pull Request 冲突的情况，给出了添加远程源、切换分支、执行 rebase、解决冲突、继续变基和谨慎强制推送的完整步骤，并说明了 --force-with-lease 能在覆盖远端分支前检查提交是否被他人更新。
 <!--more-->
 
+## config
+
+1. 查看行尾符（`LF/CRLF`）：`git config --global --get core.autocrlf`
+2. 设置行尾符：`git config --global core.autocrlf input`
+
+行尾符常见配置：
+
+| 配置 | 提交到仓库 | 检出到本地 |
+| ------: | :---: | :------------- |
+| `true` | `LF` | Windows是`CRLF`，Linux是`LF` |
+| `input` | `LF` | `LF` |
+| `false` | 不转换 | 不转换 |
+
+## commit
+
+1. 修改提交账户名：`git commit --amend --author=<email> --no-edit`
+2. 在当前提交信息中添加`Signed-off-by: xxx`：`git commit --amend --no-edit -s`
+3. 对当前提交进行GPG签名：`git commit --amend --no-edit -S`
+
 ## patch
 
-将某次commit生成patch：`git format-patch -1 <commit> -o patches`
-
-将多次commit生成patch：`git format-patch <commit-id1>..<commit-id2> -o patches`
-
-指定某次commit中的指定目录：`git format-patch -1 <commit> -- src/`
-
-1. `-1` 表示只生成一次 commit 的补丁。
-2. `<commit>` 可以是提交哈希、分支名、标签名或 `HEAD` 等引用。
-3. `A..B` 表示生成 `B` 可达但 `A` 不可达的提交；即包含新增到 `B` 的提交，不包含 `A`。
-4. `-o patches` 表示将补丁保存到 `patches/` 目录。
-5. `-- src/` 表示只包含 `src/` 路径的变化；`--` 用于分隔提交参数与路径参数。
-
-生成当前提交相对于上一个提交的补丁：
+1. 将某次commit生成patch：`git format-patch -1 <commit> -o patches`
+2. 将多次commit生成patch：`git format-patch <commit-id1>..<commit-id2> -o patches`，其中包含`<commit-id1>`不包含`<commit-id2>`
+3. 将某次commit中的指定目录打包成patch：`git format-patch -1 <commit> -- src/`
+    1. `-1` 表示只生成一次 commit 的补丁。
+    2. `<commit>` 可以是提交哈希、分支名、标签名或 `HEAD` 等引用。
+    3. `A..B` 表示生成 `B` 可达但 `A` 不可达的提交；即包含新增到 `B` 的提交，不包含 `A`。
+    4. `-o patches` 表示将补丁保存到 `patches/` 目录。
+    5. `-- src/` 表示只包含 `src/` 路径的变化；`--` 用于分隔提交参数与路径参数。
+4. 生成当前提交相对于上一个提交的补丁：
 
 ```sh
 git format-patch -1 HEAD -o patches
@@ -55,13 +70,10 @@ git format-patch -1 HEAD -o patches
 
 ### 打patch
 
-检查patch是否可用：`git apply --check <xxx.patch>`
-
-批量打patch（不包含commit）：`git apply patches/*.patch`
-
-上面的打patch会将patch应用到工作区，`git apply --cached`会将patch应用到暂存区。
-
-批量打patch（包含commit）：`git am patches/*.patch`
+1. 检查patch是否可用：`git apply --check <xxx.patch>`
+2. 批量应用patch（不包含commit）：`git apply patches/*.patch`，会应用到工作区，丢失`commit`信息.
+3. `git apply --cached`会将patch应用到暂存区
+4. 批量打patch（包含commit）：`git am patches/*.patch`
 
 发生冲突时可以：
 
@@ -82,6 +94,16 @@ git am --abort
 ```sh
 git am -3 patches/*.patch
 ```
+
+## rebase
+
+### 批量提交执行
+
+`git rebase -i --exec "<command>"`
+
+1. 对近20个提交重新生成commit sha：`git rebase -i --exec "git commit --amend --no-edit" HEAD~20`
+2. 对近20个提交进行签名：`git rebase -i --exec "git commit --amend --no-edit -S" HEAD~20`
+3. 对近20个提交修改Author：`git rebase -i --exec "git commit --amend --no-edit --author=<email>" HEAD~20`
 
 ## clean
 
@@ -127,6 +149,8 @@ git clean -ffdx
 
 ## log
 
+### 搜索与查找
+
 在Git中，你可以使用`git log`命令结合`--grep`选项来查找提交记录中的特定字符串。
 
 ```sh
@@ -154,6 +178,10 @@ git log --grep="bugfix" --grep="登录" --all-match
 ```
 
 以单行的形式显示提交记录：`git log --oneline`。
+
+### 查看日志
+
+以指定格式获取两个提交之间的所有提交：`git log --pretty=format:"%h %ad %an | %s" --abbrev=9 --date=short c575344d6..HEAD`
 
 ## stash
 
