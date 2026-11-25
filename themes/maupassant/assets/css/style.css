@@ -8,7 +8,8 @@
 /* 引入字体css */
 @font-face {
     font-family: "FiraCode";
-    src: url("/fonts/FiraCodeRegularNerdFontComplete.subset.woff2") format("woff2");
+    src: url("/fonts/FiraCodeRegularNerdFontComplete.subset.woff2")
+        format("woff2");
     font-weight: normal;
     font-style: normal;
     font-display: swap;
@@ -36,7 +37,6 @@
     font-style: normal;
     font-display: swap;
 }
-
 
 img {
     width: auto;
@@ -68,7 +68,9 @@ mark {
 
 pre,
 code {
-    font-family: "JetBrains Mono", "FiraCode", "Courier New", "LXGWWenKaiMono-Medium", "HYShuFang_65W", monospace;
+    font-family:
+        "JetBrains Mono", "FiraCode", "Courier New", "LXGWWenKaiMono-Medium",
+        "HYShuFang_65W", monospace;
     border-radius: 5px;
     font-size: 13px;
 }
@@ -165,32 +167,71 @@ textarea {
 }
 
 #form-search {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
     width: 65%;
-    /* border: solid 1px red; */
-    position: relative;
     overflow: hidden;
     border: 2px solid var(--border-search);
     border-radius: 5px;
 }
 
 #form-search input {
-    /* border: solid 1px red; */
-    padding: 1em 2em 0.5em 1em;
+    min-width: 0;
+    border: 0;
+    padding: 0.7em 0.85em;
+    color: var(--text-primary);
+    background: transparent;
     line-height: 1.2;
 }
 
-#form-search button {
-    position: absolute;
-    top: 0;
-    right: 20px;
-    font-size: 20px;
-    line-height: 1.2;
+#form-search input:focus {
+    outline: none;
+}
+
+#form-search:focus-within {
+    border-color: var(--border-focus);
+}
+
+#form-search button.search-shortcut-button {
+    display: flex;
+    align-items: center;
+    justify-self: end;
+    margin: 0.25rem;
     border: none;
-    padding: 10px 0;
-    width: auto;
-    height: 48px;
+    border-radius: 3px;
+    padding: 0.3rem 0.4rem;
+    color: var(--text-muted);
+    background: transparent;
+    cursor: pointer;
+}
+
+#form-search button.search-shortcut-button:hover {
     color: var(--text-primary);
-    background: none;
+    background: var(--surface-muted);
+}
+
+#form-search button.search-shortcut-button:focus-visible {
+    outline: 2px solid var(--border-focus);
+    outline-offset: -2px;
+}
+
+.search-shortcut {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2rem;
+    white-space: nowrap;
+}
+
+.search-shortcut kbd {
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 0.12em 0.35em;
+    color: var(--text-secondary);
+    background: var(--surface-muted);
+    font: inherit;
+    font-size: 0.72rem;
+    line-height: 1.25;
 }
 
 /* 文档 */
@@ -205,7 +246,8 @@ textarea {
     color: var(--text-secondary);
     text-align: left;
     /**font:bold 25px/1.1 "ff-tisa-web-pro", Cambria, "Times New Roman", Georgia, Times, sans-serif;**/
-    font-family: "JetBrains Mono", "FiraCode", "HYShuFang_65W", "LXGWWenKaiMono-Medium";
+    font-family:
+        "JetBrains Mono", "FiraCode", "HYShuFang_65W", "LXGWWenKaiMono-Medium";
     font-size: 1.8em;
     font-weight: bold;
 }
@@ -306,22 +348,26 @@ textarea {
 }
 
 .post-content h2 {
-    font-family: "JetBrains Mono", "FiraCode", "HYShuFang_65W", "LXGWWenKaiMono-Medium";
+    font-family:
+        "JetBrains Mono", "FiraCode", "HYShuFang_65W", "LXGWWenKaiMono-Medium";
     color: var(--accent-heading-2);
 }
 
 .post-content h3 {
-    font-family: "JetBrains Mono", "FiraCode", "HYShuFang_65W", "LXGWWenKaiMono-Medium";
+    font-family:
+        "JetBrains Mono", "FiraCode", "HYShuFang_65W", "LXGWWenKaiMono-Medium";
     color: var(--accent-heading-3);
 }
 
 .post-content h4 {
-    font-family: "JetBrains Mono", "FiraCode", "HYShuFang_65W", "LXGWWenKaiMono-Medium";
+    font-family:
+        "JetBrains Mono", "FiraCode", "HYShuFang_65W", "LXGWWenKaiMono-Medium";
     color: var(--accent-heading-4);
 }
 
 .post-content h5 .post-content h6 {
-    font-family: "JetBrains Mono", "FiraCode", "HYShuFang_65W", "LXGWWenKaiMono-Medium";
+    font-family:
+        "JetBrains Mono", "FiraCode", "HYShuFang_65W", "LXGWWenKaiMono-Medium";
     color: var(--accent-warm);
 }
 
@@ -928,7 +974,7 @@ img.alignright {
     margin: 0;
     font-weight: bold;
     font-size: 26px;
-    font-family: "FiraCode","HYShuFang_65W", "FandolHei-Regular";
+    font-family: "FiraCode", "HYShuFang_65W", "FandolHei-Regular";
 }
 
 .post-archive .date {
@@ -938,7 +984,7 @@ img.alignright {
 .archive-year-row {
     display: flex;
     flex-direction: row;
-    border-bottom: solid 1px #EEE;
+    border-bottom: solid 1px #eee;
 }
 
 .archive-year-row-last {

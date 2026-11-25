@@ -1,0 +1,52 @@
+<dialog
+    class="search-dialog"
+    id="search-dialog"
+    aria-label="搜索"
+    data-index-url='{{ "index.xml" | absURL }}'
+>
+    <div class="search-dialog__content">
+        <form
+            class="search-dialog__form"
+            action='{{ if .Site.Params.localSearch }}{{ "search/" | absURL }}{{ else }}//www.google.com/search{{ end }}'
+            method="get"
+            role="search"
+        >
+            <div class="search-dialog__field">
+                <input
+                    class="search-dialog__input"
+                    id="search-dialog-input"
+                    type="search"
+                    name="q"
+                    maxlength="20"
+                    placeholder="请输入查找关键字"
+                    autocomplete="off"
+                    aria-controls="search-dialog-suggestions"
+                    aria-expanded="false"
+                    required
+                />
+                <button
+                    class="search-dialog__close"
+                    type="button"
+                    aria-label="关闭搜索"
+                >
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <ul
+                class="search-dialog__suggestions"
+                id="search-dialog-suggestions"
+                aria-label="搜索建议"
+                hidden
+            ></ul>
+        </form>
+        <p
+            class="search-dialog__suggestion-status"
+            role="status"
+            aria-live="polite"
+            hidden
+        ></p>
+        <p class="search-dialog__hint">
+            输入以筛选文章；按 ↑↓ 浏览建议，点击可打开文章；按 Esc 关闭
+        </p>
+    </div>
+</dialog>

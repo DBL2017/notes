@@ -24,6 +24,10 @@
     </div>
 </footer>
 
+{{ partial "search_dialog.html" . }}
+{{ $searchJS := resources.Get "/js/search-dialog.js" | resources.Minify | resources.Fingerprint "sha512" }}
+<script src="{{ $searchJS.RelPermalink }}" integrity="{{ $searchJS.Data.Integrity }}" crossorigin="anonymous"></script>
+
 {{ if .IsPage }}
 <!-- graphviz -->
 {{- if and (.Page.Store.Get "hasGraphviz") (or .Params.graphviz.enable (and .Site.Params.graphviz.enable (ne .Params.graphviz.enable false))) -}}
