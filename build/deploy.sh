@@ -49,15 +49,33 @@ hugo --environment=production --minify --destination "$BUILD_DIR"
     --input-dir "$BUILD_DIR" \
     --output "$BUILD_DIR/font_text.txt"
 mkdir -p "$BUILD_DIR/fonts"
-"$PYTHON_ENV/venv/bin/pyftsubset" \
-    themes/maupassant/static/fonts/HYShuFang_65W.woff2 \
-    --output-file="$BUILD_DIR/fonts/HYShuFang_65W.subset.woff2" \
-    --flavor=woff2 \
-    --text-file="$BUILD_DIR/font_text.txt" \
-    --layout-features="*" \
-    --notdef-glyph \
-    --notdef-outline \
-    --recommended-glyphs
+FONT_FILES=(
+    HYShuFang_65W.woff2
+    FiraCodeRegularNerdFontComplete.woff2
+    JetBrainsMono-Regular.woff2
+    LXGWWenKaiMono-Medium.ttf
+)
+for FONT_FILE in "${FONT_FILES[@]}"; do
+    FONT_NAME=${FONT_FILE%.*}
+    FONT_EXTENSION=${FONT_FILE##*.}
+    SUBSET_ARGS=()
+    if [[ "$FONT_EXTENSION" == "woff2" ]]; then
+        SUBSET_ARGS+=(--flavor=woff2)
+    fi
+
+    "$PYTHON_ENV/venv/bin/pyftsubset" \
+        "themes/maupassant/static/fonts/$FONT_FILE" \
+        --output-file="$BUILD_DIR/fonts/$FONT_NAME.subset.$FONT_EXTENSION" \
+        "${SUBSET_ARGS[@]}" \
+        --text-file="$BUILD_DIR/font_text.txt" \
+        --layout-features="*" \
+        --notdef-glyph \
+        --notdef-outline \
+        --recommended-glyphs
+done
+for FONT_FILE in "${FONT_FILES[@]}"; do
+    rm -- "$BUILD_DIR/fonts/$FONT_FILE"
+done
 rm -- "$BUILD_DIR/font_text.txt"
 
 "$OSSUTIL" sync -f --update --delete "$BUILD_DIR/" oss://binlin-notes/ \
