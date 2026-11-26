@@ -226,3 +226,17 @@ git push --force-with-lease origin <下游仓库目标分支>
 ```
 
 `--force-with-lease`是一种更谨慎的强制推送，它再覆盖远端分支前，会先确认远端分支仍指向上次获取是看到的提交。如果中间有别人又推送了新提交，当前强制推送会被拒绝，避免误覆盖对方的提交。
+
+### 取消正在跟踪的文件
+
+如果一个文件正在被跟踪，并且已经提交到远程仓库，当前想要取消跟踪该文件，但是本地又要保留，应该怎么处理？
+
+```sh
+# 从.git中移除文件索引
+git rm --cached <filepath>
+# 将该文件添加到.gitignore
+echo "<filepath>" >> .gitignore
+# 添加并提交
+git add .gitignore
+git commit -m "fix: stop tracking <filepath>"
+```
