@@ -6,7 +6,11 @@
         {{.TableOfContents}}
         <!-- </div> -->
     </div>
-    <div class="search-list">
+    <div
+        class="search-list"
+        data-index-url='{{ "index.xml" | absURL }}'
+        data-related-url='{{ "related.json" | absURL }}'
+    >
         <h3 class="archive-title">
             搜索
             <span class="keyword"></span>
@@ -30,62 +34,252 @@
 </div>
 
 <script type="text/javascript">
-    $(document).ready(function () {
-        var q = (new URLSearchParams(window.location.search).get("q") || "").trim();
-        $("span.keyword").text(q);
-        $("article.post").remove();
+    (async function () {
+        const searchList = document.querySelector(".search-list");
+        const searchMessage = document.querySelector(".search-message");
+        const query = (
+            new URLSearchParams(window.location.search).get("q") || ""
+        ).trim();
+        const normalizedQuery = query.toLocaleLowerCase();
+        const maxResults = 5;
 
-        if (!q) {
-            $(".search-message").text("请输入关键词进行搜索。");
+        document.querySelector(".search-list .post")?.remove();
+        document.querySelector(".search-single .keyword").textContent = query;
+
+        if (!query) {
+            searchMessage.textContent = "请输入关键词进行搜索。";
             return;
         }
 
-        $.ajax({
-            url: '{{"index.xml"|absURL}}',
-            dataType: "xml",
-            success: function (data) {
-                $(data)
-                    .find("item")
-                    .each(function () {
-                        var item = $(this);
-                        var title = item.find("title").text();
-                        let description = item.find("description").text();
-                        let tags = item.find("tags").text();
-                        let summary = item.find("summary").text();
-                        if (
-                            title.toLowerCase().indexOf(q.toLowerCase()) >= 0 ||
-                            description.toLowerCase().indexOf(q.toLowerCase()) >= 0 ||
-                            tags.toLowerCase().indexOf(q.toLowerCase()) >= 0 ||
-                            summary.toLowerCase().indexOf(q.toLowerCase()) >= 0
-                        ) {
-                            var url = item.find("link").text();
-                            var searchItem =
-                                `<article class="post"><header><h1 class="post-title"><a href="` +
-                                url +
-                                `">` +
-                                title +
-                                `</a></h1></header>`;
-                            var pubDate = new Date(item.find("pubDate").text());
-                            searchItem +=
-                                `<date class="post-meta meta-date">` +
-                                pubDate.getFullYear() +
-                                `年` +
-                                (pubDate.getMonth() + 1) +
-                                `月` +
-                                pubDate.getDate() +
-                                `日</date>`;
-                            searchItem +=
-                                `<div class="post-content">` +
-                                summary +
-                                `……<p class="readmore"><a href="` +
-                                url +
-                                `">阅读全文</a></p></div></article>`;
+        // RSS 中的描述和摘要可能包含 HTML；匹配时只比较可见文本。
+        function toPlainText(value) {
+            return new DOMParser()
+                .parseFromString(value, "text/html")
+                .body.textContent.trim();
+        }
 
-                            $("div.search-list").append(searchItem);
+        function getText(item, selector) {
+            return item.querySelector(selector)?.textContent?.trim() || "";
+        }
+
+        function renderArticle(article) {
+            const result = document.createElement("article");
+            result.className = "post";
+
+            const header = document.createElement("header");
+            const heading = document.createElement("h1");
+            heading.className = "post-title";
+            const titleLink = document.createElement("a");
+            titleLink.href = article.href;
+            titleLink.textContent = article.title;
+            heading.append(titleLink);
+            header.append(heading);
+            result.append(header);
+
+            if (article.date > 0) {
+                const pubDate = new Date(article.date);
+                const date = document.createElement("date");
+                date.className = "post-meta meta-date";
+                date.textContent =
+                    pubDate.getFullYear() +
+                    "年" +
+                    (pubDate.getMonth() + 1) +
+                    "月" +
+                    pubDate.getDate() +
+                    "日";
+                result.append(date);
+            }
+
+            const content = document.createElement("div");
+            content.className = "post-content";
+            content.innerHTML = article.summaryHtml;
+            content.append(document.createTextNode("……"));
+
+            const readMore = document.createElement("p");
+            readMore.className = "readmore";
+            const readMoreLink = document.createElement("a");
+            readMoreLink.href = article.href;
+            readMoreLink.textContent = "阅读全文";
+            readMore.append(readMoreLink);
+            content.append(readMore);
+            result.append(content);
+            searchList.append(result);
+        }
+
+        try {
+            const indexResponse = await fetch(searchList.dataset.indexUrl);
+            if (!indexResponse.ok)
+                throw new Error(
+                    `Search index request failed: ${indexResponse.status}`,
+                );
+            const indexXml = new DOMParser().parseFromString(
+                await indexResponse.text(),
+                "application/xml",
+            );
+            if (indexXml.querySelector("parsererror"))
+                throw new Error("Search index is not valid XML");
+
+            const articles = Array.from(indexXml.querySelectorAll("item"))
+                .map((item) => {
+                    const title = getText(item, "title");
+                    const href = getText(item, "link");
+                    const summaryHtml = getText(item, "summary");
+                    const date = Date.parse(getText(item, "pubDate"));
+
+                    try {
+                        const url = new URL(href, window.location.href);
+                        if (
+                            !title ||
+                            !["http:", "https:"].includes(url.protocol)
+                        )
+                            return null;
+                        return {
+                            title,
+                            href: url.href,
+                            description: toPlainText(
+                                getText(item, "description"),
+                            ),
+                            tags: getText(item, "tags"),
+                            summary: toPlainText(summaryHtml),
+                            summaryHtml,
+                            date: Number.isNaN(date) ? 0 : date,
+                        };
+                    } catch {
+                        return null;
+                    }
+                })
+                .filter((article) => article !== null);
+
+            // 与下拉建议保持一致：四字段匹配，标题命中和标题前缀优先。
+            const directMatches = articles
+                .filter((article) =>
+                    [
+                        article.title,
+                        article.description,
+                        article.tags,
+                        article.summary,
+                    ].some((field) =>
+                        field.toLocaleLowerCase().includes(normalizedQuery),
+                    ),
+                )
+                .sort((a, b) => {
+                    const aTitle = a.title.toLocaleLowerCase();
+                    const bTitle = b.title.toLocaleLowerCase();
+                    return (
+                        Number(bTitle.includes(normalizedQuery)) -
+                            Number(aTitle.includes(normalizedQuery)) ||
+                        Number(bTitle.startsWith(normalizedQuery)) -
+                            Number(aTitle.startsWith(normalizedQuery)) ||
+                        b.date - a.date
+                    );
+                });
+
+            let results = directMatches.slice(0, maxResults);
+            let relatedLoadFailed = false;
+            // 直接匹配不足 5 篇时，才从最佳匹配文章的相关文章中补位。
+            if (directMatches.length > 0 && directMatches.length < maxResults) {
+                try {
+                    const relatedResponse = await fetch(
+                        searchList.dataset.relatedUrl,
+                    );
+                    if (!relatedResponse.ok)
+                        throw new Error(
+                            `Related article request failed: ${relatedResponse.status}`,
+                        );
+                    const relatedData = await relatedResponse.json();
+                    if (!Array.isArray(relatedData.articles))
+                        throw new Error("Related article index is invalid");
+
+                    const relatedIndex = new Map();
+                    relatedData.articles.forEach((article) => {
+                        if (
+                            typeof article.title !== "string" ||
+                            !article.title.trim() ||
+                            typeof article.url !== "string" ||
+                            !Array.isArray(article.related)
+                        )
+                            return;
+
+                        try {
+                            const url = new URL(
+                                article.url,
+                                window.location.href,
+                            );
+                            if (["http:", "https:"].includes(url.protocol))
+                                relatedIndex.set(url.href, {
+                                    title: article.title,
+                                    related: article.related,
+                                });
+                        } catch {
+                            return;
                         }
                     });
-            },
-        });
-    });
+
+                    const seed = directMatches[0];
+                    const seedRecommendations = relatedIndex.get(seed.href);
+                    if (seedRecommendations?.related.length) {
+                        const seen = new Set(
+                            directMatches.map((article) => article.href),
+                        );
+                        const recommendations = seedRecommendations.related
+                            .map((url) => {
+                                try {
+                                    return new URL(url, seed.href).href;
+                                } catch {
+                                    return "";
+                                }
+                            })
+                            .filter((url) => {
+                                if (
+                                    !url ||
+                                    seen.has(url) ||
+                                    !relatedIndex.has(url)
+                                )
+                                    return false;
+                                seen.add(url);
+                                return true;
+                            })
+                            .map((url) => {
+                                const article = articles.find(
+                                    (candidate) => candidate.href === url,
+                                );
+                                if (!article)
+                                    return {
+                                        title: relatedIndex.get(url).title,
+                                        href: url,
+                                        summaryHtml: "",
+                                        date: 0,
+                                    };
+                                return {
+                                    ...article,
+                                    title: relatedIndex.get(url).title,
+                                };
+                            });
+                        results = [...directMatches, ...recommendations].slice(
+                            0,
+                            maxResults,
+                        );
+                    }
+                } catch (error) {
+                    console.error("无法加载相关文章建议：", error);
+                    relatedLoadFailed = true;
+                }
+            }
+
+            if (results.length === 0) {
+                searchMessage.textContent =
+                    "没有匹配的文章，可以调整关键词后重试。";
+                return;
+            }
+
+            results.forEach(renderArticle);
+            if (relatedLoadFailed)
+                searchMessage.textContent =
+                    "相关文章暂时无法加载，以下仅显示关键词匹配结果。";
+        } catch (error) {
+            console.error("无法加载搜索结果索引：", error);
+            searchMessage.textContent = "搜索结果暂时无法加载，请稍后重试。";
+        }
+    })();
 </script>
 {{ end }}

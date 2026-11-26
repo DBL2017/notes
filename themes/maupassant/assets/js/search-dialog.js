@@ -26,7 +26,14 @@
     let relatedArticles = null;
     let relatedArticlesRequest = null;
     let suggestionUpdate = 0;
-    const maxSuggestions = 6;
+    const maxSuggestions = 5;
+
+    // RSS 摘要可能包含经过 XML 转义的 HTML；匹配时只使用其中的可见文字。
+    function toPlainText(value) {
+        return new DOMParser()
+            .parseFromString(value, "text/html")
+            .body.textContent.trim();
+    }
 
     function setSuggestionStatus(message) {
         suggestionStatus.textContent = message;
@@ -62,6 +69,18 @@
                                 item
                                     .querySelector("link")
                                     ?.textContent?.trim() || "";
+                            const description =
+                                item
+                                    .querySelector("description")
+                                    ?.textContent?.trim() || "";
+                            const tags =
+                                item
+                                    .querySelector("tags")
+                                    ?.textContent?.trim() || "";
+                            const summary =
+                                item
+                                    .querySelector("summary")
+                                    ?.textContent?.trim() || "";
                             const date = Date.parse(
                                 item.querySelector("pubDate")?.textContent ||
                                     "",
@@ -77,6 +96,9 @@
                                 return {
                                     title,
                                     href: url.href,
+                                    description: toPlainText(description),
+                                    tags,
+                                    summary: toPlainText(summary),
                                     date: Number.isNaN(date) ? 0 : date,
                                 };
                             } catch {
@@ -175,40 +197,50 @@
 
         if (updateId !== suggestionUpdate) return;
 
-        const titleMatches = availableArticles
+        // 标题、描述、标签或摘要任一字段命中即可；标题命中优先，其次按日期排序。
+        const directMatches = availableArticles
             .filter((article) =>
-                article.title.toLocaleLowerCase().includes(query),
+                [
+                    article.title,
+                    article.description,
+                    article.tags,
+                    article.summary,
+                ].some((field) => field.toLocaleLowerCase().includes(query)),
             )
             .sort((a, b) => {
-                const aStartsWithQuery = a.title
-                    .toLocaleLowerCase()
-                    .startsWith(query);
-                const bStartsWithQuery = b.title
-                    .toLocaleLowerCase()
-                    .startsWith(query);
+                const aTitle = a.title.toLocaleLowerCase();
+                const bTitle = b.title.toLocaleLowerCase();
+                const aTitleMatches = aTitle.includes(query);
+                const bTitleMatches = bTitle.includes(query);
+                const aStartsWithQuery = aTitle.startsWith(query);
+                const bStartsWithQuery = bTitle.startsWith(query);
                 return (
+                    Number(bTitleMatches) - Number(aTitleMatches) ||
                     Number(bStartsWithQuery) - Number(aStartsWithQuery) ||
                     b.date - a.date
                 );
             });
 
-        let matches = titleMatches.slice(0, maxSuggestions);
+        let matches = directMatches.slice(0, maxSuggestions);
         let relatedLoadFailed = false;
-        if (titleMatches.length > 0) {
+        // 仅在直接匹配不足 5 篇时补充相关文章，不用推荐结果替换直接匹配结果。
+        if (directMatches.length > 0 && directMatches.length < maxSuggestions) {
             try {
                 const relatedIndex = await loadRelatedArticles();
                 if (updateId !== suggestionUpdate) return;
 
-                // 使用标题匹配排名第一的文章作为关联起点；没有关联项时保留标题匹配结果。
+                // 以排名最高的直接匹配文章为起点，并排除已匹配文章及重复推荐。
                 const seedRecommendations = relatedIndex.get(
-                    titleMatches[0].href,
+                    directMatches[0].href,
                 );
                 if (seedRecommendations?.related.length) {
-                    const seen = new Set([titleMatches[0].href]);
+                    const seen = new Set(
+                        directMatches.map((article) => article.href),
+                    );
                     const recommendations = seedRecommendations.related
                         .map((url) => {
                             try {
-                                return new URL(url, titleMatches[0].href).href;
+                                return new URL(url, directMatches[0].href).href;
                             } catch {
                                 return "";
                             }
@@ -224,7 +256,7 @@
                             href: url,
                         }));
                     if (recommendations.length)
-                        matches = [titleMatches[0], ...recommendations].slice(
+                        matches = [...directMatches, ...recommendations].slice(
                             0,
                             maxSuggestions,
                         );
@@ -239,7 +271,7 @@
         if (matches.length === 0) {
             setSuggestionStatus(
                 query
-                    ? "没有匹配的文章标题，可以直接搜索此关键词。"
+                    ? "没有匹配的文章，可以直接搜索此关键词。"
                     : "暂无近期文章建议。",
             );
             input.setAttribute("aria-expanded", "false");
@@ -260,7 +292,7 @@
         input.setAttribute("aria-expanded", "true");
         setSuggestionStatus(
             relatedLoadFailed
-                ? "相关文章建议暂时无法加载，显示标题匹配结果。"
+                ? "相关文章建议暂时无法加载，显示关键词匹配结果。"
                 : "",
         );
     }

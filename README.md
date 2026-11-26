@@ -1,28 +1,41 @@
 # 文档说明
 
-基于Hugo的静态博客，同时支持部署在Github Pages和阿里OSS，访问连接[dbl2017.github.io](https://dbl2017.github.io/)和[blduan.top](https://blduan.top)。
+基于 Hugo 构建的静态博客，支持部署到 GitHub Pages 和阿里云 OSS。访问地址：[dbl2017.github.io](https://dbl2017.github.io/)、[blduan.top](https://blduan.top)。
 
 ![主页示例图](README/主页示例.png)
 
 ![文章内容示例图](README/文章内容示例图.png)
 
-## 相关文章
+## 相关文章推荐
 
-推荐逻辑位于 [related.html](themes/maupassant/layouts/partials/related.html)，开关和排除词配置位于 [params.toml](config/_default/params.toml) 的 `relatedRecommendations`。
+推荐逻辑见 [related.html](themes/maupassant/layouts/partials/related.html)；功能开关和排除词配置见 [params.toml](config/_default/params.toml) 中的 `relatedRecommendations`。
 
-1. 自动候选必须共享 `topics`、有效系列、关键词或有效标签至少一项。`excludedTerms` 中的泛标签、宽泛系列和歧义词（如 `Linux`、`传输协议`、`filter`）不参与关键词、系列和标签匹配；显式指定的 `topics` 不受此排除表影响。
-2. 自动排序得分为：共同主题数 × 120 + 共同关键词数 × 100 + 共同有效系列数 × 80 + 每个共同有效标签的 `80 / 包含该标签的候选文章数`。稀有标签贡献更高；同分按标题（小写）、链接排序。分数仅用于排序，不代表语义相关概率。
-3. 关键词统一去除首尾空白、转小写并去重。只推荐已发布的 `post` 文章，允许推荐新文章，排除草稿、未来发布、过期文章、自身及重复项。
-4. 最多展示五篇，没有合格结果就隐藏，不用同分类或最新文章补位；404 和非 `post` 页面不展示相关文章。
+### 候选与排序
 
-搜索框输入可匹配的文章标题时，会优先展示该匹配文章及按相同得分排序的相关文章；若无关联结果，则保留标题匹配建议。
+- 候选文章必须与当前文章共享至少一项 `topics`、有效系列、关键词或有效标签。只推荐已发布的 `post` 文章；排除草稿、未来发布、过期文章、自身及重复项。
+- `excludedTerms` 中的泛标签、宽泛系列和歧义词（如 `Linux`、`传输协议`、`filter`）不参与关键词、系列和标签匹配；显式指定的 `topics` 不受排除表影响。关键词会去除首尾空白、转为小写并去重。
+- 排序分数为：共同主题数 × 120 + 共同关键词数 × 100 + 共同有效系列数 × 80 + 每个共同有效标签的 `80 / 包含该标签的候选文章数`。稀有标签权重更高；同分按标题（小写）和链接排序。分数仅用于排序，不代表语义相关概率。
+- 最多展示五篇；无合格结果时不以同分类或最新文章补位。404 页面和非 `post` 页面不展示相关文章。
 
-可在文章 front matter 中添加以下字段，无需修改既有 `tags` 或标签页：
+### 配置主题
+
+可在文章 front matter 中添加 `topics`，无需修改既有 `tags` 或标签页：
 
 ```yaml
 topics: [mqtt-tls]
 ```
 
-`topics` 应使用精确主题（如 `http-cookie`、`linux-storage`、`gnu-make`），避免分类名和孤立的歧义词；其他参与匹配的关键词、系列和标签也应使用领域限定名称，例如 `make-filter` 与 `iptables-filter`。排除表不是语义模型，需要随内容维护。
+`topics` 应使用精确主题（如 `http-cookie`、`linux-storage`、`gnu-make`），避免使用分类名或孤立的歧义词。关键词、系列和标签也应采用领域限定名称，例如 `make-filter` 与 `iptables-filter`。排除表不是语义模型，需随内容维护。
 
-将 `relatedRecommendations.enabled` 设为 `false` 可回退到第一阶段的 Hugo 原生关联规则：[config.toml](config/_default/config.toml) 中 keywords=100、tags=80、threshold=80，不使用日期索引，允许新文章并统一大小写。原生阈值不参与新算法；回退不会删除新增元数据。
+### 原生关联回退
+
+将 `relatedRecommendations.enabled` 设为 `false`，可回退到 [config.toml](config/_default/config.toml) 中的 Hugo 原生关联规则：`keywords=100`、`tags=80`、`threshold=80`。该规则不使用日期索引，允许新文章并统一大小写；原生阈值不参与自定义算法。关闭自定义推荐不会删除新增的 `topics` 等元数据。
+
+## 搜索建议
+
+下拉建议由浏览器读取静态索引生成，不请求搜索服务。匹配和补位逻辑位于 [search-dialog.js](themes/maupassant/assets/js/search-dialog.js)。
+
+- [RSS 模板](themes/maupassant/layouts/_default/rss.xml)生成的 `index.xml` 提供标题、描述、标签、摘要、链接和发布日期。输入词命中标题、描述、标签或摘要任一字段，即为直接匹配；描述和摘要中的 HTML 按纯文本匹配。
+- 标题匹配优先于仅描述、标签或摘要匹配；标题以输入词开头的文章优先于其他标题匹配。同一优先级按发布日期从新到旧排列。
+- 最多显示五篇。直接匹配达到五篇时不使用相关文章；不足五篇时，以排名最高的直接匹配文章为起点，从构建生成的 [index.related.json](themes/maupassant/layouts/index.related.json) 中补充相关文章。直接匹配始终保留在前面，并排除重复项。
+- 没有直接匹配时不使用相关文章补位；相关文章不足以补满五篇时，显示实际可用数量，不以无关文章凑数。
