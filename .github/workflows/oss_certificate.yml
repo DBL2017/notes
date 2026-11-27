@@ -1,0 +1,108 @@
+name: renew OSS certificate
+
+# 以下任一条件满足时，GitHub Actions 都会启动证书检查：
+# - main 分支有新提交；
+# - 每天按 UTC 时间 02:23 定时执行；
+# - 仓库管理员在 Actions 页面手动启动。
+on:
+  push:
+    branches:
+      - main
+  schedule:
+    - cron: "23 2 * * *"
+  workflow_dispatch:
+
+# 工作流只需要读取仓库代码，不需要修改仓库内容。
+permissions:
+  contents: read
+
+# 同一时间只运行一个证书更新任务。若前一个任务尚未结束，
+# 后续任务会等待，而不是中途取消前一个任务。
+concurrency:
+  group: oss-certificate-renewal
+  cancel-in-progress: false
+
+jobs:
+  renew:
+    # 使用 GitHub 提供的 Ubuntu 临时虚拟机执行任务。
+    runs-on: ubuntu-latest
+    # 防止外部服务异常时任务一直占用运行资源。
+    timeout-minutes: 20
+    steps:
+      # 把当前仓库的文件下载到虚拟机，后续步骤才能运行其中的脚本。
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      # 连接网站并读取当前正在提供服务的证书，判断是否需要更新。
+      # 检查结果会写入 GitHub Actions 的步骤输出，供后续步骤决定是否运行。
+      - name: Check currently served certificate
+        id: check
+        env:
+          OSS_CERT_DOMAIN: blduan.top
+        run: python3 build/oss_certificate.py check
+
+      # 只有证书即将到期时才安装阿里云 OSS 的 Python SDK，
+      # 这个 SDK 用于之后把新证书上传到 OSS。
+      - name: Install OSS SDK
+        if: steps.check.outputs.renewal_required == 'true'
+        run: python3 -m pip install oss2
+
+      # 只有确实需要更新时才申请新证书。
+      # acme.sh 使用 Let's Encrypt 签发证书，并通过阿里云 DNS
+      # 自动完成域名所有权验证；私钥和证书文件保存在本次任务的临时目录中。
+      - name: Issue certificate with Let's Encrypt
+        if: steps.check.outputs.renewal_required == 'true'
+        env:
+          # 这两个值应在仓库 Secrets 中配置，供 DNS 验证使用，
+          # 不会直接写入仓库文件。
+          Ali_Key: ${{ secrets.ALIYUN_DNS_ACCESS_KEY_ID }}
+          Ali_Secret: ${{ secrets.ALIYUN_DNS_ACCESS_KEY_SECRET }}
+          OSS_CERT_DOMAIN: blduan.top
+        run: |
+          # 在开始申请前确认 DNS 凭据已配置；缺少凭据就明确报错退出。
+          test -n "$Ali_Key" || { echo "ALIYUN_DNS_ACCESS_KEY_ID is required" >&2; exit 1; }
+          test -n "$Ali_Secret" || { echo "ALIYUN_DNS_ACCESS_KEY_SECRET is required" >&2; exit 1; }
+          # 下载 acme.sh，并为它的运行数据和生成的证书创建临时目录。
+          git clone --depth 1 https://github.com/acmesh-official/acme.sh.git "$RUNNER_TEMP/acme.sh"
+          mkdir -p "$RUNNER_TEMP/acme-home" "$RUNNER_TEMP/oss-certificate"
+          # 使用 Let's Encrypt 和阿里云 DNS 验证申请证书，
+          # RSA 密钥长度为 2048 位。
+          "$RUNNER_TEMP/acme.sh/acme.sh" \
+            --home "$RUNNER_TEMP/acme-home" \
+            --config-home "$RUNNER_TEMP/acme-home" \
+            --issue \
+            --server letsencrypt \
+            --dns dns_ali \
+            --keylength 2048 \
+            -d "$OSS_CERT_DOMAIN"
+          # 将申请得到的私钥和完整证书链复制到指定文件，
+          # 供下一步部署到 OSS。
+          "$RUNNER_TEMP/acme.sh/acme.sh" \
+            --home "$RUNNER_TEMP/acme-home" \
+            --config-home "$RUNNER_TEMP/acme-home" \
+            --install-cert \
+            -d "$OSS_CERT_DOMAIN" \
+            --key-file "$RUNNER_TEMP/oss-certificate/private.key" \
+            --fullchain-file "$RUNNER_TEMP/oss-certificate/fullchain.pem"
+
+      # 只有证书已申请成功时才部署。脚本会检查证书域名、确认 OSS
+      # 上已有可安全替换的证书，然后上传并检查网站是否已经启用新证书。
+      - name: Deploy certificate to OSS
+        if: steps.check.outputs.renewal_required == 'true'
+        env:
+          # OSS 服务地址、存储空间名称和访问凭据。
+          # 访问凭据从仓库 Secrets 读取，不能填写到公开代码中。
+          OSS_CERT_DOMAIN: blduan.top
+          OSS_ENDPOINT: https://oss-cn-hongkong.aliyuncs.com
+          OSS_BUCKET: binlin-notes
+          OSS_ACCESS_KEY_ID: ${{ secrets.OSS_ACCESS_KEY_ID }}
+          OSS_ACCESS_KEY_SECRET: ${{ secrets.OSS_ACCESS_KEY_SECRET }}
+        run: |
+          # 上传前先检查 OSS 凭据，未配置时停止并报告缺少哪项配置。
+          test -n "$OSS_ACCESS_KEY_ID" || { echo "OSS_ACCESS_KEY_ID is required" >&2; exit 1; }
+          test -n "$OSS_ACCESS_KEY_SECRET" || { echo "OSS_ACCESS_KEY_SECRET is required" >&2; exit 1; }
+          # 把证书文件和私钥交给 Python 脚本，由脚本完成校验、
+          # 上传以及线上生效检查。
+          python3 build/oss_certificate.py install \
+            --certificate "$RUNNER_TEMP/oss-certificate/fullchain.pem" \
+            --private-key "$RUNNER_TEMP/oss-certificate/private.key"

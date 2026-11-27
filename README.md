@@ -2,6 +2,17 @@
 
 基于 Hugo 构建的静态博客，支持部署到 GitHub Pages 和阿里云 OSS。访问地址：[dbl2017.github.io](https://dbl2017.github.io/)、[blduan.top](https://blduan.top)。
 
+## OSS HTTPS 证书自动续期
+
+`.github/workflows/oss_certificate.yml` 会在 `main` 分支推送、每日定时及手动触发时检查 `blduan.top` 的线上证书。证书剩余有效期不超过 30 天时，使用阿里云 DNS 的 DNS-01 验证申请 Let's Encrypt 证书，并通过 OSS API 更新 `binlin-notes` Bucket 绑定的自定义域名证书，最后验证线上证书已生效。
+
+在 GitHub 仓库的 **Settings → Secrets and variables → Actions** 中添加以下 Repository secrets：
+
+- `ALIYUN_DNS_ACCESS_KEY_ID`、`ALIYUN_DNS_ACCESS_KEY_SECRET`：用于阿里云 DNS 自动添加和清理验证记录。
+- `OSS_ACCESS_KEY_ID`、`OSS_ACCESS_KEY_SECRET`：用于查询并更新 OSS Bucket 的自定义域名证书。
+
+建议为 DNS 和 OSS 分别创建权限受限的 RAM 用户。配置完成后可在 **Actions → renew OSS certificate → Run workflow** 手动触发；当前线上证书已过期，设置 Secrets 后应立即手动运行一次。GitHub 定时任务可能延迟启动，并非实时监控。
+
 ![主页示例图](README/主页示例.png)
 
 ![文章内容示例图](README/文章内容示例图.png)
