@@ -10,8 +10,8 @@ import subprocess
 import sys
 import time
 
-# 证书剩余有效期不超过 30 天时，开始更新。
-RENEWAL_THRESHOLD_DAYS = 90
+# 证书剩余有效期不超过 10 天时，开始更新。
+RENEWAL_THRESHOLD_DAYS = 10
 
 
 def _run_openssl_x509(arguments, certificate):
