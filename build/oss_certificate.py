@@ -10,9 +10,8 @@ import subprocess
 import sys
 import time
 
-
 # 证书剩余有效期不超过 30 天时，开始更新。
-RENEWAL_THRESHOLD_DAYS = 30
+RENEWAL_THRESHOLD_DAYS = 90
 
 
 def _run_openssl_x509(arguments, certificate):
@@ -125,7 +124,9 @@ def install_certificate(domain, certificate_path, private_key_path):
     try:
         import oss2
     except ImportError as error:
-        raise RuntimeError("Install the oss2 package before deploying the certificate") from error
+        raise RuntimeError(
+            "Install the oss2 package before deploying the certificate"
+        ) from error
 
     # 从环境变量读取 OSS 连接信息和密钥，不把敏感凭据写在脚本里。
     endpoint = _required_env("OSS_ENDPOINT")
@@ -167,9 +168,7 @@ def install_certificate(domain, certificate_path, private_key_path):
         delete_certificate=False,
     )
     # 把新证书绑定到该域名。
-    bucket.put_bucket_cname(
-        oss2.models.PutBucketCnameRequest(domain, new_certificate)
-    )
+    bucket.put_bucket_cname(oss2.models.PutBucketCnameRequest(domain, new_certificate))
     print("Uploaded the renewed certificate to OSS for {}".format(domain))
 
     # OSS 接收请求后，线上切换可能需要一点时间。每隔 10 秒检查一次，
