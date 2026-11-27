@@ -1,41 +1,50 @@
+# 网站部署流程：代码有更新时，自动生成网站并发布到 GitHub Pages。
 name: deploy_github_page
+# 收到代码推送时自动运行。
 on:
   push:
+  # 取消注释后，可以在 GitHub 页面上手动运行。
   # workflow_dispatch:
+  # 取消注释并设置时间后，可以按计划自动运行。
   # schedule:
-  #     # Runs everyday at 8:00 AM
   #     - cron: "0 0 * * *"
 jobs:
+  # 这个任务负责准备工具、生成网站并发布。
   build:
+    # 使用 GitHub 提供的 Ubuntu 临时服务器运行任务。
     runs-on: ubuntu-latest
     steps:
-      # - `actions/checkout`：使用 GitHub 官方的仓库检出 Action
-      # - `@v2`：使用该 Action 的 v2 版本
-      # - `with`：传递给 Action 的参数
-      # - `run`：直接执行系统命令，与 `uses` 不同
+      # 下载网站源文件和主题等子模块；获取完整提交记录供发布步骤使用。
       - name: Checkout
         uses: actions/checkout@v7
         with:
           submodules: true
           fetch-depth: 0
+      # 安装 Hugo 网站生成工具，启用主题构建所需的扩展功能。
       - name: Setup Hugo
         uses: peaceiris/actions-hugo@v3
         with:
           hugo-version: "latest"
           extended: true
+      # 安装 Python，后续用它整理网页文字，供字体裁剪使用。
       - name: Setup Python
         uses: actions/setup-python@v7
         with:
           python-version: "3.x"
+      # 安装字体处理工具及其 WOFF2 格式支持。
       - name: Install font subset dependencies
         run: python -m pip install fonttools brotli
+      # 根据 GitHub 环境配置生成并压缩网站文件，默认输出到 public 目录。
       - name: Build Web
         run: hugo --environment=github --minify
+      # 从网页整理文字清单、裁剪字体，并移除较大的原始字体。
       - name: Generate and subset font
         run: |
+          # 从生成的网页中整理出实际出现的文字，作为所有字体共用的裁剪清单。
           python build/generate_font_text.py \
             --input-dir public \
             --output font_text.txt
+          # 下面依次精简四种字体，只保留清单中的字符，以减小字体文件。
           pyftsubset themes/maupassant/static/fonts/HYShuFang_65W.woff2 \
             --output-file=public/fonts/HYShuFang_65W.subset.woff2 \
             --flavor=woff2 \
@@ -44,9 +53,6 @@ jobs:
             --notdef-glyph \
             --notdef-outline \
             --recommended-glyphs
-          python build/generate_font_text.py \
-            --input-dir public \
-            --output font_text.txt
           pyftsubset themes/maupassant/static/fonts/FiraCodeRegularNerdFontComplete.woff2 \
             --output-file=public/fonts/FiraCodeRegularNerdFontComplete.subset.woff2 \
             --flavor=woff2 \
@@ -55,9 +61,6 @@ jobs:
             --notdef-glyph \
             --notdef-outline \
             --recommended-glyphs
-          python build/generate_font_text.py \
-            --input-dir public \
-            --output font_text.txt
           pyftsubset themes/maupassant/static/fonts/JetBrainsMono-Regular.woff2 \
             --output-file=public/fonts/JetBrainsMono-Regular.subset.woff2 \
             --flavor=woff2 \
@@ -66,9 +69,6 @@ jobs:
             --notdef-glyph \
             --notdef-outline \
             --recommended-glyphs
-          python build/generate_font_text.py \
-            --input-dir public \
-            --output font_text.txt
           pyftsubset themes/maupassant/static/fonts/LXGWWenKaiMono-Medium.ttf \
             --output-file=public/fonts/LXGWWenKaiMono-Medium.subset.ttf \
             --text-file=font_text.txt \
@@ -76,11 +76,23 @@ jobs:
             --notdef-glyph \
             --notdef-outline \
             --recommended-glyphs
+          # 裁剪版已生成，移除较大的原始字体，避免随网站一起发布。
+          rm -- \
+            public/fonts/HYShuFang_65W.woff2 \
+            public/fonts/FiraCodeRegularNerdFontComplete.woff2 \
+            public/fonts/JetBrainsMono-Regular.woff2 \
+            public/fonts/LXGWWenKaiMono-Medium.ttf
+      # 将 public 目录中的网站文件发布到指定仓库的 main 分支。
       - name: Deploy Web
         uses: peaceiris/actions-gh-pages@v4
         with:
+          # 使用 GitHub 仓库设置中保存的令牌进行发布，不在文件中填写令牌内容。
           PERSONAL_TOKEN: ${{ secrets.PERSONAL_TOKEN }}
+          # 网站发布的目标仓库。
           EXTERNAL_REPOSITORY: DBL2017/DBL2017.github.io
+          # 网站发布到目标仓库的 main 分支。
           PUBLISH_BRANCH: main
+          # 要发布的网站文件所在目录。
           PUBLISH_DIR: ./public
+          # 使用触发本次部署的提交说明作为发布记录。
           commit_message: ${{ github.event.head_commit.message }}
