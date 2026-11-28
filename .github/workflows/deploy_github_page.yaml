@@ -14,9 +14,9 @@ on:
       - 'content/**'
       - 'themes/**'
       # 构建和部署脚本变更时也触发网站重新发布。
-      # - 'build/**'
+      - 'build/**'
       # 本工作流自身变更时也触发一次部署以验证配置。
-      # - '.github/workflows/deploy_github_page.yaml'
+      - '.github/workflows/deploy_github_page.yaml'
   # 取消注释后，可以在 GitHub 页面上手动运行。
   # workflow_dispatch:
   # 取消注释并设置时间后，可以按计划自动运行。
@@ -27,6 +27,14 @@ jobs:
   build:
     # 使用 GitHub 提供的 Ubuntu 临时服务器运行任务。
     runs-on: ubuntu-latest
+    strategy:
+      # 分别在独立 runner 构建，避免两种环境的产物互相覆盖。
+      fail-fast: false
+      matrix:
+        # GitHub Pages 使用 github 配置，OSS 使用 production 配置。
+        environment:
+          - github
+          - production
     steps:
       # 下载网站源文件和主题等子模块；获取完整提交记录供发布步骤使用。
       - name: Checkout
@@ -48,9 +56,9 @@ jobs:
       # 安装字体处理工具及其 WOFF2 格式支持。
       - name: Install font subset dependencies
         run: python -m pip install fonttools brotli
-      # 根据 GitHub 环境配置生成并压缩网站文件，默认输出到 public 目录。
+      # 使用当前矩阵环境构建网站，输出到本 job 独立的 public 目录。
       - name: Build Web
-        run: hugo --environment=github --minify
+        run: hugo --environment=${{ matrix.environment }} --minify
       # 从网页整理文字清单、裁剪字体，并移除较大的原始字体。
       - name: Generate and subset font
         run: |
@@ -96,13 +104,13 @@ jobs:
             public/fonts/FiraCodeRegularNerdFontComplete.woff2 \
             public/fonts/JetBrainsMono-Regular.woff2 \
             public/fonts/LXGWWenKaiMono-Medium.ttf
-      # 将唯一构建产物保存下来，供 Pages 和 OSS 两个发布任务共同使用。
+      # 将当前环境的构建产物保存下来，供对应发布任务单独下载。
       - name: Upload site artifact
         # 使用 GitHub 官方 Artifact Action 保存本次构建目录。
         uses: actions/upload-artifact@v4
         with:
-          # 固定产物名称，供后续两个部署任务按名称下载。
-          name: site-public
+          # 将环境名加入产物名称，供对应部署任务下载正确版本。
+          name: site-public-${{ matrix.environment }}
           # 只上传最终生成的网站文件，不上传源码或临时文件。
           path: public/
           # 构建目录为空时直接失败，避免发布空站点。
@@ -116,16 +124,16 @@ jobs:
     runs-on: ubuntu-latest
     # 定义本任务的步骤。
     steps:
-      # 下载构建任务生成的同一份网站产物。
+      # 下载 GitHub Pages 对应的独立网站产物。
       - name: Download site artifact
         # 使用 GitHub 官方 Artifact Action 下载产物。
         uses: actions/download-artifact@v4
         with:
           # 指定构建任务上传时使用的产物名称。
-          name: site-public
+          name: site-public-github
           # 将产物内容解压到 public 目录供发布 action 使用。
           path: public
-      # 将同一构建产物发布到指定仓库的 main 分支。
+      # 将 GitHub 环境产物发布到指定仓库的 main 分支。
       - name: Deploy Web
         # 使用现有 GitHub Pages 发布 action。
         uses: peaceiris/actions-gh-pages@v4
@@ -171,7 +179,7 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           # 指定构建任务上传时使用的产物名称。
-          name: site-public
+          name: site-public-production
           # 将产物内容解压到 public 目录。
           path: public
 
