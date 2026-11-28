@@ -14,9 +14,9 @@ on:
       - 'content/**'
       - 'themes/**'
       # 构建和部署脚本变更时也触发网站重新发布。
-      - 'build/**'
+      # - 'build/**'
       # 本工作流自身变更时也触发一次部署以验证配置。
-      - '.github/workflows/deploy_github_page.yaml'
+      # - '.github/workflows/deploy_github_page.yaml'
   # 取消注释后，可以在 GitHub 页面上手动运行。
   # workflow_dispatch:
   # 取消注释并设置时间后，可以按计划自动运行。
