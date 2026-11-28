@@ -422,7 +422,7 @@ textarea {
 }
 
 .post-content p {
-    margin: 0 0 1.1em;
+    margin: 0 0 0.5em;
 }
 
 .post-content img {
@@ -431,11 +431,12 @@ textarea {
     display: block;
 }
 
+/* fix: 解决无序列表块的上下间隔过大的问题 */
 .post-content ul {
     overflow: auto;
-    padding: 0.5em 2.4em;
+    padding: 0em 2.4em;
     border-radius: 3px;
-    margin: 1.8em 0;
+    /* margin: 1.8em 0; */
 }
 
 .post-content ul li {
