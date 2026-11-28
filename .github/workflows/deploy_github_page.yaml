@@ -1,5 +1,10 @@
 # 网站部署流程：代码有更新时，自动生成网站并发布到 GitHub Pages。
 name: deploy_github_page
+# 将工作流默认令牌权限限制为只读，发布其他仓库时使用专用令牌。
+permissions:
+  # 允许 checkout 读取当前仓库，不授予当前仓库写权限。
+  contents: read
+
 # 收到代码推送时自动运行。
 on:
   push:
@@ -8,6 +13,10 @@ on:
       - 'config/**'
       - 'content/**'
       - 'themes/**'
+      # 构建和部署脚本变更时也触发网站重新发布。
+      - 'build/**'
+      # 本工作流自身变更时也触发一次部署以验证配置。
+      - '.github/workflows/deploy_github_page.yaml'
   # 取消注释后，可以在 GitHub 页面上手动运行。
   # workflow_dispatch:
   # 取消注释并设置时间后，可以按计划自动运行。
@@ -87,8 +96,38 @@ jobs:
             public/fonts/FiraCodeRegularNerdFontComplete.woff2 \
             public/fonts/JetBrainsMono-Regular.woff2 \
             public/fonts/LXGWWenKaiMono-Medium.ttf
-      # 将 public 目录中的网站文件发布到指定仓库的 main 分支。
+      # 将唯一构建产物保存下来，供 Pages 和 OSS 两个发布任务共同使用。
+      - name: Upload site artifact
+        # 使用 GitHub 官方 Artifact Action 保存本次构建目录。
+        uses: actions/upload-artifact@v4
+        with:
+          # 固定产物名称，供后续两个部署任务按名称下载。
+          name: site-public
+          # 只上传最终生成的网站文件，不上传源码或临时文件。
+          path: public/
+          # 构建目录为空时直接失败，避免发布空站点。
+          if-no-files-found: error
+
+  # 此任务独立发布网站产物到 GitHub Pages 仓库。
+  deploy_github_pages:
+    # 等待共享构建任务完成后再开始发布。
+    needs: build
+    # 在 GitHub 提供的 Ubuntu runner 上执行发布。
+    runs-on: ubuntu-latest
+    # 定义本任务的步骤。
+    steps:
+      # 下载构建任务生成的同一份网站产物。
+      - name: Download site artifact
+        # 使用 GitHub 官方 Artifact Action 下载产物。
+        uses: actions/download-artifact@v4
+        with:
+          # 指定构建任务上传时使用的产物名称。
+          name: site-public
+          # 将产物内容解压到 public 目录供发布 action 使用。
+          path: public
+      # 将同一构建产物发布到指定仓库的 main 分支。
       - name: Deploy Web
+        # 使用现有 GitHub Pages 发布 action。
         uses: peaceiris/actions-gh-pages@v4
         with:
           # 使用 GitHub 仓库设置中保存的令牌进行发布，不在文件中填写令牌内容。
@@ -101,3 +140,64 @@ jobs:
           PUBLISH_DIR: ./public
           # 使用触发本次部署的提交说明作为发布记录。
           commit_message: ${{ github.event.head_commit.message }}
+
+  # 此任务独立发布相同网站产物到阿里云 OSS。
+  deploy_oss:
+    # OSS 发布依赖构建成功，但可与 GitHub Pages 发布并行运行。
+    needs: build
+    # 在 GitHub 提供的 Ubuntu runner 上执行 OSS 上传。
+    runs-on: ubuntu-latest
+    # 限制 OSS 操作的最长时间，避免任务无限占用 runner。
+    timeout-minutes: 40
+    # 仅授予读取仓库代码所需的令牌权限。
+    permissions:
+      contents: read
+    # 串行化 OSS 部署，避免并发同步互相覆盖或删除对象。
+    concurrency:
+      # 为网站 OSS 发布定义独立的并发组。
+      group: oss-site-deployment
+      # 不取消正在执行的同步，等待其完成后再运行后续任务。
+      cancel-in-progress: false
+    # 定义 OSS 发布任务的步骤。
+    steps:
+      # 下载仓库中的 OSS 发布脚本。
+      - name: Checkout
+        # 使用 GitHub 官方 checkout action。
+        uses: actions/checkout@v7
+
+      # 获取构建任务生成的网站文件，而不是在此 job 再次构建。
+      - name: Download site artifact
+        # 使用 GitHub 官方 Artifact Action 下载产物。
+        uses: actions/download-artifact@v4
+        with:
+          # 指定构建任务上传时使用的产物名称。
+          name: site-public
+          # 将产物内容解压到 public 目录。
+          path: public
+
+      # 准备运行 OSS 发布脚本所需的 Python 环境。
+      - name: Setup Python
+        # 使用 GitHub 官方 Python 安装 action。
+        uses: actions/setup-python@v7
+        with:
+          # 使用 runner 当前支持的 Python 3 版本。
+          python-version: "3.x"
+
+      # 安装阿里云 OSS Python SDK，供发布脚本调用。
+      - name: Install OSS SDK
+        # 将 SDK 安装到当前任务的 Python 环境中。
+        run: python -m pip install oss2
+
+      # 使用 OSS SDK 上传网站文件并删除不再存在的远端对象。
+      - name: Deploy site to OSS
+        env:
+          # 指定 OSS Bucket 所在地域的服务 endpoint。
+          OSS_ENDPOINT: ${{ secrets.OSS_ENDPOINT }}
+          # 指定网站构建产物要同步到的 Bucket。
+          OSS_BUCKET: ${{ secrets.OSS_BUCKET }}
+          # 从 GitHub Secrets 读取 OSS AccessKey ID。
+          OSS_ACCESS_KEY_ID: ${{ secrets.OSS_ACCESS_KEY_ID }}
+          # 从 GitHub Secrets 读取 OSS AccessKey Secret。
+          OSS_ACCESS_KEY_SECRET: ${{ secrets.OSS_ACCESS_KEY_SECRET }}
+        # 将下载的 public 目录发布到上面指定的 OSS Bucket。
+        run: python build/deploy_oss.py --directory public
