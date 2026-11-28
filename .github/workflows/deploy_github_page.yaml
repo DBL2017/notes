@@ -3,6 +3,11 @@ name: deploy_github_page
 # 收到代码推送时自动运行。
 on:
   push:
+    # 仅当网站配置、内容或主题文件有变更时，才运行构建和部署流程。
+    paths:
+      - 'config/**'
+      - 'content/**'
+      - 'themes/**'
   # 取消注释后，可以在 GitHub 页面上手动运行。
   # workflow_dispatch:
   # 取消注释并设置时间后，可以按计划自动运行。
