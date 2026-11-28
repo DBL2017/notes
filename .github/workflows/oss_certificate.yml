@@ -2,14 +2,14 @@ name: renew OSS certificate
 
 # 以下任一条件满足时，GitHub Actions 都会启动证书检查：
 # - main 分支有新提交；
-# - 每天按 UTC 时间 02:23 定时执行；
+# - 每天按北京时间 02:23（UTC 18:23）定时执行；
 # - 仓库管理员在 Actions 页面手动启动。
 on:
   push:
     branches:
       - main
   schedule:
-    - cron: "23 2 * * *"
+    - cron: "23 18 * * *"
   workflow_dispatch:
 
 # 工作流只需要读取仓库代码，不需要修改仓库内容。
