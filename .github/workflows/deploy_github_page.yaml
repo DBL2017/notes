@@ -14,9 +14,9 @@ on:
       - 'content/**'
       - 'themes/**'
       # 构建和部署脚本变更时也触发网站重新发布。
-      - 'build/**'
+      # - 'build/**'
       # 本工作流自身变更时也触发一次部署以验证配置。
-      - '.github/workflows/deploy_github_page.yaml'
+      # - '.github/workflows/deploy_github_page.yaml'
   # 取消注释后，可以在 GitHub 页面上手动运行。
   # workflow_dispatch:
   # 取消注释并设置时间后，可以按计划自动运行。
@@ -107,7 +107,7 @@ jobs:
       # 将当前环境的构建产物保存下来，供对应发布任务单独下载。
       - name: Upload site artifact
         # 使用 GitHub 官方 Artifact Action 保存本次构建目录。
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           # 将环境名加入产物名称，供对应部署任务下载正确版本。
           name: site-public-${{ matrix.environment }}
@@ -127,7 +127,7 @@ jobs:
       # 下载 GitHub Pages 对应的独立网站产物。
       - name: Download site artifact
         # 使用 GitHub 官方 Artifact Action 下载产物。
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           # 指定构建任务上传时使用的产物名称。
           name: site-public-github
@@ -176,7 +176,7 @@ jobs:
       # 获取构建任务生成的网站文件，而不是在此 job 再次构建。
       - name: Download site artifact
         # 使用 GitHub 官方 Artifact Action 下载产物。
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           # 指定构建任务上传时使用的产物名称。
           name: site-public-production
