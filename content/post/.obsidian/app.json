@@ -9,5 +9,6 @@
   "strictLineBreaks": true,
   "propertiesInDocument": "source",
   "useTab": false,
-  "vimMode": false
+  "vimMode": false,
+  "livePreview": true
 }
