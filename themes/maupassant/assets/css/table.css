@@ -1,11 +1,15 @@
 /* table*/
 table {
-    margin: auto auto 15px;
-    width: 100%;
+    margin: auto auto 15px auto;
+    width: auto;
     table-layout: fixed;
     background: transparent;
-    border-collapse: collapse;
+    border-collapse: separate;
     border-spacing: 0;
+    border-top: 1px solid var(--border);
+    border-left: 1px solid var(--border);
+    border-radius: 5px;
+    overflow: hidden;
     text-align: left;
 }
 
@@ -33,14 +37,15 @@ table tr:nth-child(2n) {
 
 table tr {
     border: 0;
-    border-top: 1px solid var(--border);
     background-color: var(--surface-bg);
 }
 
 table tr th,
 table tr td {
     font-size: 1em;
-    border: 1px solid var(--border);
+    border: 0;
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
     padding: 0.5em 1em;
     text-align: left;
 }
