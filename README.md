@@ -13,9 +13,9 @@
 
 建议为 DNS 和 OSS 分别创建权限受限的 RAM 用户。配置完成后可在 **Actions → renew OSS certificate → Run workflow** 手动触发；当前线上证书已过期，设置 Secrets 后应立即手动运行一次。GitHub 定时任务可能延迟启动，并非实时监控。
 
-![主页示例图](README/主页示例.png)
+![主页示例图](README/主页示例.webp)
 
-![文章内容示例图](README/文章内容示例图.png)
+![文章内容示例图](README/文章内容示例图.webp)
 
 ## 相关文章推荐
 

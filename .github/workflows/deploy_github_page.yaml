@@ -53,12 +53,24 @@ jobs:
         uses: actions/setup-python@v7
         with:
           python-version: "3.x"
+      # 在构建站点前运行转换器回归测试，提前发现引用替换和异常图片处理问题。
+      - name: Test WebP conversion helper
+        run: python -m unittest discover -s build -p 'test_convert_png_to_webp.py'
+      # Ubuntu 的 webp 包提供 cwebp，供后续转换器编码图片。
+      - name: Install WebP encoder
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y webp
       # 安装字体处理工具及其 WOFF2 格式支持。
       - name: Install font subset dependencies
         run: python -m pip install fonttools brotli
       # 使用当前矩阵环境构建网站，输出到本 job 独立的 public 目录。
       - name: Build Web
         run: hugo --environment=${{ matrix.environment }} --minify
+      # 每个矩阵环境独立处理自己的 public；在上传产物前删除 PNG 并更新引用，
+      # 这样 GitHub Pages 与 OSS 使用同一套图片转换规则。
+      - name: Convert PNG images to WebP
+        run: python build/convert_png_to_webp.py --directory public
       # 从网页整理文字清单、裁剪字体，并移除较大的原始字体。
       - name: Generate and subset font
         run: |
