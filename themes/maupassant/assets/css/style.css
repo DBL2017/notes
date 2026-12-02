@@ -234,10 +234,14 @@ textarea {
     line-height: 1.25;
 }
 
-/* 文档 */
 .post {
     margin: 25px 15px 0px 15px;
     border-bottom: solid 1px var(--border-subtle);
+}
+
+/* 文档 */
+.post-single {
+    margin: 25px 15px 0px 15px;
 }
 
 /* 文档标题 */
