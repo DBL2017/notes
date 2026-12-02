@@ -4,6 +4,8 @@ date: 2022-11-18T23:30:45+08:00
 categories: [工具使用]
 tags: [NVIM, LSP]
 topics: [Neovim, LSP, 语言服务器, 代码补全, nvim-lspconfig]
+series: [NVIM]
+series_weight: 200
 description:
 draft: false
 toc: true
@@ -34,7 +36,7 @@ LSP 是一个协议，不是具体的实现，它规定了语言服务器应当�
 
 语言服务器作为独立进程运行，同时与开发工具使用基于 JSON-RPC 的远程过程调用协议与服务器进行通信。
 
-下面是一个开发工具在运行编辑期间和语言服务器通信的示例：![](language-server-sequence.png)
+下面是一个开发工具在运行编辑期间和语言服务器通信的示例：![语言服务器交互图](language-server-sequence.png)
 
 1. **用户在开发工具中打开文档**：该工具会通知语言服务器文档已打开（`textDocument/didOpen`）。此时文件内容已被加载到开发工具的内存中，用于和语言服务器实时同步。
 2. **用户进行编辑**：该工具通知语言服务器文档更改（`textDocument/didChange`），程序语义信息由语言服务器更新。发生这种情况时，语言服务器会分析此信息，并通知开发工具（`textDocument/publishDiagnostics`）检测到的错误和警告。
@@ -47,18 +49,18 @@ LSP 是一个协议，不是具体的实现，它规定了语言服务器应当�
 
 ```json
 {
-  "jsonrpc": "2.0",
-  "id": 1,
-  "method": "textDocument/definition",
-  "params": {
-    "textDocument": {
-      "uri": "file:///p%3A/mseng/VSCode/Playgrounds/cpp/use.cpp"
-    },
-    "position": {
-      "line": 3,
-      "character": 12
+    "jsonrpc": "2.0",
+    "id": 1,
+    "method": "textDocument/definition",
+    "params": {
+        "textDocument": {
+            "uri": "file:///p%3A/mseng/VSCode/Playgrounds/cpp/use.cpp"
+        },
+        "position": {
+            "line": 3,
+            "character": 12
+        }
     }
-  }
 }
 ```
 
@@ -66,21 +68,21 @@ LSP 是一个协议，不是具体的实现，它规定了语言服务器应当�
 
 ```json
 {
-  "jsonrpc": "2.0",
-  "id": "1",
-  "result": {
-    "uri": "file:///p%3A/mseng/VSCode/Playgrounds/cpp/provide.cpp",
-    "range": {
-      "start": {
-        "line": 0,
-        "character": 4
-      },
-      "end": {
-        "line": 0,
-        "character": 11
-      }
+    "jsonrpc": "2.0",
+    "id": "1",
+    "result": {
+        "uri": "file:///p%3A/mseng/VSCode/Playgrounds/cpp/provide.cpp",
+        "range": {
+            "start": {
+                "line": 0,
+                "character": 4
+            },
+            "end": {
+                "line": 0,
+                "character": 11
+            }
+        }
     }
-  }
 }
 ```
 
@@ -116,9 +118,9 @@ Nvim 提供了 LSP 的客户端，但是语言服务器需要第三方来支持�
 
    ```lua
    vim.lsp.start({
-     name = 'my-server-name',
-     cmd = {'name-of-language-server-executable'},
-     root_dir = vim.fs.dirname(vim.fs.find({'setup.py', 'pyproject.toml'}, { upward = true })[1]),
+       name = "my-server-name",
+       cmd = { "name-of-language-server-executable" },
+       root_dir = vim.fs.dirname(vim.fs.find({ "setup.py", "pyproject.toml" }, { upward = true })[1]),
    })
    ```
 
@@ -127,13 +129,13 @@ Nvim 提供了 LSP 的客户端，但是语言服务器需要第三方来支持�
 并非所有语言服务器都提供相同的功能。在绑定快捷键之前可以对语言服务器支持的功能进行检测，检测代码如下：
 
 ```lua
-vim.api.nvim_create_autocmd('LspAttach', {
-  callback = function(args)
-    local client = vim.lsp.get_client_by_id(args.data.client_id)
-    if client.server_capabilities.hoverProvider then
-      vim.keymap.set('n', 'K', vim.lsp.buf.hover, { buffer = args.buf })
-    end
-  end,
+vim.api.nvim_create_autocmd("LspAttach", {
+    callback = function(args)
+        local client = vim.lsp.get_client_by_id(args.data.client_id)
+        if client.server_capabilities.hoverProvider then
+            vim.keymap.set("n", "K", vim.lsp.buf.hover, { buffer = args.buf })
+        end
+    end,
 })
 ```
 
