@@ -1,5 +1,5 @@
-# 网站部署流程：代码有更新时，自动生成网站并发布到 GitHub Pages。
-name: deploy_github_page
+# 网站部署流程：站点、模板、构建脚本或工作流有更新时，生成并发布网站。
+name: deploy_github_page_and_oss
 # 将工作流默认令牌权限限制为只读，发布其他仓库时使用专用令牌。
 permissions:
   # 允许 checkout 读取当前仓库，不授予当前仓库写权限。
@@ -8,15 +8,16 @@ permissions:
 # 收到代码推送时自动运行。
 on:
   push:
-    # 仅当网站配置、内容或主题文件有变更时，才运行构建和部署流程。
+    # 站点配置、内容、模板、主题、构建脚本或本工作流变化时运行构建和部署流程。
     paths:
       - 'config/**'
       - 'content/**'
+      - 'layouts/**'
       - 'themes/**'
-      # 构建和部署脚本变更时也触发网站重新发布。
+      # 转换器或构建逻辑变化时也重新生成并部署网站。
       # - 'build/**'
-      # 本工作流自身变更时也触发一次部署以验证配置。
-      # - '.github/workflows/deploy_github_page.yaml'
+      # 工作流配置变化时运行，以验证部署流程。
+      - '.github/workflows/deploy.yaml'
   # 取消注释后，可以在 GitHub 页面上手动运行。
   # workflow_dispatch:
   # 取消注释并设置时间后，可以按计划自动运行。
@@ -53,21 +54,20 @@ jobs:
         uses: actions/setup-python@v7
         with:
           python-version: "3.x"
-      # Ubuntu 的 webp 包提供 cwebp，供后续转换器编码图片。
-      - name: Install WebP encoder
+      # webp 提供 cwebp，file 用于检查图片 MIME 类型。
+      - name: Install image conversion tools
         run: |
           sudo apt-get update
-          sudo apt-get install --no-install-recommends -y webp
+          sudo apt-get install --no-install-recommends -y webp file
       # 安装字体处理工具及其 WOFF2 格式支持。
       - name: Install font subset dependencies
         run: python -m pip install fonttools brotli
       # 使用当前矩阵环境构建网站，输出到本 job 独立的 public 目录。
       - name: Build Web
         run: hugo --environment=${{ matrix.environment }} --minify
-      # 每个矩阵环境独立处理自己的 public；在上传产物前删除 PNG 并更新引用，
-      # 这样 GitHub Pages 与 OSS 使用同一套图片转换规则。
+      # Markdown 图片引用已由 render hook 输出为 WebP，这一步只转换图片文件。
       - name: Convert PNG images to WebP
-        run: python build/convert_png_to_webp.py --directory public
+        run: bash build/png2webp.sh public
       # 从网页整理文字清单、裁剪字体，并移除较大的原始字体。
       - name: Generate and subset font
         run: |

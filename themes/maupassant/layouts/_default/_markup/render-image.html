@@ -1,29 +1,44 @@
 {{- $img_destination := .Destination -}}
+{{- $destination_url := urls.Parse $img_destination -}}
+{{- $site_url := urls.Parse .Page.Site.BaseURL -}}
+{{- $destination_scheme := lower $destination_url.Scheme -}}
+{{- if not $destination_scheme -}}
+    {{- $destination_scheme = lower $site_url.Scheme -}}
+{{- end -}}
+{{- $base_path := replaceRE "/+$" "" $site_url.Path -}}
+{{- $destination_in_base := or (eq $base_path "") (or (eq $destination_url.Path $base_path) (hasPrefix $destination_url.Path (printf "%s/" $base_path))) -}}
+{{- $is_local_destination := and (not $destination_url.Scheme) (not $destination_url.Host) -}}
+{{- $is_same_site_destination := and $destination_url.Host (eq $destination_scheme (lower $site_url.Scheme)) (eq (lower $destination_url.Host) (lower $site_url.Host)) $destination_in_base -}}
+{{- if and (or $is_local_destination $is_same_site_destination) (eq (lower (path.Ext $destination_url.Path)) ".png") -}}
+    {{- /* 在 Hugo 压缩 HTML 前改写，图片 src 和 Fancybox 链接共用该目标。 */ -}}
+    {{- $img_destination = replaceRE "(?i)\\.png($|[?#])" ".webp$1" $img_destination -}}
+{{- end -}}
+
 {{- if (and .Page.Site.Params.image_cdn.enable (not .Page.Site.IsServer)) -}}
-    {{if hasPrefix .Destination "/" }}
-    {{ $img_destination = (print .Page.Site.Params.image_cdn.HOST .Destination) }}
-    {{ else if not (hasPrefix .Destination "http") }}
-    {{ $img_destination = (print .Page.Site.Params.image_cdn.HOST (path.Join .Page.RelPermalink .Destination)) }}
-    {{ end }}
+    {{- if hasPrefix $img_destination "/" -}}
+        {{- $img_destination = (print .Page.Site.Params.image_cdn.HOST $img_destination) -}}
+    {{- else if not (hasPrefix $img_destination "http") -}}
+        {{- $img_destination = (print .Page.Site.Params.image_cdn.HOST (path.Join .Page.RelPermalink $img_destination)) -}}
+    {{- end -}}
 {{- end -}}
 
 {{- if .Title -}}
 <figure class="max-w-2xl mx-auto overflow-hidden">
-    {{if .Page.Site.Params.fancybox }}
-    <a data-fancybox="gallery" href="{{ $img_destination | safeURL }}">
+    {{- if .Page.Site.Params.fancybox -}}
+        <a data-fancybox="gallery" href="{{ $img_destination | safeURL }}">
+            <img alt="{{ $.Text }}" src="{{ $img_destination | safeURL }}" />
+        </a>
+    {{- else -}}
         <img alt="{{ $.Text }}" src="{{ $img_destination | safeURL }}" />
-    </a>
-    {{ else }}
-        <img alt="{{ $.Text }}" src="{{ $img_destination | safeURL }}" />
-    {{ end }}
+    {{- end -}}
     <figcaption class="p-2 text-center">{{ with $.Title | safeHTML }}{{ . }}{{ end }}</figcaption>
 </figure>
 {{- else -}}
-    {{if .Page.Site.Params.fancybox }}
+    {{- if .Page.Site.Params.fancybox -}}
         <a data-fancybox="gallery" href="{{ $img_destination | safeURL }}">
             <img class="mx-auto" alt="{{ $.Text }}" src="{{ $img_destination | safeURL }}" />
         </a>
-    {{ else }}
-        <img class="mx-auto" alt="{{ $.Text }}" src="{{ $img_destination | safeURL }}" />   
-    {{ end }}
+    {{- else -}}
+        <img class="mx-auto" alt="{{ $.Text }}" src="{{ $img_destination | safeURL }}" />
+    {{- end -}}
 {{- end -}}

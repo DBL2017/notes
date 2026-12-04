@@ -15,11 +15,13 @@ if ! command -v hugo >/dev/null 2>&1; then
     exit 1
 fi
 
-# 公共后处理脚本依赖 cwebp；若未安装则提前退出，避免开始构建后才失败。
-if ! command -v cwebp >/dev/null 2>&1; then
-    echo "cwebp not found in PATH; install the webp package" >&2
-    exit 1
-fi
+# 图片转换依赖 cwebp 和 file；若未安装则提前退出，避免构建后才失败。
+for command_name in cwebp file; do
+    if ! command -v "$command_name" >/dev/null 2>&1; then
+        echo "$command_name not found in PATH" >&2
+        exit 1
+    fi
+done
 
 if command -v python3 >/dev/null 2>&1; then
     PYTHON=$(command -v python3)
@@ -53,8 +55,7 @@ hugo --environment=production --minify --destination "$BUILD_DIR"
 
 # 只处理 Hugo 生成的临时目录，不修改仓库中的 PNG 源文件。
 echo "Converting PNG images to WebP"
-"$PYTHON_ENV/venv/bin/python" build/convert_png_to_webp.py \
-    --directory "$BUILD_DIR"
+bash "$SCRIPT_DIR/png2webp.sh" "$BUILD_DIR"
 
 "$PYTHON_ENV/venv/bin/python" build/generate_font_text.py \
     --input-dir "$BUILD_DIR" \

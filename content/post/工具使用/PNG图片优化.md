@@ -107,14 +107,14 @@ total 492K
 
 ### 部署
 
-部署分为 GitHub Actions 和本地部署两种方式。两种流程都会在 Hugo 构建后调用 `build/convert_png_to_webp.py`，将有效 PNG 转成质量为 80 的 WebP，转换成功后删除构建目录中的原 PNG，并更新 HTML、XML 和 CSS 中的本地图片引用。已存在的同名 WebP 会在重新生成前替换；没有有效 PNG 来源的 WebP 会保留。仓库中的原始 PNG 不会删除。
+部署分为 GitHub Actions 和本地部署两种方式。Hugo 的 Markdown 图片渲染钩子会在生成 HTML 时把本地 PNG 引用改为 WebP；随后两种流程都会调用 `build/convert_png_to_webp.sh`，将构建目录中的 PNG 转成质量为 80 的 WebP，并删除成功转换的 PNG。已存在的同名 WebP 会在重新生成前替换；扩展名为 PNG 但实际不是 PNG 的文件，只有存在有效同名 WebP 时才会复用并删除。仓库中的原始图片不会被修改。
 
-本地部署需要先安装 `cwebp`（Debian/Ubuntu 可执行 `sudo apt install webp`）。GitHub Actions 会自动安装该工具。
+本地部署需要安装 `cwebp` 和 `file`（Debian/Ubuntu 可执行 `sudo apt install webp file`）。GitHub Actions 会自动安装这两个工具。
 
 部署方案是：
 
-1. 将public目录下的所有png格式图片转换为webp，然后删除原有的png图片
-2. 在引用的png的html文件中替换png为webp
+1. Hugo 渲染 Markdown 图片时，将 PNG 的 `src` 和放大链接改为 WebP。
+2. 使用 shell 命令将构建目录中的 PNG 转为 WebP，转换失败则停止部署。
 
 ## 问题排查
 
@@ -130,7 +130,7 @@ Error! Cannot read input picture file 'qrcode_for_publisher.png'
 
 #### 原因分析
 
-原因已定位：当前工作区里的 `qrcode_for_publisher.png` 实际是 **BMP 文件**，只是扩展名写成了 `.png`。文件确实存在，大小约 4.7 MB；`file` 识别到它是 `PC bitmap`（1885×624、32 位），所以 `cwebp` 无法按 PNG 解码。仅改扩展名不能转换格式。
+原因已定位：当前工作区里的 `qrcode_for_publisher.png` 实际是 **BMP 文件**，只是扩展名写成了 `.png`。文件确实存在，大小约 4.7 MB；`file` 识别到它是 `PC bitmap`（1885×624、32 位），所以 `cwebp` 无法按 PNG 解码。仅改扩展名不能转换格式。部署时如果存在有效的同名 WebP，shell 转换流程会复用该 WebP；否则会报错并停止部署。
 
 #### 解决方案
 

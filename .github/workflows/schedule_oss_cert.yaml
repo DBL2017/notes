@@ -1,4 +1,4 @@
-name: renew OSS certificate
+name: schedule_update_oss_certificate
 
 # 以下任一条件满足时，GitHub Actions 都会启动证书检查：
 # - main 分支有新提交；
