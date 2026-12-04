@@ -19,7 +19,7 @@ on:
       # 工作流配置变化时运行，以验证部署流程。
       - '.github/workflows/deploy.yaml'
   # 取消注释后，可以在 GitHub 页面上手动运行。
-  # workflow_dispatch:
+  workflow_dispatch:
   # 取消注释并设置时间后，可以按计划自动运行。
   # schedule:
   #     - cron: "0 0 * * *"
